@@ -5,12 +5,54 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'colors.dart'; // Import colors.dart for color variables
 
-class MapPage extends StatelessWidget {
+const double initialZoom = 17;
+
+class MapPage extends StatefulWidget {
   const MapPage({super.key});
 
+  @override
+  _MapPageState createState() => _MapPageState();
+}
+
+class _MapPageState extends State<MapPage> {
+  // MapController to handle zoom and center position
+  final MapController _mapController = MapController();
+  
   // New map location for NTUA Zografos, Athens
-  static final LatLng targetLocation = LatLng(37.9780615, 23.7828694);
-  static final LatLng lesxh = LatLng(37.9777224, 23.78437344);
+  static final LatLng targetLocation = LatLng(37.97772491205569, 23.783703732406362);
+
+  // Default marker size
+  double markerSize = 17.0;
+
+  // List of locations and their corresponding messages
+  final List<Map<String, dynamic>> markersData = [
+    {
+      'location': LatLng(37.97780890501733, 23.784550777141877),
+      'message': 'You clicked on λέσχη 🍔'
+    },
+    {
+      'location': LatLng(37.97847496571573, 23.781970653792584),
+      'message': 'You clicked on κεντρική βιβλιοθήκη 📚'
+    },
+    {
+      'location': LatLng(37.97944237389803, 23.78280020609911),
+      'message': 'You clicked on βιβλιοθήκη ηλεκτρολόγων📚'
+    },
+    // Add more markers here
+  ];
+
+  // Function to update the marker size based on zoom level
+  void _onMapZoomChanged(double zoom) {
+    setState(() {
+      markerSize = 17.0 + (zoom - initialZoom) * 10; // Modify this formula for more or less scaling
+    });
+  }
+
+  // FIXED: Function to handle the map tap and print the location. 
+  // It now accepts LatLng directly.
+  void _onMapTapped(LatLng position) {
+    debugPrint('Map tapped at: ${position.latitude}, ${position.longitude}');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +62,19 @@ class MapPage extends StatelessWidget {
         children: [
           // 1. === FLUTTER MAP ===
           FlutterMap(
+            mapController: _mapController, // Use mapController here
             options: MapOptions(
-              center: targetLocation,
-              zoom: 16.0,
+              initialCenter: targetLocation,
+              initialZoom: initialZoom.toDouble(),
+              onPositionChanged: (position, hasGesture) {
+                if (position.zoom != null) {
+                  _onMapZoomChanged(position.zoom!);
+                }
+              },
+              // FIXED: Corrected onTap signature to receive LatLng and pass it to the handler.
+              onTap: (TapPosition tapPosition, LatLng latLng) {
+                _onMapTapped(latLng); // Pass the LatLng directly
+              },
               interactionOptions: const InteractionOptions(
                 flags: InteractiveFlag.all,
               ),
@@ -33,17 +85,43 @@ class MapPage extends StatelessWidget {
                 userAgentPackageName: 'com.example.ntuamap',
               ),
               MarkerLayer(
-                markers: [
-                  Marker(
-                    point: lesxh,
-                    width: 20,
-                    height: 20,
-                    child: const Text(
-                      '🍔',
-                      style: TextStyle(fontSize: 15),
+                markers: markersData.map((marker) {
+                  return Marker(
+                    point: marker['location'],
+                    width: markerSize, // Dynamic width
+                    height: markerSize, // Dynamic height
+                    child: GestureDetector(
+                      onTap: () {
+                        // Show different message based on the tapped marker
+                        showDialog(
+                          context: context,
+                          builder: (_) => AlertDialog(
+                            title: Text('Location Clicked'),
+                            content: Text(marker['message']),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Text('Close'),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: color7.withAlpha(50), // Transparent fill
+                          border: Border.all(
+                            color: color11, // Border color (white)
+                            width: 2.0, // Border width
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  );
+                }).toList(),
               ),
             ],
           ),
@@ -82,7 +160,7 @@ class MapPage extends StatelessWidget {
   }
 }
 
-// Widgets for the custom UI elements (same as before, like _HeaderRow, _SearchBar, _CustomBottomNavBar)
+// Widgets for the custom UI elements 
 
 class _HeaderRow extends StatelessWidget {
   final String title;
