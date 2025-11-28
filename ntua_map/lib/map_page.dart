@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'colors.dart'; // Import colors.dart for color variables
+
+import 'colors.dart';
+import 'place_detail_sheets.dart';
 
 const double initialZoom = 17;
 
@@ -15,43 +17,58 @@ class MapPage extends StatefulWidget {
 }
 
 class _MapPageState extends State<MapPage> {
-  // MapController to handle zoom and center position
   final MapController _mapController = MapController();
-  
-  // New map location for NTUA Zografos, Athens
-  static final LatLng targetLocation = LatLng(37.97772491205569, 23.783703732406362);
 
-  // Default marker size
+  // NTUA Zografos
+  static final LatLng targetLocation =
+      LatLng(37.97772491205569, 23.783703732406362);
+
   double markerSize = 17.0;
 
-  // List of locations and their corresponding messages
+  /// Markers + πληροφορία για το ποιο sheet θα ανοίξει
   final List<Map<String, dynamic>> markersData = [
     {
       'location': LatLng(37.97780890501733, 23.784550777141877),
-      'message': 'You clicked on λέσχη 🍔'
+      'title': 'Central Restaurant',
+      'type': PlaceType.restaurant,
     },
     {
       'location': LatLng(37.97847496571573, 23.781970653792584),
-      'message': 'You clicked on κεντρική βιβλιοθήκη 📚'
+      'title': 'Central Library',
+      'type': PlaceType.centralLibrary,
     },
     {
       'location': LatLng(37.97944237389803, 23.78280020609911),
-      'message': 'You clicked on βιβλιοθήκη ηλεκτρολόγων📚'
+      'title': 'Library ECE',
+      'type': PlaceType.eceLibrary,
     },
-    // Add more markers here
+    {
+      'location': LatLng(37.9791, 23.7833),
+      'title': 'Building Z',
+      'type': PlaceType.building,
+    },
   ];
 
-  // Function to update the marker size based on zoom level
   void _onMapZoomChanged(double zoom) {
     setState(() {
-      markerSize = 17.0 + (zoom - initialZoom) * 10; // Modify this formula for more or less scaling
+      markerSize = 17.0 + (zoom - initialZoom) * 10;
     });
   }
 
-  // FIXED: Function to handle the map tap and print the location. 
-  // It now accepts LatLng directly.
   void _onMapTapped(LatLng position) {
     debugPrint('Map tapped at: ${position.latitude}, ${position.longitude}');
+  }
+
+  void _openPlaceSheet(PlaceType type, String title) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => PlaceBottomSheet(
+        type: type,
+        title: title,
+      ),
+    );
   }
 
   @override
@@ -60,9 +77,9 @@ class _MapPageState extends State<MapPage> {
       extendBody: true,
       body: Stack(
         children: [
-          // 1. === FLUTTER MAP ===
+          // ---------------- MAP ----------------
           FlutterMap(
-            mapController: _mapController, // Use mapController here
+            mapController: _mapController,
             options: MapOptions(
               initialCenter: targetLocation,
               initialZoom: initialZoom.toDouble(),
@@ -71,10 +88,7 @@ class _MapPageState extends State<MapPage> {
                   _onMapZoomChanged(position.zoom!);
                 }
               },
-              // FIXED: Corrected onTap signature to receive LatLng and pass it to the handler.
-              onTap: (TapPosition tapPosition, LatLng latLng) {
-                _onMapTapped(latLng); // Pass the LatLng directly
-              },
+              onTap: (tapPosition, latLng) => _onMapTapped(latLng),
               interactionOptions: const InteractionOptions(
                 flags: InteractiveFlag.all,
               ),
@@ -87,35 +101,23 @@ class _MapPageState extends State<MapPage> {
               MarkerLayer(
                 markers: markersData.map((marker) {
                   return Marker(
-                    point: marker['location'],
-                    width: markerSize, // Dynamic width
-                    height: markerSize, // Dynamic height
+                    point: marker['location'] as LatLng,
+                    width: markerSize,
+                    height: markerSize,
                     child: GestureDetector(
                       onTap: () {
-                        // Show different message based on the tapped marker
-                        showDialog(
-                          context: context,
-                          builder: (_) => AlertDialog(
-                            title: Text('Location Clicked'),
-                            content: Text(marker['message']),
-                            actions: [
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                },
-                                child: Text('Close'),
-                              ),
-                            ],
-                          ),
+                        _openPlaceSheet(
+                          marker['type'] as PlaceType,
+                          marker['title'] as String,
                         );
                       },
                       child: Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: color7.withAlpha(50), // Transparent fill
+                          color: color7.withAlpha(50),
                           border: Border.all(
-                            color: color11, // Border color (white)
-                            width: 2.0, // Border width
+                            color: color11,
+                            width: 2.0,
                           ),
                         ),
                       ),
@@ -126,7 +128,7 @@ class _MapPageState extends State<MapPage> {
             ],
           ),
 
-          // 2. === CUSTOM UI ELEMENTS ===
+          // ------------- HEADER + SEARCH ----------
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
@@ -140,15 +142,16 @@ class _MapPageState extends State<MapPage> {
             ),
           ),
 
+          // ------------- RECENTER FAB -------------
           Positioned(
             right: 20,
             bottom: 120,
             child: FloatingActionButton(
               onPressed: () {
-                debugPrint('Recenter map pressed');
+                _mapController.move(targetLocation, initialZoom);
               },
               shape: const CircleBorder(),
-              backgroundColor: color3, // color3 (Blue-Grey)
+              backgroundColor: color3,
               foregroundColor: Colors.black,
               child: const Icon(Icons.send_rounded),
             ),
@@ -160,7 +163,9 @@ class _MapPageState extends State<MapPage> {
   }
 }
 
-// Widgets for the custom UI elements 
+// =======================================================
+//       CUSTOM UI WIDGETS (HEADER, SEARCH, NAVBAR)
+// =======================================================
 
 class _HeaderRow extends StatelessWidget {
   final String title;
@@ -177,32 +182,32 @@ class _HeaderRow extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: color11, // color11 (White)
+              color: color11,
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: color2.withOpacity(0.6), // color2 (Dark Gray)
+              color: color2.withOpacity(0.6),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: color1), // color1 (Gray)
+              border: Border.all(color: color1),
             ),
             child: Row(
               children: [
                 Text(
                   'XP:$xp',
-                  style: TextStyle(
-                    color: color10, // color10 (Yellow)
+                  style: const TextStyle(
+                    color: color10,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(width: 8),
                 const Icon(
                   Icons.person,
-                  color: color11, // color11 (White)
+                  color: color11,
                   size: 20,
                 ),
               ],
@@ -224,44 +229,44 @@ class _SearchBar extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: color2.withOpacity(0.6), // color2 (Dark Gray)
+          color: color2.withOpacity(0.6),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
-            const Icon(Icons.search, color: color1), // color1 (Gray)
+            const Icon(Icons.search, color: color1),
             const SizedBox(width: 8),
             Expanded(
               child: TextField(
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   hintText: 'Search',
-                  hintStyle: TextStyle(color: color1), // color1 (Gray)
+                  hintStyle: TextStyle(color: color1),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
                   isDense: true,
                 ),
-                style: TextStyle(color: color11), // color11 (White)
+                style: const TextStyle(color: color11),
               ),
             ),
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: color1.withOpacity(0.6), // color1 (Gray)
+                color: color1.withOpacity(0.6),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: const Text(
                 'Z',
                 style: TextStyle(
-                  color: color11, // color11 (White)
+                  color: color11,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(Icons.menu, color: color1), // color1 (Gray)
+            const Icon(Icons.menu, color: color1),
             const SizedBox(width: 8),
-            const Icon(Icons.mic, color: color1), // color1 (Gray)
+            const Icon(Icons.mic, color: color1),
           ],
         ),
       ),
@@ -277,7 +282,7 @@ class _CustomBottomNavBar extends StatelessWidget {
     return Container(
       height: 90,
       decoration: BoxDecoration(
-        color: color2.withOpacity(0.7), // color2 (Dark Gray)
+        color: color2.withOpacity(0.7),
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(25),
           topRight: Radius.circular(25),
@@ -313,7 +318,7 @@ class _NavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? color11 : color1; // color11 (White), color1 (Gray)
+    final Color color = isSelected ? color11 : color1;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
