@@ -22,11 +22,71 @@ class PlaceBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+  final media = MediaQuery.of(context);
+  final shortestSide = media.size.shortestSide;
+  final screenHeight = media.size.height;
+  final isLandscape = media.orientation == Orientation.landscape;
+  final isTabletOrDesktop = shortestSide >= 835;
+
+  // New condition: device is small AND portrait AND short height
+  final bool isSmallPhone = !isTabletOrDesktop && !isLandscape && screenHeight < 700;
+
+    // Παλιά λογική ύψους (για tablet / desktop / landscape)
+    final double heightFactor =
+        (isTabletOrDesktop || isLandscape) ? 0.9 : 0.55;
+
+    // 👉 Σε μικρά κινητά: DraggableScrollableSheet + scrollable content
+    if (isSmallPhone) {
+      return DraggableScrollableSheet(
+        initialChildSize: 0.55,
+        minChildSize: 0.45,
+        maxChildSize: 0.95,
+        expand: false,
+        builder: (context, scrollController) {
+          return Container(
+            decoration: const BoxDecoration(
+              color: color5, // το ανοιχτό γαλαζο-πράσινο
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(28),
+                topRight: Radius.circular(28),
+              ),
+            ),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // μικρή "γραμμούλα" για drag
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: color1.withOpacity(0.6),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // όλο το περιεχόμενο scrollable με το controller του sheet
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scrollController,
+                    child: _buildContent(context),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    }
+
+    // 👉 Σε tablet / desktop / landscape: ίδια συμπεριφορά με πριν
     return FractionallySizedBox(
-      heightFactor: 0.55,
+      heightFactor: heightFactor,
       child: Container(
         decoration: const BoxDecoration(
-          color: color4, // το ανοιχτό γαλαζο-πράσινο σου
+          color: color5,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(28),
             topRight: Radius.circular(28),
@@ -36,7 +96,6 @@ class PlaceBottomSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // μικρή "γραμμούλα" για drag
             Center(
               child: Container(
                 width: 40,
@@ -79,10 +138,43 @@ class PlaceBottomSheet extends StatelessWidget {
 
 // ---------------------- RESTAURANT ----------------------
 
-class _RestaurantSheet extends StatelessWidget {
+class _RestaurantSheet extends StatefulWidget {
   final String title;
 
   const _RestaurantSheet({required this.title});
+
+  @override
+  State<_RestaurantSheet> createState() => _RestaurantSheetState();
+}
+
+class _RestaurantSheetState extends State<_RestaurantSheet> {
+  final List<_FoodEntry> _history = [
+    const _FoodEntry(time: '1:30 PM', text: 'Pasta with red sauce'),
+    const _FoodEntry(time: '2:10 PM', text: 'Pita: spaghetti with minced meat'),
+    const _FoodEntry(time: '3:15 PM', text: 'Chicken with rice'),
+    const _FoodEntry(time: '4:05 PM', text: 'Greek salad with feta'),
+    const _FoodEntry(time: '5:20 PM', text: 'Yogurt with fruits'),
+  ];
+
+  final ScrollController _scrollController = ScrollController();
+
+  final List<String> _foodOptions = const [
+    'Pasta with red sauce',
+    'Pita: spaghetti with minced meat',
+    'Chicken with rice',
+    'Greek salad with feta',
+    'Yogurt with fruits',
+    'Omelette with veggies',
+    'Sandwich with turkey',
+  ];
+
+  String? _selectedFood;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +185,7 @@ class _RestaurantSheet extends StatelessWidget {
         const SizedBox(height: 8),
         Center(
           child: Text(
-            title,
+            widget.title,
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -118,13 +210,18 @@ class _RestaurantSheet extends StatelessWidget {
             color: color3.withOpacity(0.3),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _HistoryRow(time: '1:30 PM', text: 'Pasta with red sauce'),
-              _HistoryRow(time: '3:10 PM', text: 'Pita: spaghetti with minced meat'),
-              _HistoryRow(time: '6:15 PM', text: 'Chicken with rice'),
-            ],
+          child: SizedBox(
+            // περίπου 3 γραμμές ύψος αλλά scrollable
+            height: 70,
+            child: ListView.builder(
+              controller: _scrollController,
+              physics: const BouncingScrollPhysics(),
+              itemCount: _history.length,
+              itemBuilder: (context, index) {
+                final entry = _history[index];
+                return _HistoryRow(time: entry.time, text: entry.text);
+              },
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -144,20 +241,43 @@ class _RestaurantSheet extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: color3.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    value: _selectedFood,
+                    isExpanded: true,
+                    icon: const Icon(
+                      Icons.expand_more,
+                      color: color11,
+                      size: 18,
+                    ),
+                    hint: const Text(
                       'Value',
                       style: TextStyle(color: color11),
                     ),
-                    Icon(Icons.expand_more, color: color11, size: 18),
-                  ],
+                    items: _foodOptions
+                        .map(
+                          (food) => DropdownMenuItem<String>(
+                            value: food,
+                            child: Text(
+                              food,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: color11),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _selectedFood = value;
+                      });
+                    },
+                  ),
                 ),
               ),
             ),
@@ -172,7 +292,7 @@ class _RestaurantSheet extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: () {},
+              onPressed: _onSharePressed,
               child: const Text('Share'),
             ),
           ],
@@ -183,6 +303,40 @@ class _RestaurantSheet extends StatelessWidget {
       ],
     );
   }
+
+  void _onSharePressed() {
+    if (_selectedFood == null) {
+      return;
+    }
+
+    final now = TimeOfDay.now();
+    final formattedTime =
+        MaterialLocalizations.of(context).formatTimeOfDay(now);
+
+    setState(() {
+      _history.add(
+        _FoodEntry(time: formattedTime, text: _selectedFood!),
+      );
+    });
+
+    // Μετά το rebuild, κάνε scroll στο κάτω μέρος
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+}
+
+class _FoodEntry {
+  final String time;
+  final String text;
+
+  const _FoodEntry({required this.time, required this.text});
 }
 
 class _HistoryRow extends StatelessWidget {
@@ -509,23 +663,25 @@ class _PhotoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 66,
+      height: 130,
       child: Row(
         children: [
           _PhotoBox(isBig: true),
-          const SizedBox(width: 8),
+          const SizedBox(width: 15),
           Column(
             children: const [
+              SizedBox(height: 5),
               _PhotoBox(),
-              SizedBox(height: 6),
+              SizedBox(height: 5),
               _PhotoBox(),
             ],
           ),
-          const Spacer(),
+          const SizedBox(width: 15),
           Column(
             children: const [
+              SizedBox(height: 5),
               _PhotoBox(),
-              SizedBox(height: 6),
+              SizedBox(height: 5),
               _PhotoBox(),
             ],
           ),
@@ -543,8 +699,8 @@ class _PhotoBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: isBig ? 80 : 40,
-      height: isBig ? 60 : 28,
+      width: isBig ? 160 : 60,
+      height: isBig ? 120 : 56,
       decoration: BoxDecoration(
         color: color3.withOpacity(0.5),
         borderRadius: BorderRadius.circular(10),
