@@ -47,6 +47,7 @@ class _MapPageState extends State<MapPage> {
       'title': 'Building Z',
       'type': PlaceType.building,
     },
+    
   ];
 
   void _onMapZoomChanged(double zoom) {
