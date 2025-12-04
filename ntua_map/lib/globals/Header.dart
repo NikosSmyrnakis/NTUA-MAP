@@ -27,7 +27,7 @@ class HeaderRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: color2.withOpacity(0.6),
+              color: color1.withValues(alpha: 0.8),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: color1),
             ),
@@ -36,7 +36,7 @@ class HeaderRow extends StatelessWidget {
                 Text(
                   'XP:$xp',
                   style: const TextStyle(
-                    color: color10,
+                    color: color8,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

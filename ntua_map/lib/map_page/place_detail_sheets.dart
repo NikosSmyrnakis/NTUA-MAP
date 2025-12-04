@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'restaurant.dart';
 import 'library.dart';
 import 'building.dart';
-import '../colors.dart';
+import '../globals/colors.dart';
 
 enum PlaceType {
   restaurant,
@@ -16,11 +16,15 @@ enum PlaceType {
 class PlaceBottomSheet extends StatelessWidget {
   final PlaceType type;
   final String title;
+  final List<String>? levelNames;
+  final List<String>? floorImages;
 
   const PlaceBottomSheet({
     super.key,
     required this.type,
     required this.title,
+    this.levelNames,
+    this.floorImages,
   });
 
   @override
@@ -134,7 +138,7 @@ class PlaceBottomSheet extends StatelessWidget {
           subtitle: 'Open every working day from 9am to 6pm',
         );
       case PlaceType.building:
-        return BuildingSheet(title: title);
+        return BuildingSheet(title: title, levelNames: levelNames ?? [], floorImages: floorImages ?? []);
     }
   }
 }

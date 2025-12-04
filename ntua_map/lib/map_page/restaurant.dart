@@ -1,6 +1,6 @@
 // ---------------------- RESTAURANT ----------------------
 import 'package:flutter/material.dart';
-import '../colors.dart';
+import '../globals/colors.dart';
 import 'place_detail_sheets.dart';
 
 class RestaurantSheet extends StatefulWidget {

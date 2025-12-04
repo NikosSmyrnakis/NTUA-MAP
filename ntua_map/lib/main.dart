@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'map_page/map_page.dart'; // Import the MapPage file
-import 'colors.dart'; // Import the colors file
+import 'globals/colors.dart'; // Import the colors file
 
 void main() {
   runApp(const MapApp());

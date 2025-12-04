@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import '../colors.dart';
-import 'map_page.dart';
-import 'place_detail_sheets.dart';
+import '../globals/colors.dart';
+import 'place_detail_sheets.dart'; 
+import 'building.dart';
+
 // Dummy data for the keywords and their corresponding screens
 class Keyword {
   final String name;
-  final String screenName;
-  final PlaceBottomSheet halfscreen;
+  final Widget halfscreen;
 
-  Keyword({required this.name, required this.screenName, required this.halfscreen });
+  Keyword({required this.name, required this.halfscreen });
 }
 
 class SearchBarClass extends StatefulWidget {
@@ -21,38 +21,76 @@ class SearchBarClass extends StatefulWidget {
 class SearchBarClassState extends State<SearchBarClass> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode(); // For managing focus
+  static const _floor1 = BuildingFloorPlanSheet(title: 'floor 1', floorImage: 'ECE1.png');
   final List<Keyword> _keywords = [
-    Keyword(name: 'Room 1.1.1', screenName: 'Floor1', halfscreen: PlaceBottomSheet(type: PlaceType.building, title: 'Room 1.1.1')),
-    Keyword(name: 'Central Library', screenName: 'LibraryScreen', halfscreen: PlaceBottomSheet(type: PlaceType.centralLibrary, title: 'Central Library')),
-    Keyword(name: 'ECE Library', screenName: 'EceLibraryScreen', halfscreen: PlaceBottomSheet(type: PlaceType.eceLibrary, title: 'ECE Library')),
-    Keyword(name: 'Restaurant', screenName: 'RestaurantScreen', halfscreen: PlaceBottomSheet(type: PlaceType.restaurant, title: 'Restaurant')),
+    Keyword(name: 'Room 1.1.1', halfscreen: _floor1,),
+    Keyword(name: 'Central Library', halfscreen: PlaceBottomSheet(type: PlaceType.centralLibrary, title: 'Central Library')),
+    Keyword(name: 'ECE Library', halfscreen: PlaceBottomSheet(type: PlaceType.eceLibrary, title: 'ECE Library')),
+    Keyword(name: 'Restaurant', halfscreen: PlaceBottomSheet(type: PlaceType.restaurant, title: 'Restaurant')),
     // Add more keywords as needed
   ];
 
   List<Keyword> _filteredKeywords = [];
   bool _isOptionsVisible = false; // To control visibility of suggestions
 
+  // START FIX: Focus Management Setup
+
   @override
   void initState() {
     super.initState();
-    _filteredKeywords = _keywords; // Initially show all keywords
+    _filteredKeywords = _keywords;
+    
+    // 1. Add listener to the FocusNode to track when the field is active
+    _focusNode.addListener(_onFocusChange);
+  }
+  
+  @override
+  void dispose() {
+    // 2. Clean up resources
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    _controller.dispose();
+    super.dispose();
   }
 
+  void _onFocusChange() {
+    // 3. When focus is gained/lost, recalculate visibility
+    Future.delayed(const Duration(milliseconds: 150), () {
+    setState(() {
+      if (_focusNode.hasFocus) {
+          // If the TextField gains focus, re-filter/show results
+          _filterKeywords(_controller.text);
+      } else {
+          // If focus is lost (tap outside), hide the options immediately
+          _isOptionsVisible = false;
+
+      }
+    });
+    });
+  }
+  // END FIX
+
   void _filterKeywords(String query) {
+    if (query.isNotEmpty){
     setState(() {
       _filteredKeywords = _keywords
           .where((keyword) =>
               keyword.name.toLowerCase().contains(query.toLowerCase()))
           .toList();
-      _isOptionsVisible = _filteredKeywords.isNotEmpty; // Show options only if there are results
+      // FIX: Visibility now relies on focus AND filter results
+      _isOptionsVisible = _focusNode.hasFocus && _filteredKeywords.isNotEmpty; 
     });
+    }
   }
 
   void _onKeywordSelected(Keyword keyword) {
-    _dismissOptions();
+    // 1. Hide the options and keyboard first
+    _dismissOptions(); 
     _controller.clear();
-    debugPrint('Selected keyword: ${keyword.name}, Screen: ${keyword.screenName}, Halfscreen: ${keyword.halfscreen}');
-    // Here you can navigate to the corresponding screen if needed
+    
+    debugPrint('Selected keyword: ${keyword.name}, Halfscreen: ${keyword.halfscreen}');
+    
+    // 2. Open the half-screen sheet
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -62,77 +100,71 @@ class SearchBarClassState extends State<SearchBarClass> {
   }
 
   void _dismissOptions() {
-    setState(() {
-      _isOptionsVisible = false;
+    // This function hides the options by removing focus, which triggers _onFocusChange
+        setState(() {
+          // If focus is lost (tap outside), hide the options immediately
+          _isOptionsVisible = false;
+      
     });
-    _focusNode.unfocus(); // Close the keyboard when tapping outside
   }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      // The outer GestureDetector correctly handles the 'tap outside' event by calling _dismissOptions, 
+      // which triggers unfocusing.
       child: GestureDetector(
-        onTap: _dismissOptions, // Dismiss options when tapping outside
+        onTap: _dismissOptions,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: color2.withOpacity(0.6),
-            borderRadius: BorderRadius.circular(12),
+            color: color1.withValues(alpha: 0.8),
+            borderRadius: BorderRadius.circular(30),
           ),
           child: Column(
             children: [
+              const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.search, color: color1),
+                  const SizedBox(height: 16),
+                  const Icon(Icons.search, color: color2),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextField(
                       controller: _controller,
-                      focusNode: _focusNode, // Attach the focus node
-                      onChanged: _filterKeywords, // Filter on text change
+                      focusNode: _focusNode, // Attached listener here
+                      onChanged: _filterKeywords, 
                       decoration: const InputDecoration(
                         hintText: 'Search',
-                        hintStyle: TextStyle(color: color1),
+                        hintStyle: TextStyle(color: color2),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.zero,
                         isDense: true,
                       ),
-                      style: const TextStyle(color: color11),
+                      style: const TextStyle(color: color2),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: color1.withOpacity(0.6),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: const Text(
-                      'Z',
-                      style: TextStyle(
-                        color: color11,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.menu, color: color1),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.mic, color: color1),
+                  const Icon(Icons.mic, color: color2),
                 ],
               ),
               const SizedBox(height: 8),
+              
               // Show options only if the search bar has focus and matches are found
               if (_isOptionsVisible)
-                ..._filteredKeywords.map((keyword) {
-                  return ListTile(
-                    title: Text(keyword.name),
-                    onTap: () => _onKeywordSelected(keyword),
-                  );
-                }).toList(),
-              if (_isOptionsVisible && _filteredKeywords.isEmpty)
-                const Center(child: Text('No results found')),
+                // FIX: Added a Column wrapper around suggestions for proper layout
+                Column(
+                  children: [
+                    ..._filteredKeywords.map((keyword) {
+                      return ListTile(
+                        title: Text(keyword.name, style: const TextStyle(color: color2)),
+                        onTap: () => _onKeywordSelected(keyword),
+                      );
+                    }).toList(),
+                    if (_filteredKeywords.isEmpty)
+                      const Center(child: Text('No results found')),
+                  ],
+                ),
             ],
           ),
         ),

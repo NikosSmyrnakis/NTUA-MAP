@@ -8,9 +8,9 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 90,
+      height: 60,
       decoration: BoxDecoration(
-        color: color2.withOpacity(0.7),
+        color: color1.withValues(alpha: 0.8),
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(25),
           topRight: Radius.circular(25),
@@ -46,7 +46,7 @@ class _NavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = isSelected ? color11 : color1;
+    final Color color = isSelected ? color2 : color2.withValues(alpha: 0.5);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
