@@ -1,7 +1,8 @@
-// ---------------------- RESTAURANT ----------------------
 import 'package:flutter/material.dart';
+import 'package:firebase_database/firebase_database.dart';  // Firebase Database import
 import '../globals/colors.dart';
 import 'place_detail_sheets.dart';
+import 'package:firebase_core/firebase_core.dart';  // For Firebase initialization
 
 class RestaurantSheet extends StatefulWidget {
   final String title;
@@ -13,16 +14,8 @@ class RestaurantSheet extends StatefulWidget {
 }
 
 class RestaurantSheetState extends State<RestaurantSheet> {
-  final List<_FoodEntry> _history = [
-    const _FoodEntry(time: '1:30 PM', text: 'Pasta with red sauce'),
-    const _FoodEntry(time: '2:10 PM', text: 'Pita: spaghetti with minced meat'),
-    const _FoodEntry(time: '3:15 PM', text: 'Chicken with rice'),
-    const _FoodEntry(time: '4:05 PM', text: 'Greek salad with feta'),
-    const _FoodEntry(time: '5:20 PM', text: 'Yogurt with fruits'),
-  ];
-
+  final List<_FoodEntry> _history = [];
   final ScrollController _scrollController = ScrollController();
-
   final List<String> _foodOptions = const [
     'Pasta with red sauce',
     'Pita: spaghetti with minced meat',
@@ -36,6 +29,12 @@ class RestaurantSheetState extends State<RestaurantSheet> {
   String? _selectedFood;
 
   @override
+  void initState() {
+    super.initState();
+    _loadFoodHistory();  // Load the food history from Firebase when widget is initialized
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
@@ -43,135 +42,181 @@ class RestaurantSheetState extends State<RestaurantSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const StatusRow(isOpen: true),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            widget.title,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: color11,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
+    return FutureBuilder(
+      future: _ensureFirebaseInitialized(),  // Ensure Firebase is initialized
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Center(child: CircularProgressIndicator());  // Show a loading spinner while waiting for Firebase
+        }
 
-        // Food history
-        const Text(
-          'Food History:',
-          style: TextStyle(
-            color: color11,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: color3.withOpacity(0.3),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: SizedBox(
-            // περίπου 3 γραμμές ύψος αλλά scrollable
-            height: 70,
-            child: ListView.builder(
-              controller: _scrollController,
-              physics: const BouncingScrollPhysics(),
-              itemCount: _history.length,
-              itemBuilder: (context, index) {
-                final entry = _history[index];
-                return _HistoryRow(time: entry.time, text: entry.text);
-              },
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
+        if (snapshot.hasError) {
+          return Center(child: Text('Error initializing Firebase: ${snapshot.error}'));
+        }
 
-        // What food did you have?
-        Row(
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Expanded(
+            const StatusRow(isOpen: true),
+            const SizedBox(height: 8),
+            Center(
               child: Text(
-                'What food did you have?',
-                style: TextStyle(
+                widget.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
                   color: color11,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: color3.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(8),
+            const SizedBox(height: 16),
+
+            // Food history display
+            const Text(
+              'Food History:',
+              style: TextStyle(
+                color: color11,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: color3.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: SizedBox(
+                height: 70,
+                child: ListView.builder(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: _history.length,
+                  itemBuilder: (context, index) {
+                    final entry = _history[index];
+                    return _HistoryRow(time: entry.time, text: entry.text);
+                  },
                 ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: _selectedFood,
-                    isExpanded: true,
-                    icon: const Icon(
-                      Icons.expand_more,
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Dropdown to select food
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'What food did you have?',
+                    style: TextStyle(
                       color: color11,
-                      size: 18,
+                      fontWeight: FontWeight.w500,
                     ),
-                    hint: const Text(
-                      'Value',
-                      style: TextStyle(color: color11),
-                    ),
-                    items: _foodOptions
-                        .map(
-                          (food) => DropdownMenuItem<String>(
-                            value: food,
-                            child: Text(
-                              food,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: color11),
-                            ),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (value) {
-                      setState(() {
-                        _selectedFood = value;
-                      });
-                    },
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color2,
-                foregroundColor: color11,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: color3.withOpacity(0.3),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: _selectedFood,
+                        isExpanded: true,
+                        icon: const Icon(
+                          Icons.expand_more,
+                          color: color11,
+                          size: 18,
+                        ),
+                        hint: const Text(
+                          'Select food',
+                          style: TextStyle(color: color11),
+                        ),
+                        items: _foodOptions
+                            .map(
+                              (food) => DropdownMenuItem<String>(
+                                value: food,
+                                child: Text(
+                                  food,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: color11),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (value) {
+                          setState(() {
+                            _selectedFood = value;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              onPressed: _onSharePressed,
-              child: const Text('Share'),
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: color2,
+                    foregroundColor: color11,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: _onSharePressed,  // Trigger method to upload the selected food
+                  child: const Text('Share'),
+                ),
+              ],
             ),
+            const SizedBox(height: 16),
+            const PhotoRow(),  // If you have any additional widgets to display
           ],
-        ),
-
-        const SizedBox(height: 16),
-        const PhotoRow(),
-      ],
+        );
+      },
     );
   }
 
-  void _onSharePressed() {
+  Future<void> _ensureFirebaseInitialized() async {
+    // This ensures Firebase is initialized
+    try {
+      await Firebase.initializeApp();
+      print("Firebase initialized successfully");
+    } catch (e) {
+      print("Error initializing Firebase: $e");
+      throw Exception('Firebase initialization failed');
+    }
+  }
+
+  // Load the food history from Firebase
+  void _loadFoodHistory() {
+    final database = FirebaseDatabase.instance.ref('food_history');
+    database.once().then((DatabaseEvent snapshot) {
+      // Check if the snapshot exists
+      if (snapshot.snapshot.exists) {
+        final data = snapshot.snapshot.value as Map<dynamic, dynamic>;
+        setState(() {
+          _history.clear();
+          data.forEach((key, value) {
+            final foodEntry = value as Map<dynamic, dynamic>;
+            final time = foodEntry['time'] ?? '';
+            final text = foodEntry['text'] ?? '';
+            _history.add(_FoodEntry(time: time, text: text));  // Add data to the list
+          });
+        });
+      } else {
+        print("No food history found.");
+      }
+    }).catchError((e) {
+      print("Error loading food history: $e");  // Error handling if the fetch fails
+    });
+  }
+
+  // Upload the new meal to Firebase
+  void _onSharePressed() async {
     if (_selectedFood == null) {
-      return;
+      return;  // Don't upload if no food item is selected
     }
 
     final now = TimeOfDay.now();
@@ -181,19 +226,31 @@ class RestaurantSheetState extends State<RestaurantSheet> {
     setState(() {
       _history.add(
         _FoodEntry(time: formattedTime, text: _selectedFood!),
-      );
+      );  // Add the selected food to history list
     });
 
-    // Μετά το rebuild, κάνε scroll στο κάτω μέρος
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+    // Save the new food entry to Firebase
+    final database = FirebaseDatabase.instance.ref('food_history');
+    try {
+      await database.push().set({
+        'time': formattedTime,
+        'text': _selectedFood,
+      });
+      print("New food entry uploaded successfully");
+
+      // Scroll to the bottom
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(
+            _scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut,
+          );
+        }
+      });
+    } catch (e) {
+      print("Error uploading food entry: $e");
+    }
   }
 }
 
