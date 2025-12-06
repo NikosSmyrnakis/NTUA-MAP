@@ -63,7 +63,7 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3,),
     );
   }
 

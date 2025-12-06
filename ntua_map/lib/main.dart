@@ -25,24 +25,30 @@ void main() async {
     print("Error initializing Firebase: $e");
   }
 
-  runApp(MapApp()); // Run the app after Firebase is initialized
+  runApp(const NTUAmapApp()); // Run the app after Firebase is initialized
 }
 
-class MapApp extends StatelessWidget {
-  const MapApp({super.key});
+
+class NTUAmapApp extends StatelessWidget {
+  const NTUAmapApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'NTUAmap',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: color3, // Using color3 (Blue-Grey)
-          brightness: Brightness.dark,
-        ),
+        scaffoldBackgroundColor: color4,
         useMaterial3: true,
       ),
-      home: const SettingsPage(), // Use MapPage as the home widget
+      initialRoute: '/map',
+      routes: {
+        '/map': (context) => const MapPage(),
+        '/settings': (context) => const SettingsPage(),
+        // μπορείς αργότερα να προσθέσεις:
+        // '/connect': (context) => const ConnectPage(),
+        // '/chatbot': (context) => const ChatBotPage(),
+      },
     );
   }
 }

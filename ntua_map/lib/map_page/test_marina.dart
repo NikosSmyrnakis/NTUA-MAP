@@ -183,7 +183,7 @@ class _MarinaTestState extends State<MarinaTest> {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(),
+       bottomNavigationBar: const CustomBottomNavBar(currentIndex: 0,),
     );
   }
 }
