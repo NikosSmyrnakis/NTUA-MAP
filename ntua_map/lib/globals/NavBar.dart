@@ -31,7 +31,7 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 60,
+      height: 70,
       decoration: BoxDecoration(
         color: color1.withValues(alpha: 0.8),
         borderRadius: const BorderRadius.only(
