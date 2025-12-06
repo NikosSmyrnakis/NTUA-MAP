@@ -4,10 +4,9 @@ import 'package:latlong2/latlong.dart';
 
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
-import '../globals/Header.dart';
+import '../globals/XP.dart';
 import 'place_detail_sheets.dart';
 import 'searchbar.dart';
-
 
 const double initialZoom = 17;
 
@@ -22,8 +21,10 @@ class _MapPageState extends State<MapPage> {
   final MapController _mapController = MapController();
 
   // NTUA Zografos
-  static final LatLng targetLocation =
-      LatLng(37.97772491205569, 23.783703732406362);
+  static final LatLng targetLocation = LatLng(
+    37.97772491205569,
+    23.783703732406362,
+  );
 
   double markerSize = 17.0;
 
@@ -60,14 +61,19 @@ class _MapPageState extends State<MapPage> {
     });
   }
 
- void _onMapTapped(LatLng position) {
-  debugPrint('Map tapped at: ${position.latitude}, ${position.longitude}');
-  
-  // This command removes focus from the currently focused widget (the TextField in SearchBarClass),
-  // causing the FocusNode listener to trigger and hide the options.
-}
+  void _onMapTapped(LatLng position) {
+    debugPrint('Map tapped at: ${position.latitude}, ${position.longitude}');
 
-  void _openPlaceSheet(PlaceType type, String title, {List<String>? levelNames, List<String>? floorImages}) {
+    // This command removes focus from the currently focused widget (the TextField in SearchBarClass),
+    // causing the FocusNode listener to trigger and hide the options.
+  }
+
+  void _openPlaceSheet(
+    PlaceType type,
+    String title, {
+    List<String>? levelNames,
+    List<String>? floorImages,
+  }) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -112,8 +118,12 @@ class _MapPageState extends State<MapPage> {
                 markers: markersData.map((marker) {
                   return Marker(
                     point: marker['location'] as LatLng,
-                    width: marker['emoji'] != null ? markerSize*2 : markerSize,
-                    height: marker['emoji'] != null ? markerSize*2 : markerSize,
+                    width: marker['emoji'] != null
+                        ? markerSize * 2
+                        : markerSize,
+                    height: marker['emoji'] != null
+                        ? markerSize * 2
+                        : markerSize,
                     child: GestureDetector(
                       onTap: () {
                         _openPlaceSheet(
@@ -127,18 +137,18 @@ class _MapPageState extends State<MapPage> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: color7.withAlpha(50),
-                          border: Border.all(
-                            color: color11,
-                            width: 2.0,
-                          ),
+                          border: Border.all(color: color11, width: 2.0),
                         ),
                         child: Center(
-                          child: marker['emoji'] != null 
-                            ? Text(
-                                marker['emoji']!,
-                                style: TextStyle(fontSize: markerSize/2).copyWith(color: color8), // Adjust size as needed
-                              )
-                            : null,
+                          child: marker['emoji'] != null
+                              ? Text(
+                                  marker['emoji']!,
+                                  style: TextStyle(fontSize: markerSize / 2)
+                                      .copyWith(
+                                        color: color8,
+                                      ), // Adjust size as needed
+                                )
+                              : null,
                         ),
                       ),
                     ),
@@ -154,11 +164,7 @@ class _MapPageState extends State<MapPage> {
             left: 0,
             right: 0,
             child: const Column(
-              children: [
-                HeaderRow(title: 'NTUA MAP', xp: 126, titleColor: color14,),
-                SizedBox(height: 10),
-                SearchBarClass(),
-              ],
+              children: [HeaderRow(), SizedBox(height: 10), SearchBarClass()],
             ),
           ),
 
@@ -182,5 +188,3 @@ class _MapPageState extends State<MapPage> {
     );
   }
 }
-
-

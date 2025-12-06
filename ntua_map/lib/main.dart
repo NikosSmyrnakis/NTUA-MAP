@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';  // Import Firebase Core
-import 'package:firebase_database/firebase_database.dart';  // Import Firebase Database
+import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
+import 'package:firebase_database/firebase_database.dart'; // Import Firebase Database
 import 'map_page/map_page.dart'; // Import the MapPage file
 import 'globals/colors.dart'; // Import the colors file
+import 'settings_page.dart'; // Import the SettingsPage file
+import 'map_page/test_marina.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();  // Ensure proper initialization of Flutter
+  WidgetsFlutterBinding.ensureInitialized(); // Ensure proper initialization of Flutter
 
   // Initialize Firebase with the default app (no custom name)
   try {
@@ -23,7 +25,7 @@ void main() async {
     print("Error initializing Firebase: $e");
   }
 
-  runApp(MapApp());  // Run the app after Firebase is initialized
+  runApp(MapApp()); // Run the app after Firebase is initialized
 }
 
 class MapApp extends StatelessWidget {
@@ -40,7 +42,7 @@ class MapApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MapPage(), // Use MapPage as the home widget
+      home: const SettingsPage(), // Use MapPage as the home widget
     );
   }
 }
