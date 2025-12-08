@@ -41,6 +41,8 @@ dependencies:
 
   flutter_map: 8.2.2         # Update this too, as it's a direct dep
   # ... other direct dependencies you have
+  google_fonts: ^6.2.1       # Google Fonts package for bubbly fonts
+  flutter_nfc_kit: ^3.6.0    # NFC functionality
 
 
 dev_dependencies:

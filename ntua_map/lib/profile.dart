@@ -5,6 +5,9 @@ import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
+import 'profile_settings.dart';
+import 'roadmap.dart';
+
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
 
@@ -50,7 +53,6 @@ class _ProfilePageState extends State<ProfilePage> {
               // tap οπουδήποτε έξω -> κλείνει το keyboard
               onTap: () => FocusScope.of(context).unfocus(),
               child: SingleChildScrollView(
-                // <-- ΚΥΡΙΑ ΠΡΟΣΘΗΚΗ
                 child: Padding(
                   padding: EdgeInsets.all(media.size.width * 0.04), // 4% πλάτος
                   child: Column(
@@ -133,16 +135,26 @@ class _ProfilePageState extends State<ProfilePage> {
                       // ---------- BUTTONS ----------
                       _ProfileButton(
                         label: 'Profile Settings',
-                        onTap: () => _showMessage(
-                          context,
-                          'You clicked on Profile Settings',
-                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const ProfileSettingsPage(),
+                            ),
+                          );
+                        },
                       ),
 
                       _ProfileButton(
                         label: 'Roadmap',
-                        onTap: () =>
-                            _showMessage(context, 'You clicked on Roadmap'),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const RoadmapPage(),
+                            ),
+                          );
+                        },
                       ),
 
                       // extra κενό για να μη "κολλάει" στο bottom nav
@@ -164,7 +176,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../globals/colors.dart'; // Importing colors from your colors.dart
+import 'package:google_fonts/google_fonts.dart';
 
 /// Define font size and weight styles
 
@@ -22,7 +23,7 @@ TextStyle smallTextStyle({Color? color}) {
   return TextStyle(
     fontSize: fontSizeSmall,
     fontWeight: fontWeightRegular,
-    color: color ?? color8, // Default color is black (color8)
+    color: color ?? color8,
   );
 }
 
@@ -31,7 +32,7 @@ TextStyle mediumTextStyle({Color? color}) {
   return TextStyle(
     fontSize: fontSizeMedium,
     fontWeight: fontWeightRegular,
-    color: color ?? color8, // Default color is black (color8)
+    color: color ?? color8,
   );
 }
 
@@ -40,7 +41,7 @@ TextStyle largeTextStyle({Color? color}) {
   return TextStyle(
     fontSize: fontSizeLarge,
     fontWeight: fontWeightMedium,
-    color: color ?? color8, // Default color is black (color8)
+    color: color ?? color8,
   );
 }
 
@@ -49,7 +50,7 @@ TextStyle extraLargeTextStyle({Color? color}) {
   return TextStyle(
     fontSize: fontSizeExtraLarge,
     fontWeight: fontWeightBold,
-    color: color ?? color8, // Default color is black (color8)
+    color: color ?? color8,
   );
 }
 
@@ -58,6 +59,33 @@ TextStyle boldTextStyle({Color? color}) {
   return TextStyle(
     fontSize: fontSizeMedium,
     fontWeight: fontWeightBold,
-    color: color ?? color8, // Default color is black (color8)
+    color: color ?? color8,
+  );
+}
+
+/// SUPER BUBBLY style for roadmap numbers
+///
+/// Tip: if you add a custom font in pubspec (e.g. "RoadmapBubble"),
+/// set `fontFamily: 'RoadmapBubble'` below.
+
+TextStyle bubblyNumberTextStyle({
+  double fontSize = fontSizeExtraLarge,
+  Color? color,
+}) {
+  return GoogleFonts.fredoka(
+    // very round / bubbly font
+    fontSize: fontSize,
+    fontWeight: FontWeight.w800, // extra thick
+    letterSpacing: 1.5,
+    height: 1.0,
+    color: color ?? Colors.white,
+    shadows: [
+      Shadow(
+        // tiny shadow = fake outline / extra volume
+        offset: const Offset(0, 2),
+        blurRadius: 0,
+        color: Colors.black.withOpacity(0.25),
+      ),
+    ],
   );
 }
