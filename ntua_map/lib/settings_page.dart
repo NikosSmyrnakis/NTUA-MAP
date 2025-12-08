@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
-import '../globals/titles.dart'; // <- CenteredTitleBar
+import '../globals/titles.dart'; // CenteredTitleBar
+import '../globals/fonts.dart'; // <-- text styles
+
+import 'about.dart';
+import 'notifications.dart';
+import 'profile.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -15,62 +20,100 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: color12, // light pink background
 
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(media.size.width * 0.04), // 4% πλάτος
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Κεντραρισμένος τίτλος σελίδας
-              const CenteredTitleBar(
-                title: 'Settings',
-                showBack: false,
-                icon: Icons.settings,
+      body: Stack(
+        children: [
+          // ------- ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ (ΤΙΤΛΟΣ + BUTTONS) -------
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(media.size.width * 0.04), // 4% πλάτος
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // αφήνουμε χώρο κάτω από το XP που είναι σε Positioned
+                  SizedBox(height: verticalGap * 3),
+
+                  // Κεντραρισμένος τίτλος σελίδας
+                  const CenteredTitleBar(
+                    title: 'Settings',
+                    showBack: false,
+                    icon: Icons.settings,
+                  ),
+
+                  SizedBox(height: verticalGap),
+
+                  _SettingsButton(
+                    icon: Icons.person,
+                    label: 'Profile',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProfilePage(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _SettingsButton(
+                    icon: Icons.notifications,
+                    label: 'Notifications',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const NotificationsPage(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _SettingsButton(
+                    icon: Icons.info_outline,
+                    label: 'About',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AboutPage(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _SettingsButton(
+                    icon: Icons.logout,
+                    label: 'Log out',
+                    onTap: () =>
+                        _showMessage(context, 'You clicked on Log out'),
+                  ),
+                ],
               ),
-              SizedBox(height: verticalGap),
-
-              // XP bubble από το XP.dart
-              const HeaderRow(),
-
-              SizedBox(height: verticalGap),
-
-              _SettingsButton(
-                icon: Icons.person,
-                label: 'Profile',
-                onTap: () => _showMessage(context, 'You clicked on Profile'),
-              ),
-
-              _SettingsButton(
-                icon: Icons.notifications,
-                label: 'Notifications',
-                onTap: () =>
-                    _showMessage(context, 'You clicked on Notifications'),
-              ),
-
-              _SettingsButton(
-                icon: Icons.info_outline,
-                label: 'About',
-                onTap: () => _showMessage(context, 'You clicked on About'),
-              ),
-
-              _SettingsButton(
-                icon: Icons.logout,
-                label: 'Log out',
-                onTap: () => _showMessage(context, 'You clicked on Log out'),
-              ),
-            ],
+            ),
           ),
-        ),
+
+          // ------- XP BUBBLE ΣΤΙΣ ΙΔΙΕΣ ΣΥΝΤΕΤΑΓΜΕΝΕΣ ΜΕ ConnectPage / MapPage -------
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            left: 0,
+            right: 0,
+            child: const HeaderRow(),
+          ),
+        ],
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3,),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 
-  void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+  static void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: smallTextStyle(color: color11), // άσπρα γράμματα στο snackbar
+        ),
+      ),
+    );
   }
 }
 
@@ -91,10 +134,7 @@ class _SettingsButton extends StatelessWidget {
       children: [
         ListTile(
           leading: Icon(icon, color: color8),
-          title: Text(
-            label,
-            style: const TextStyle(color: color8, fontSize: 18),
-          ),
+          title: Text(label, style: mediumTextStyle()),
           onTap: onTap,
         ),
         const Divider(color: color8),

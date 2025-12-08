@@ -4,10 +4,7 @@ import '../globals/colors.dart';
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
 
-  const CustomBottomNavBar({
-    super.key,
-    required this.currentIndex,
-  });
+  const CustomBottomNavBar({super.key, required this.currentIndex});
 
   void _handleTap(BuildContext context, int index) {
     if (index == currentIndex) return; // ήδη εδώ, μη κάνεις τίποτα
@@ -99,13 +96,7 @@ class _NavBarItem extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: color),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 10,
-            ),
-          ),
+          Text(label, style: TextStyle(color: color, fontSize: 10)),
         ],
       ),
     );

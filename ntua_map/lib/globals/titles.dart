@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import '../globals/colors.dart';
+import '../globals/fonts.dart'; // Importing fonts.dart
 
 class CenteredTitleBar extends StatelessWidget {
   final String title;
   final bool showBack;
   final VoidCallback? onBack;
-  final IconData? icon; // optional εικονίδιο δίπλα στον τίτλο
+  final IconData? icon; // optional icon next to the title
 
   const CenteredTitleBar({
     super.key,
@@ -18,11 +19,10 @@ class CenteredTitleBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final double barHeight = media.size.height * 0.12; // 12% ύψος
-    final double horizontalPad = media.size.width * 0.06; // 6% πλάτος
+    final double barHeight = media.size.height * 0.12; // 12% height
+    final double horizontalPad = media.size.width * 0.06; // 6% width
     final double base = media.size.shortestSide;
-    final double fontSize = base * 0.06; // ~6% short side
-    final double iconSize = base * 0.07; // λίγο μεγαλύτερο
+    final double iconSize = base * 0.07; // slightly larger icon
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalPad),
@@ -40,7 +40,7 @@ class CenteredTitleBar extends StatelessWidget {
                 ),
               ),
 
-            // ΚΕΝΤΡΑΡΙΣΜΕΝΟ: icon + title σαν ένα block
+            // Centered: icon + title as a block
             Center(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -52,11 +52,9 @@ class CenteredTitleBar extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: extraLargeTextStyle(
                       color: color8,
-                      fontWeight: FontWeight.bold,
-                      fontSize: fontSize,
-                    ),
+                    ), // Using the extraLargeTextStyle from fonts.dart
                   ),
                 ],
               ),

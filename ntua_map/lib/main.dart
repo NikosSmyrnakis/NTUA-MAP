@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
-import 'package:firebase_database/firebase_database.dart'; // Import Firebase Database
+// Import Firebase Database
 import 'map_page/map_page.dart'; // Import the MapPage file
 import 'globals/colors.dart'; // Import the colors file
 import 'settings_page.dart'; // Import the SettingsPage file
-import 'map_page/test_marina.dart';
+import 'connect.dart'; // Import the ConnectPage file
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Ensure proper initialization of Flutter
@@ -28,7 +28,6 @@ void main() async {
   runApp(const NTUAmapApp()); // Run the app after Firebase is initialized
 }
 
-
 class NTUAmapApp extends StatelessWidget {
   const NTUAmapApp({super.key});
 
@@ -37,16 +36,12 @@ class NTUAmapApp extends StatelessWidget {
     return MaterialApp(
       title: 'NTUAmap',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: color4,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(scaffoldBackgroundColor: color4, useMaterial3: true),
       initialRoute: '/map',
       routes: {
         '/map': (context) => const MapPage(),
         '/settings': (context) => const SettingsPage(),
-        // μπορείς αργότερα να προσθέσεις:
-        // '/connect': (context) => const ConnectPage(),
+        '/connect': (context) => const ConnectPage(),
         // '/chatbot': (context) => const ChatBotPage(),
       },
     );

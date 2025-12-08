@@ -21,7 +21,7 @@ class _MapPageState extends State<MapPage> {
   final MapController _mapController = MapController();
 
   // NTUA Zografos
-  static final LatLng targetLocation = LatLng(
+  static const LatLng targetLocation = LatLng(
     37.97772491205569,
     23.783703732406362,
   );
@@ -31,22 +31,22 @@ class _MapPageState extends State<MapPage> {
   /// Markers + πληροφορία για το ποιο sheet θα ανοίξει
   final List<Map<String, dynamic>> markersData = [
     {
-      'location': LatLng(37.97780890501733, 23.784550777141877),
+      'location': const LatLng(37.97780890501733, 23.784550777141877),
       'title': 'Central Restaurant',
       'type': PlaceType.restaurant,
     },
     {
-      'location': LatLng(37.97847496571573, 23.781970653792584),
+      'location': const LatLng(37.97847496571573, 23.781970653792584),
       'title': 'Central Library',
       'type': PlaceType.centralLibrary,
     },
     {
-      'location': LatLng(37.97944237389803, 23.78280020609911),
+      'location': const LatLng(37.97944237389803, 23.78280020609911),
       'title': 'Library ECE',
       'type': PlaceType.eceLibrary,
     },
     {
-      'location': LatLng(37.9791, 23.7833),
+      'location': const LatLng(37.9791, 23.7833),
       'title': 'Νέο κτ. Ηλεκτρολόγων Μηχανικών',
       'type': PlaceType.building,
       'levelNames': ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
@@ -100,9 +100,7 @@ class _MapPageState extends State<MapPage> {
               initialCenter: targetLocation,
               initialZoom: initialZoom.toDouble(),
               onPositionChanged: (position, hasGesture) {
-                if (position.zoom != null) {
-                  _onMapZoomChanged(position.zoom!);
-                }
+                _onMapZoomChanged(position.zoom);
               },
               onTap: (tapPosition, latLng) => _onMapTapped(latLng),
               interactionOptions: const InteractionOptions(
@@ -184,7 +182,7 @@ class _MapPageState extends State<MapPage> {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 0,),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 0),
     );
   }
 }

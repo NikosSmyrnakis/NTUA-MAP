@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import '../globals/colors.dart';
+import '../globals/NavBar.dart';
+import '../globals/XP.dart';
+import '../globals/titles.dart'; // CenteredTitleBar
+import '../globals/fonts.dart'; // text styles
+
+class ConnectPage extends StatelessWidget {
+  const ConnectPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final double verticalGap = media.size.height * 0.02; // ~2% ύψος
+
+    return Scaffold(
+      backgroundColor: color12, // light pink background
+
+      body: Stack(
+        children: [
+          // ------- ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ (ΤΙΤΛΟΣ + BUTTONS) -------
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(media.size.width * 0.04), // 4% πλάτος
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // αφήνουμε χώρο κάτω από το XP που είναι σε Positioned
+                  SizedBox(height: verticalGap * 3),
+
+                  // Κεντραρισμένος τίτλος σελίδας
+                  const CenteredTitleBar(
+                    title: 'Connect',
+                    showBack: false,
+                    icon: Icons.people,
+                  ),
+
+                  SizedBox(height: verticalGap),
+
+                  _ConnectButton(
+                    icon: Icons.person,
+                    label: 'Board',
+                    onTap: () => _showMessage(context, 'You clicked on Board'),
+                  ),
+
+                  _ConnectButton(
+                    icon: Icons.book,
+                    label: 'Events',
+                    onTap: () => _showMessage(context, 'You clicked on Events'),
+                  ),
+
+                  _ConnectButton(
+                    icon: Icons.restaurant,
+                    label: 'Restaurant',
+                    onTap: () =>
+                        _showMessage(context, 'You clicked on Restaurant'),
+                  ),
+
+                  _ConnectButton(
+                    icon: Icons.library_books,
+                    label: 'Libraries',
+                    onTap: () =>
+                        _showMessage(context, 'You clicked on Libraries'),
+                  ),
+
+                  _ConnectButton(
+                    icon: Icons.nfc,
+                    label: 'Scan NFC',
+                    onTap: () =>
+                        _showMessage(context, 'You clicked on Scan NFC'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // ------- XP BUBBLE ΣΤΙΣ ΙΔΙΕΣ ΣΥΝΤΕΤΑΓΜΕΝΕΣ ΜΕ MapPage -------
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            left: 0,
+            right: 0,
+            child: const HeaderRow(),
+          ),
+        ],
+      ),
+
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
+    );
+  }
+
+  static void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message, style: smallTextStyle(color: color11)),
+      ),
+    );
+  }
+}
+
+class _ConnectButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _ConnectButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final double gap = media.size.height * 0.01; // ~1% ύψος
+    final double buttonHeight = media.size.height * 0.07; // ύψος button ~7%
+    final double radius = buttonHeight * 0.4; // radius ανάλογος του ύψους
+    final double horizontalPad = media.size.width * 0.06;
+    final double iconTextSpace = media.size.width * 0.03;
+
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          height: buttonHeight,
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              decoration: BoxDecoration(
+                color: color5,
+                borderRadius: BorderRadius.circular(radius), // pill shape
+              ),
+              padding: EdgeInsets.symmetric(horizontal: horizontalPad),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Icon(icon, color: color8),
+                  SizedBox(width: iconTextSpace),
+                  Text(label, style: mediumTextStyle(color: color8)),
+                ],
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: gap),
+      ],
+    );
+  }
+}

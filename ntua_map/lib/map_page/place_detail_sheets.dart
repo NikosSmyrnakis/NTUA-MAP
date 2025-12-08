@@ -6,12 +6,7 @@ import 'library.dart';
 import 'building.dart';
 import '../globals/colors.dart';
 
-enum PlaceType {
-  restaurant,
-  centralLibrary,
-  eceLibrary,
-  building,
-}
+enum PlaceType { restaurant, centralLibrary, eceLibrary, building }
 
 class PlaceBottomSheet extends StatelessWidget {
   final PlaceType type;
@@ -29,18 +24,18 @@ class PlaceBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  final media = MediaQuery.of(context);
-  final shortestSide = media.size.shortestSide;
-  final screenHeight = media.size.height;
-  final isLandscape = media.orientation == Orientation.landscape;
-  final isTabletOrDesktop = shortestSide >= 835;
+    final media = MediaQuery.of(context);
+    final shortestSide = media.size.shortestSide;
+    final screenHeight = media.size.height;
+    final isLandscape = media.orientation == Orientation.landscape;
+    final isTabletOrDesktop = shortestSide >= 835;
 
-  // New condition: device is small AND portrait AND short height
-  final bool isSmallPhone = !isTabletOrDesktop && !isLandscape && screenHeight < 700;
+    // New condition: device is small AND portrait AND short height
+    final bool isSmallPhone =
+        !isTabletOrDesktop && !isLandscape && screenHeight < 700;
 
     // Παλιά λογική ύψους (για tablet / desktop / landscape)
-    final double heightFactor =
-        (isTabletOrDesktop || isLandscape) ? 0.9 : 0.55;
+    final double heightFactor = (isTabletOrDesktop || isLandscape) ? 0.9 : 0.55;
 
     // 👉 Σε μικρά κινητά: DraggableScrollableSheet + scrollable content
     if (isSmallPhone) {
@@ -114,9 +109,7 @@ class PlaceBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Expanded(
-              child: _buildContent(context),
-            ),
+            Expanded(child: _buildContent(context)),
           ],
         ),
       ),
@@ -138,30 +131,28 @@ class PlaceBottomSheet extends StatelessWidget {
           subtitle: 'Open every working day from 9am to 6pm',
         );
       case PlaceType.building:
-        return BuildingSheet(title: title, levelNames: levelNames ?? [], floorImages: floorImages ?? []);
+        return BuildingSheet(
+          title: title,
+          levelNames: levelNames ?? [],
+          floorImages: floorImages ?? [],
+        );
     }
   }
 }
-
-
-
-
-
 
 // ---------------------- COMMON SMALL WIDGETS ----------------------
 
 class StatusRow extends StatelessWidget {
   final bool isOpen;
 
-  const StatusRow({required this.isOpen});
+  const StatusRow({super.key, required this.isOpen});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Container(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: isOpen ? Colors.green.shade500 : Colors.red.shade400,
             borderRadius: BorderRadius.circular(20),
@@ -177,27 +168,27 @@ class StatusRow extends StatelessWidget {
 }
 
 class PhotoRow extends StatelessWidget {
-  const PhotoRow();
+  const PhotoRow({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return const SizedBox(
       height: 130,
       child: Row(
         children: [
           _PhotoBox(isBig: true),
-          const SizedBox(width: 15),
+          SizedBox(width: 15),
           Column(
-            children: const [
+            children: [
               SizedBox(height: 5),
               _PhotoBox(),
               SizedBox(height: 5),
               _PhotoBox(),
             ],
           ),
-          const SizedBox(width: 15),
+          SizedBox(width: 15),
           Column(
-            children: const [
+            children: [
               SizedBox(height: 5),
               _PhotoBox(),
               SizedBox(height: 5),
@@ -224,17 +215,13 @@ class _PhotoBox extends StatelessWidget {
         color: color3.withOpacity(0.5),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: const Icon(
-        Icons.image,
-        size: 18,
-        color: color11,
-      ),
+      child: const Icon(Icons.image, size: 18, color: color11),
     );
   }
 }
 
 class EmojiRow extends StatelessWidget {
-  const EmojiRow();
+  const EmojiRow({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -242,12 +229,7 @@ class EmojiRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: emojis
-          .map(
-            (e) => Text(
-              e,
-              style: const TextStyle(fontSize: 26),
-            ),
-          )
+          .map((e) => Text(e, style: const TextStyle(fontSize: 26)))
           .toList(),
     );
   }

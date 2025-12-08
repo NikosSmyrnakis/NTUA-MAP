@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_database/firebase_database.dart';  // Firebase Database import
+import 'package:firebase_database/firebase_database.dart'; // Firebase Database import
 import '../globals/colors.dart';
 import 'place_detail_sheets.dart';
-import 'package:firebase_core/firebase_core.dart';  // For Firebase initialization
+import 'package:firebase_core/firebase_core.dart'; // For Firebase initialization
 
 class RestaurantSheet extends StatefulWidget {
   final String title;
 
-  const RestaurantSheet({required this.title});
+  const RestaurantSheet({super.key, required this.title});
 
   @override
   State<RestaurantSheet> createState() => RestaurantSheetState();
@@ -31,7 +31,7 @@ class RestaurantSheetState extends State<RestaurantSheet> {
   @override
   void initState() {
     super.initState();
-    _loadFoodHistory();  // Load the food history from Firebase when widget is initialized
+    _loadFoodHistory(); // Load the food history from Firebase when widget is initialized
   }
 
   @override
@@ -43,14 +43,18 @@ class RestaurantSheetState extends State<RestaurantSheet> {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: _ensureFirebaseInitialized(),  // Ensure Firebase is initialized
+      future: _ensureFirebaseInitialized(), // Ensure Firebase is initialized
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());  // Show a loading spinner while waiting for Firebase
+          return const Center(
+            child: CircularProgressIndicator(),
+          ); // Show a loading spinner while waiting for Firebase
         }
 
         if (snapshot.hasError) {
-          return Center(child: Text('Error initializing Firebase: ${snapshot.error}'));
+          return Center(
+            child: Text('Error initializing Firebase: ${snapshot.error}'),
+          );
         }
 
         return Column(
@@ -73,10 +77,7 @@ class RestaurantSheetState extends State<RestaurantSheet> {
             // Food history display
             const Text(
               'Food History:',
-              style: TextStyle(
-                color: color11,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(color: color11, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
             Container(
@@ -115,7 +116,10 @@ class RestaurantSheetState extends State<RestaurantSheet> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: color3.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(8),
@@ -159,19 +163,22 @@ class RestaurantSheetState extends State<RestaurantSheet> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: color2,
                     foregroundColor: color11,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: _onSharePressed,  // Trigger method to upload the selected food
+                  onPressed:
+                      _onSharePressed, // Trigger method to upload the selected food
                   child: const Text('Share'),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            const PhotoRow(),  // If you have any additional widgets to display
+            const PhotoRow(), // If you have any additional widgets to display
           ],
         );
       },
@@ -192,50 +199,55 @@ class RestaurantSheetState extends State<RestaurantSheet> {
   // Load the food history from Firebase
   void _loadFoodHistory() {
     final database = FirebaseDatabase.instance.ref('food_history');
-    database.once().then((DatabaseEvent snapshot) {
-      // Check if the snapshot exists
-      if (snapshot.snapshot.exists) {
-        final data = snapshot.snapshot.value as Map<dynamic, dynamic>;
-        setState(() {
-          _history.clear();
-          data.forEach((key, value) {
-            final foodEntry = value as Map<dynamic, dynamic>;
-            final time = foodEntry['time'] ?? '';
-            final text = foodEntry['text'] ?? '';
-            _history.add(_FoodEntry(time: time, text: text));  // Add data to the list
-          });
+    database
+        .once()
+        .then((DatabaseEvent snapshot) {
+          // Check if the snapshot exists
+          if (snapshot.snapshot.exists) {
+            final data = snapshot.snapshot.value as Map<dynamic, dynamic>;
+            setState(() {
+              _history.clear();
+              data.forEach((key, value) {
+                final foodEntry = value as Map<dynamic, dynamic>;
+                final time = foodEntry['time'] ?? '';
+                final text = foodEntry['text'] ?? '';
+                _history.add(
+                  _FoodEntry(time: time, text: text),
+                ); // Add data to the list
+              });
+            });
+          } else {
+            print("No food history found.");
+          }
+        })
+        .catchError((e) {
+          print(
+            "Error loading food history: $e",
+          ); // Error handling if the fetch fails
         });
-      } else {
-        print("No food history found.");
-      }
-    }).catchError((e) {
-      print("Error loading food history: $e");  // Error handling if the fetch fails
-    });
   }
 
   // Upload the new meal to Firebase
   void _onSharePressed() async {
     if (_selectedFood == null) {
-      return;  // Don't upload if no food item is selected
+      return; // Don't upload if no food item is selected
     }
 
     final now = TimeOfDay.now();
-    final formattedTime =
-        MaterialLocalizations.of(context).formatTimeOfDay(now);
+    final formattedTime = MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(now);
 
     setState(() {
       _history.add(
         _FoodEntry(time: formattedTime, text: _selectedFood!),
-      );  // Add the selected food to history list
+      ); // Add the selected food to history list
     });
 
     // Save the new food entry to Firebase
     final database = FirebaseDatabase.instance.ref('food_history');
     try {
-      await database.push().set({
-        'time': formattedTime,
-        'text': _selectedFood,
-      });
+      await database.push().set({'time': formattedTime, 'text': _selectedFood});
       print("New food entry uploaded successfully");
 
       // Scroll to the bottom
@@ -285,10 +297,7 @@ class _HistoryRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                color: color11,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: color11, fontSize: 12),
             ),
           ),
         ],

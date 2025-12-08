@@ -7,10 +7,7 @@ class LibrarySheet extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const LibrarySheet({
-    required this.title,
-    required this.subtitle,
-  });
+  const LibrarySheet({super.key, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +27,10 @@ class LibrarySheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Center(
+        const Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               Icon(Icons.star, size: 18, color: color10),
               Icon(Icons.star, size: 18, color: color10),
               Icon(Icons.star, size: 18, color: color10),
@@ -46,10 +43,7 @@ class LibrarySheet extends StatelessWidget {
         Center(
           child: Text(
             subtitle,
-            style: const TextStyle(
-              color: color11,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: color11, fontSize: 12),
           ),
         ),
         const SizedBox(height: 16),
@@ -57,10 +51,7 @@ class LibrarySheet extends StatelessWidget {
         const SizedBox(height: 16),
         const Text(
           'Were there seats to sit?',
-          style: TextStyle(
-            color: color11,
-            fontWeight: FontWeight.w500,
-          ),
+          style: TextStyle(color: color11, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
         const EmojiRow(),
