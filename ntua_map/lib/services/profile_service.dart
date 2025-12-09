@@ -1,0 +1,34 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'auth_service.dart';
+
+class ProfileService {
+  final FirebaseFirestore _db = FirebaseFirestore.instanceFor(
+    app: Firebase.app('authApp'),
+  );
+
+  Future<Map<String, dynamic>?> getMyProfile() async {
+    final user = AuthService().currentUser;
+    if (user == null) return null;
+
+    final snap = await _db.collection('users').doc(user.uid).get();
+    return snap.data();
+  }
+
+  /// ✅ Update ΜΟΝΟ τα fields που δίνεις
+  Future<void> updateMyProfile(Map<String, dynamic> fields) async {
+    final user = AuthService().currentUser;
+    if (user == null) return;
+
+    await _db.collection('users').doc(user.uid).set({
+      ...fields,
+      'email': user.email,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+
+    if (fields.containsKey('name')) {
+      await user.updateDisplayName(fields['name'] as String);
+    }
+  }
+}
+

@@ -166,11 +166,29 @@ class _MapPageState extends State<MapPage> {
             ),
           ),
 
+	// ------------- NEW: CHATBOT FAB ------------- M
+          Positioned(
+            right: 20,
+            bottom: 190, // Placed 70px above the Recenter button (120 + 70)
+            child: FloatingActionButton(
+              heroTag: "chatBtn", // <--- UNIQUE TAG REQUIRED
+              onPressed: () {
+                Navigator.pushNamed(context, '/chatbot');
+              },
+              shape: const CircleBorder(),
+              backgroundColor: Colors.blueAccent, // Or use color3/color4 from your globals
+              foregroundColor: Colors.white,
+              child: const Icon(Icons.chat_bubble_outline),
+            ),
+          ),
+
+
           // ------------- RECENTER FAB -------------
           Positioned(
             right: 20,
             bottom: 120,
             child: FloatingActionButton(
+              heroTag: "recenterBtn",
               onPressed: () {
                 _mapController.move(targetLocation, initialZoom);
               },

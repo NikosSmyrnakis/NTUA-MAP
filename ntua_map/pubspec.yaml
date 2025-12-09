@@ -33,7 +33,7 @@ dependencies:
   firebase_auth: 6.1.2       # Update this
   firebase_core: 4.2.1       # Update this
   firebase_database: 12.1.0  # Update this
-  intl: 0.20.2               # Update this
+  intl: 0.19.0             # 0.20.2 -> 0.19.0 gia na trexei to chatbot - Gemini leei lgka den tha kanei problhma
 
   # Explicitly list these even if they are transitive for better control
   firebase_auth_web: 6.1.0   # Update this
@@ -44,6 +44,13 @@ dependencies:
   google_fonts: ^6.2.1       # Google Fonts package for bubbly fonts
   flutter_nfc_kit: ^3.6.0    # NFC functionality
 
+  
+  # For chatbot:
+  google_generative_ai: ^0.4.0
+  dash_chat_2: ^0.0.21
+  
+  # Gia bash dedomenwn me stoixeia xrhstvn
+  cloud_firestore: ^6.1.0
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +78,10 @@ flutter:
     - assets/connect/
     - assets/roadmap/
 
+    - assets/ChatbotFiles/ChatbotInfo.txt
+    - assets/ChatbotFiles/chatbotimage.png
+    - assets/ChatbotFiles/chatbot_bg.png
+    
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
