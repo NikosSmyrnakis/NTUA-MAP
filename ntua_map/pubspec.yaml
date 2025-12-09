@@ -67,6 +67,15 @@ flutter:
     - assets/ECELibrary/
     - assets/ECE/
     - assets/Restaurant/
+    
+    - assets/connect/calendar.png
+    - assets/roadmap/certificate_active.png
+    - assets/roadmap/certificate_inactive.png
+    - assets/roadmap/chest_active.png
+    - assets/roadmap/chest_inactive.png
+    - assets/roadmap/hat.png
+    - assets/roadmap/pill_active.png
+    - assets/roadmap/pill_inactive.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
