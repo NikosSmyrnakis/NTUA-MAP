@@ -9,6 +9,8 @@ import 'about.dart';
 import 'notifications.dart';
 import 'profile.dart';
 
+import 'services/auth_service.dart';
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -81,11 +83,20 @@ class SettingsPage extends StatelessWidget {
                   ),
 
                   _SettingsButton(
-                    icon: Icons.logout,
-                    label: 'Log out',
-                    onTap: () =>
-                        _showMessage(context, 'You clicked on Log out'),
-                  ),
+		    icon: Icons.logout,
+		    label: 'Log out',
+		    onTap: () async {
+		      await AuthService().signOut(); // sign out από authApp
+
+		      if (!context.mounted) return;
+
+		      Navigator.pushNamedAndRemoveUntil(
+		        context,
+		        '/login',
+		        (route) => false, // καθαρίζει όλο το back stack
+		      );
+		    },
+		  ),
                 ],
               ),
             ),
