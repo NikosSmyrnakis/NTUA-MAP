@@ -66,6 +66,7 @@ flutter:
       - assets/floors/ECE1.png
       - assets/floors/ECE2.png
       - assets/floors/ECE3.png
+<<<<<<< Updated upstream
       - assets/CentralLibrary/image1.jpg
       - assets/CentralLibrary/image2.jpg
       - assets/CentralLibrary/image3.jpg
@@ -86,6 +87,16 @@ flutter:
       - assets/Restaurant/image3.jpg
       - assets/Restaurant/image4.jpg
       - assets/Restaurant/image5.jpg
+=======
+      - assets/connect/calendar.png
+      - assets/roadmap/certificate_active.png
+      - assets/roadmap/certificate_inactive.png
+      - assets/roadmap/chest_active.png
+      - assets/roadmap/chest_inactive.png
+      - assets/roadmap/hat.png
+      - assets/roadmap/pill_active.png
+      - assets/roadmap/pill_inactive.png
+>>>>>>> Stashed changes
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
