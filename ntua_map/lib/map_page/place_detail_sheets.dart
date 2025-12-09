@@ -168,31 +168,93 @@ class StatusRow extends StatelessWidget {
 }
 
 class PhotoRow extends StatelessWidget {
-  const PhotoRow({super.key});
+  final List<ImageProvider> images;
+
+  const PhotoRow({
+    super.key,
+    required this.images,
+  });
+
+  void _openGallery(BuildContext context, int initialIndex) {
+    showDialog(
+      context: context,
+      barrierDismissible: true, // tap έξω για κλείσιμο
+      barrierColor: Colors.black.withOpacity(0.6),
+      builder: (context) {
+        final pageController = PageController(initialPage: initialIndex);
+
+        return Center(
+          child: FractionallySizedBox(
+            widthFactor: 0.9,  // λίγο μικρότερο από full width
+            heightFactor: 0.6, // και από height
+            child: Material(
+              color: Colors.transparent,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: PageView.builder(
+                  controller: pageController,
+                  itemCount: images.length,
+                  itemBuilder: (context, index) {
+                    return Container(
+                      color: Colors.black,
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Image(
+                          image: images[index],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    // Για το layout σου θεωρώ ότι έχεις 5 εικόνες.
+    // Αν έχεις λιγότερες, βάλε checks ή άλλαξε το layout.
+    return SizedBox(
       height: 130,
       child: Row(
         children: [
-          _PhotoBox(isBig: true),
-          SizedBox(width: 15),
+          _PhotoBox(
+            isBig: true,
+            image: images[0],
+            onTap: () => _openGallery(context, 0),
+          ),
+          const SizedBox(width: 15),
           Column(
             children: [
-              SizedBox(height: 5),
-              _PhotoBox(),
-              SizedBox(height: 5),
-              _PhotoBox(),
+              const SizedBox(height: 5),
+              _PhotoBox(
+                image: images[1],
+                onTap: () => _openGallery(context, 1),
+              ),
+              const SizedBox(height: 5),
+              _PhotoBox(
+                image: images[2],
+                onTap: () => _openGallery(context, 2),
+              ),
             ],
           ),
-          SizedBox(width: 15),
+          const SizedBox(width: 15),
           Column(
             children: [
-              SizedBox(height: 5),
-              _PhotoBox(),
-              SizedBox(height: 5),
-              _PhotoBox(),
+              const SizedBox(height: 5),
+              _PhotoBox(
+                image: images[3],
+                onTap: () => _openGallery(context, 3),
+              ),
+              const SizedBox(height: 5),
+              _PhotoBox(
+                image: images[4],
+                onTap: () => _openGallery(context, 4),
+              ),
             ],
           ),
         ],
@@ -203,22 +265,45 @@ class PhotoRow extends StatelessWidget {
 
 class _PhotoBox extends StatelessWidget {
   final bool isBig;
+  final ImageProvider? image;
+  final VoidCallback? onTap;
 
-  const _PhotoBox({this.isBig = false});
+  const _PhotoBox({
+    this.isBig = false,
+    this.image,
+    this.onTap,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: isBig ? 160 : 60,
-      height: isBig ? 120 : 56,
-      decoration: BoxDecoration(
-        color: color3.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(10),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: isBig ? 160 : 60,
+        height: isBig ? 120 : 56,
+        decoration: BoxDecoration(
+          color: color3.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: image != null
+              ? Image(
+                  image: image!,
+                  fit: BoxFit.cover,
+                )
+              : const Icon(
+                  Icons.image,
+                  size: 18,
+                  color: color11,
+                ),
+        ),
       ),
-      child: const Icon(Icons.image, size: 18, color: color11),
     );
   }
 }
+
 
 class EmojiRow extends StatelessWidget {
   const EmojiRow({super.key});

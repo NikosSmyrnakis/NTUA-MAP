@@ -47,7 +47,7 @@ class _MapPageState extends State<MapPage> {
     },
     {
       'location': const LatLng(37.9791, 23.7833),
-      'title': 'Νέο κτ. Ηλεκτρολόγων Μηχανικών',
+      'title': 'New Building ECE',
       'type': PlaceType.building,
       'levelNames': ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
       'floorImages': ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],

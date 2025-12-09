@@ -33,48 +33,69 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
   }
 
   void _showDeleteDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      barrierDismissible: false, // tap outside doesn’t close
-      builder: (ctx) {
-        return AlertDialog(
-          title: Text('Delete Account', style: mediumTextStyle()),
-          content: Text(
-            'Are you sure you want to delete your account? '
-            'This will permanently erase your account.',
-            style: smallTextStyle(),
-            textAlign: TextAlign.center,
-          ),
-          actionsAlignment: MainAxisAlignment.spaceBetween,
-          actions: [
-            Expanded(
-              child: TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text('Cancel', style: mediumTextStyle()),
-              ),
-            ),
-            const VerticalDivider(width: 0),
-            Expanded(
-              child: TextButton(
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'You pressed Delete',
-                        style: smallTextStyle(color: color11),
-                      ),
+  final rootContext = context; // keep the Scaffold context
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (dialogCtx) {
+      return AlertDialog(
+        title: Text('Delete Account', style: mediumTextStyle()),
+        content: Text(
+          'Are you sure you want to delete your account? '
+          'This will permanently erase your account.',
+          style: smallTextStyle(),
+          textAlign: TextAlign.center,
+        ),
+        actionsPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        contentPadding:
+            const EdgeInsets.only(top: 16, left: 24, right: 24, bottom: 8),
+
+        // put a Row *inside* actions, not Expanded directly
+        actions: [
+          SizedBox(
+            width: double.infinity,
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(dialogCtx).pop(),
+                    child: Text('Cancel', style: mediumTextStyle()),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.of(dialogCtx).pop();
+
+                      ScaffoldMessenger.of(rootContext).clearSnackBars();
+                      ScaffoldMessenger.of(rootContext).showSnackBar(
+                        SnackBar(
+                          behavior: SnackBarBehavior.floating,
+                          backgroundColor: color8,
+                          content: Text(
+                            'You pressed Delete',
+                            style: smallTextStyle(color: color11),
+                          ),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      'Delete',
+                      style: mediumTextStyle().copyWith(color: color9),
                     ),
-                  );
-                },
-                child: Text('Delete', style: mediumTextStyle()),
-              ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        );
-      },
-    );
-  }
+          ),
+        ],
+      );
+    },
+  );
+}
+
 
   @override
   Widget build(BuildContext context) {

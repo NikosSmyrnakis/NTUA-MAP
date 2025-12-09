@@ -66,6 +66,26 @@ flutter:
       - assets/floors/ECE1.png
       - assets/floors/ECE2.png
       - assets/floors/ECE3.png
+      - assets/CentralLibrary/image1.jpg
+      - assets/CentralLibrary/image2.jpg
+      - assets/CentralLibrary/image3.jpg
+      - assets/CentralLibrary/image4.jpg
+      - assets/CentralLibrary/image5.jpg
+      - assets/ECELibrary/image1.jpg
+      - assets/ECELibrary/image2.jpg
+      - assets/ECELibrary/image3.jpg
+      - assets/ECELibrary/image4.jpg
+      - assets/ECELibrary/image5.jpg
+      - assets/ECE/image1.jpg
+      - assets/ECE/image2.jpg
+      - assets/ECE/image3.jpg
+      - assets/ECE/image4.jpg
+      - assets/ECE/image5.jpg
+      - assets/Restaurant/image1.jpg
+      - assets/Restaurant/image2.jpg
+      - assets/Restaurant/image3.jpg
+      - assets/Restaurant/image4.jpg
+      - assets/Restaurant/image5.jpg
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

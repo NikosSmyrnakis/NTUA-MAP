@@ -92,6 +92,7 @@ class BuildingSheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
+        if(title == 'New Building ECE')...[
         const Center(
           child: Text(
             'School: Electrical Engineering',
@@ -99,7 +100,15 @@ class BuildingSheet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        const PhotoRow(),
+        const PhotoRow(
+        images: [
+          AssetImage('assets/ECE/image1.jpg'),
+          AssetImage('assets/ECE/image2.jpg'),
+          AssetImage('assets/ECE/image3.jpg'),
+          AssetImage('assets/ECE/image4.jpg'),
+          AssetImage('assets/ECE/image5.jpg'),
+        ],
+        )],
         const SizedBox(height: 16),
 
         // --- Conditional Floor Plan Section ---
