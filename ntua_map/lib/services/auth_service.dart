@@ -1,40 +1,100 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart'; // <--- Χρειάζεται αυτό
+import 'package:firebase_core/firebase_core.dart';
 
 class AuthService {
-  // ΑΝΤΙ ΓΙΑ: FirebaseAuth.instance (που παίρνει του Νίκου)
-  // ΓΡΑΦΟΥΜΕ ΑΥΤΟ:
-  
-  final FirebaseAuth _auth = FirebaseAuth.instanceFor(
-    app: Firebase.app('authApp'), // <--- Καλούμε το δικό σου app με το όνομα που δώσαμε στο main
-  );
-
-  // Ο υπόλοιπος κώδικας μένει ΑΚΡΙΒΩΣ ΙΔΙΟΣ!
-  // Όλες οι εντολές (_auth.signIn...) θα γίνονται πλέον στο δικό σου project.
+  // ✅ secondary FirebaseAuth (authApp)
+  FirebaseAuth get _auth =>
+      FirebaseAuth.instanceFor(app: Firebase.app('authApp'));
 
   User? get currentUser => _auth.currentUser;
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  Future<void> signIn({required String email, required String password}) async {
-    await _auth.signInWithEmailAndPassword(email: email, password: password);
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    await _auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
   }
 
-  // --- 3. SIGN UP (Εγγραφή) ---
-  Future<void> signUp({required String email, required String password}) async {
+  Future<void> signUp({
+    required String email,
+    required String password,
+  }) async {
     await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
   }
 
-  // --- 4. SIGN OUT (Αποσύνδεση) ---
+  Future<void> resetPassword({required String email}) async {
+    await _auth.sendPasswordResetEmail(email: email);
+  }
+
   Future<void> signOut() async {
     await _auth.signOut();
   }
 
-  // --- 5. RESET PASSWORD (Επαναφορά κωδικού) ---
-  Future<void> resetPassword({required String email}) async {
-    await _auth.sendPasswordResetEmail(email: email);
+  // =========================
+  // ✅ Reauth (απαραίτητο για password/delete)
+  // =========================
+  Future<void> reauthenticateWithPassword(String currentPassword) async {
+    final user = currentUser;
+    final email = user?.email;
+
+    if (user == null || email == null) {
+      throw FirebaseAuthException(
+        code: "no-user",
+        message: "No user logged in.",
+      );
+    }
+
+    final credential = EmailAuthProvider.credential(
+      email: email,
+      password: currentPassword,
+    );
+
+    await user.reauthenticateWithCredential(credential);
+  }
+
+  // =========================
+  // ✅ Change Password
+  // =========================
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: "no-user",
+        message: "No user logged in.",
+      );
+    }
+
+    await reauthenticateWithPassword(currentPassword);
+    await user.updatePassword(newPassword);
+  }
+
+  // =========================
+  // ✅ Delete Account
+  // =========================
+  Future<void> deleteAccount({
+    required String currentPassword,
+  }) async {
+    final user = currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: "no-user",
+        message: "No user logged in.",
+      );
+    }
+
+    await reauthenticateWithPassword(currentPassword);
+    await user.delete();
   }
 }
+

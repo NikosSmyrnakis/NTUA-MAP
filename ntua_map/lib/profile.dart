@@ -367,9 +367,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => const ProfileSettingsPage(),
-                            ),
+                            MaterialPageRoute(builder: (_) => const ProfileSettingsPage()),
                           );
                         },
                       ),

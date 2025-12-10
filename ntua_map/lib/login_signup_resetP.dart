@@ -11,7 +11,13 @@ const Color textColor = Colors.black;
 enum AuthView { login, signup, reset }
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  // ✅ NEW: για να μπορούμε να ανοίγουμε σε signup μετά από delete
+  final AuthView initialView;
+
+  const LoginPage({
+    super.key,
+    this.initialView = AuthView.login,
+  });
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -27,6 +33,13 @@ class _LoginPageState extends State<LoginPage> {
 
   String? errorMessage;
   bool isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // ✅ NEW: ξεκίνα από είτε login είτε signup είτε reset
+    view = widget.initialView;
+  }
 
   @override
   void dispose() {
@@ -51,10 +64,9 @@ class _LoginPageState extends State<LoginPage> {
       if (view == AuthView.login) {
         await AuthService().signIn(email: email, password: password);
 
-        // ✅ FIX: Μετά από επιτυχημένο login πήγαινε στον χάρτη
+        // ✅ Μετά από επιτυχημένο login πήγαινε στον χάρτη
         if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/map');
-
       } else if (view == AuthView.signup) {
         if (username.isEmpty) {
           setState(() => errorMessage = "Παρακαλώ συμπληρώστε Username.");
@@ -68,7 +80,7 @@ class _LoginPageState extends State<LoginPage> {
         final user = authService.currentUser;
         await user?.updateDisplayName(username);
 
-        // ✅ FIX: Μετά από επιτυχημένο signup πήγαινε στον χάρτη
+        // ✅ Μετά από επιτυχημένο signup πήγαινε στον χάρτη
         if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/map');
       }
@@ -154,7 +166,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Top row (back + title) όπως στο mock
+                // Top row (back + title)
                 SizedBox(
                   width: cardWidth,
                   child: Row(
@@ -170,7 +182,7 @@ class _LoginPageState extends State<LoginPage> {
                           },
                         )
                       else
-                        const SizedBox(width: 48), // κρατάει ευθυγράμμιση
+                        const SizedBox(width: 48),
                       Expanded(
                         child: Text(
                           titleText,
@@ -296,7 +308,8 @@ class _LoginPageState extends State<LoginPage> {
                                   mainButtonText,
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: view == AuthView.reset ? 12.5 : 14,
+                                    fontSize:
+                                        view == AuthView.reset ? 12.5 : 14,
                                   ),
                                 ),
                         ),

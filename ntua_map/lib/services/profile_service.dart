@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'auth_service.dart';
 
 class ProfileService {
+  // ✅ Firestore από το secondary app (authApp)
   final FirebaseFirestore _db = FirebaseFirestore.instanceFor(
     app: Firebase.app('authApp'),
   );
@@ -15,7 +16,7 @@ class ProfileService {
     return snap.data();
   }
 
-  /// ✅ Update ΜΟΝΟ τα fields που δίνεις
+  /// ✅ Update ΜΟΝΟ τα πεδία που δίνεις (partial autosave)
   Future<void> updateMyProfile(Map<String, dynamic> fields) async {
     final user = AuthService().currentUser;
     if (user == null) return;
@@ -29,6 +30,14 @@ class ProfileService {
     if (fields.containsKey('name')) {
       await user.updateDisplayName(fields['name'] as String);
     }
+  }
+
+  /// ✅ Διαγραφή profile doc (χρήσιμο στο delete account)
+  Future<void> deleteMyProfileDoc() async {
+    final user = AuthService().currentUser;
+    if (user == null) return;
+
+    await _db.collection('users').doc(user.uid).delete();
   }
 }
 
