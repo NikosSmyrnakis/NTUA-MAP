@@ -4,6 +4,9 @@ import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
+// σωστό path όπως στο pubspec.yaml (χωρίς ../)
+const String calendarAsset = 'assets/connect/calendar.png';
+
 class EventsPage extends StatelessWidget {
   const EventsPage({super.key});
 
@@ -28,11 +31,11 @@ class EventsPage extends StatelessWidget {
 
                   SizedBox(height: verticalGap * 1.2),
 
-                  // ΜΙΚΡΟ calendar image στο κέντρο
+                  // Μικρό calendar image στο κέντρο
                   Center(
                     child: Image.asset(
-                      '../assets/connect/calendar.png',
-                      width: media.size.width * 0.10, // πολύ μικρότερο
+                      calendarAsset,
+                      width: media.size.width * 0.10,
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -45,7 +48,7 @@ class EventsPage extends StatelessWidget {
                       child: SizedBox(
                         width: media.size.width * 0.7,
                         child: SingleChildScrollView(
-                          child: const _EventsCardSkeleton(),
+                          child: EventsCardSkeleton(),
                         ),
                       ),
                     ),
@@ -64,13 +67,13 @@ class EventsPage extends StatelessWidget {
           ),
         ],
       ),
-      // no bottomNavigationBar εδώ
+      // εδώ όντως δεν έχει bottomNavigationBar
     );
   }
 }
 
-class _EventsCardSkeleton extends StatelessWidget {
-  const _EventsCardSkeleton();
+class EventsCardSkeleton extends StatelessWidget {
+  const EventsCardSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -89,23 +92,22 @@ class _EventsCardSkeleton extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: const [
-          // όσες άδειες γραμμές θέλεις, θα γίνουν scroll
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
-          _EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
+          EventRowSkeleton(),
         ],
       ),
     );
   }
 }
 
-class _EventRowSkeleton extends StatelessWidget {
-  const _EventRowSkeleton();
+class EventRowSkeleton extends StatelessWidget {
+  const EventRowSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +120,6 @@ class _EventRowSkeleton extends StatelessWidget {
           height: rowHeight,
           child: Align(
             alignment: Alignment.centerLeft,
-            // κενό skeleton – αργότερα βάζεις κείμενο
             child: Text('', style: smallTextStyle(color: color11)),
           ),
         ),
