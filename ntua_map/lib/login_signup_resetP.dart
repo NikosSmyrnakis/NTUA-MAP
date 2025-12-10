@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/auth_service.dart';
+import 'services/profile_service.dart'; // ✅ NEW: για να γράφουμε name στο profile
 
 // Χρώματα από το Figma
 const Color backgroundColor = Color(0xFFEBD9D6);
@@ -78,7 +79,15 @@ class _LoginPageState extends State<LoginPage> {
         await authService.signUp(email: email, password: password);
 
         final user = authService.currentUser;
+
+        // ✅ κρατάμε το displayName στο Auth user όπως πριν
         await user?.updateDisplayName(username);
+
+        // ✅ NEW: γράφουμε και στο Firestore profile το field "name"
+        // ώστε το ProfilePage να το φορτώνει από data['name']
+        await ProfileService().updateMyProfile({
+          'name': username,
+        });
 
         // ✅ Μετά από επιτυχημένο signup πήγαινε στον χάρτη
         if (!mounted) return;
