@@ -5,8 +5,8 @@ import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // <-- text styles
 
-import 'about.dart';
-import 'notifications.dart';
+import 'settings/about.dart';
+import 'settings/notifications.dart';
 import 'profile.dart';
 
 import 'services/auth_service.dart';

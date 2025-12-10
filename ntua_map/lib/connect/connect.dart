@@ -6,7 +6,7 @@ import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
 // Φέρνουμε το PlaceBottomSheet & PlaceType, όπως στο MapPage
-import 'map_page/place_detail_sheets.dart';
+import '../map_page/place_detail_sheets.dart';
 import 'leader_board.dart';
 import 'events.dart';
 
