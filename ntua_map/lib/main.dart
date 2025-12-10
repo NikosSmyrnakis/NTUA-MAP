@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart'; // <--- ΝΕΟ: Χρειάζ�
 // Import Firebase Database
 import 'map_page/map_page.dart'; // Import the MapPage file
 import 'globals/colors.dart'; // Import the colors file
-import 'settings_page.dart'; // Import the SettingsPage file
+import 'settings/settings_page.dart'; // Import the SettingsPage file
 import 'connect/connect.dart'; // Import the ConnectPage file
 import 'chat_screen.dart'; // Import Chibby
 
