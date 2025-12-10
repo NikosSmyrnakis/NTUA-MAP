@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/auth_service.dart';
+import 'services/profile_service.dart'; // ✅ κρατάμε: για να γράφουμε name στο profile
 
 // Χρώματα από το Figma
 const Color backgroundColor = Color(0xFFEBD9D6);
@@ -11,7 +12,13 @@ const Color textColor = Colors.black;
 enum AuthView { login, signup, reset }
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  // ✅ Για να μπορούμε να ανοίγουμε σε signup/reset αν το θέλουμε (π.χ. μετά από delete)
+  final AuthView initialView;
+
+  const LoginPage({
+    super.key,
+    this.initialView = AuthView.login,
+  });
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -27,6 +34,13 @@ class _LoginPageState extends State<LoginPage> {
 
   String? errorMessage;
   bool isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Ξεκίνα από είτε login είτε signup είτε reset
+    view = widget.initialView;
+  }
 
   @override
   void dispose() {
@@ -51,10 +65,9 @@ class _LoginPageState extends State<LoginPage> {
       if (view == AuthView.login) {
         await AuthService().signIn(email: email, password: password);
 
-        // ✅ FIX: Μετά από επιτυχημένο login πήγαινε στον χάρτη
+        // ✅ Μετά από επιτυχημένο login πήγαινε στον χάρτη
         if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/map');
-
       } else if (view == AuthView.signup) {
         if (username.isEmpty) {
           setState(() => errorMessage = "Παρακαλώ συμπληρώστε Username.");
@@ -66,9 +79,17 @@ class _LoginPageState extends State<LoginPage> {
         await authService.signUp(email: email, password: password);
 
         final user = authService.currentUser;
+
+        // ✅ κρατάμε το displayName στο Auth user όπως πριν
         await user?.updateDisplayName(username);
 
-        // ✅ FIX: Μετά από επιτυχημένο signup πήγαινε στον χάρτη
+        // ✅ NEW: γράφουμε και στο Firestore profile το field "name"
+        // ώστε το ProfilePage να το φορτώνει από data['name']
+        await ProfileService().updateMyProfile({
+          'name': username,
+        });
+
+        // ✅ Μετά από επιτυχημένο signup πήγαινε στον χάρτη
         if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/map');
       }
