@@ -21,7 +21,7 @@ class _ChatScreenState extends State<ChatScreen> {
     firstName: 'ChatBot',
   );
 
-  List<ChatMessage> _messages = [];
+  final List<ChatMessage> _messages = [];
   GenerativeModel? _model;
   ChatSession? _chatSession;
   String? _eventData;
@@ -144,11 +144,11 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(height: 8),
 
                 // ✅ Custom header "AI   ChatBot"
-                Padding(
+                const Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                      EdgeInsets.symmetric(horizontal: 18, vertical: 6),
                   child: Row(
-                    children: const [
+                    children: [
                       Text(
                         "AI",
                         style: TextStyle(
@@ -246,10 +246,10 @@ class _ChatScreenState extends State<ChatScreen> {
                           (ChatUser user, Function? onPressAvatar,
                               Function? onLongPressAvatar) {
                         if (user.id == '2') {
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 6.0),
+                          return const Padding(
+                            padding: EdgeInsets.only(right: 6.0),
                             child: CircleAvatar(
-                              backgroundImage: const AssetImage(
+                              backgroundImage: AssetImage(
                                 'assets/ChatbotFiles/chatbotimage.png',
                               ),
                               radius: 16,

@@ -10,8 +10,8 @@ import '../globals/fonts.dart'; // text styles
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 
-import 'profile_settings.dart';
-import 'roadmap.dart';
+import 'settings/profile_settings.dart';
+import 'settings/roadmap.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -293,7 +293,9 @@ class _ProfilePageState extends State<ProfilePage> {
                             setState(() => _dob = picked);
 
                             if (_initialDob != null &&
-                                picked == _initialDob) return;
+                                picked == _initialDob) {
+                              return;
+                            }
 
                             _autoSaveField(
                                 'dob', Timestamp.fromDate(picked));
@@ -335,7 +337,9 @@ class _ProfilePageState extends State<ProfilePage> {
                             if (v == null) return;
 
                             if (_initialGender != null &&
-                                v == _initialGender) return;
+                                v == _initialGender) {
+                              return;
+                            }
 
                             _autoSaveField('gender', v);
                           },
@@ -367,9 +371,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => const ProfileSettingsPage(),
-                            ),
+                            MaterialPageRoute(builder: (_) => const ProfileSettingsPage()),
                           );
                         },
                       ),

@@ -133,7 +133,7 @@ class _NotificationRow extends StatelessWidget {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: color7,
+          activeThumbColor: color7,
           activeTrackColor: color1,
           inactiveThumbColor: color2,
           inactiveTrackColor: color1,

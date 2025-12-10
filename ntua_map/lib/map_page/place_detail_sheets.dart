@@ -31,7 +31,7 @@ class PlaceBottomSheet extends StatelessWidget {
     final isTabletOrDesktop = shortestSide >= 600;
 
     // New condition: device is small AND portrait AND short height
-    final bool isSmallPhone = false;
+    const bool isSmallPhone = false;
         //!isTabletOrDesktop && !isLandscape && screenHeight < 600;
 
     // Παλιά λογική ύψους (για tablet / desktop / landscape)
@@ -272,7 +272,6 @@ class _PhotoBox extends StatelessWidget {
     this.isBig = false,
     this.image,
     this.onTap,
-    super.key,
   });
 
   @override
