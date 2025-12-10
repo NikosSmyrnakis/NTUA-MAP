@@ -10,6 +10,9 @@ import '../globals/fonts.dart'; // text styles
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 
+import 'profile_settings.dart';
+import 'roadmap.dart';
+
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
 
@@ -361,16 +364,26 @@ class _ProfilePageState extends State<ProfilePage> {
                       // ---------- BUTTONS ----------
                       _ProfileButton(
                         label: 'Profile Settings',
-                        onTap: () => _showMessage(
-                          context,
-                          'You clicked on Profile Settings',
-                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const ProfileSettingsPage(),
+                            ),
+                          );
+                        },
                       ),
 
                       _ProfileButton(
                         label: 'Roadmap',
-                        onTap: () =>
-                            _showMessage(context, 'You clicked on Roadmap'),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const RoadmapPage(),
+                            ),
+                          );
+                        },
                       ),
 
                       SizedBox(height: media.size.height * 0.08),
@@ -390,7 +403,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }

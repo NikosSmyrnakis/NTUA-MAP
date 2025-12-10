@@ -124,36 +124,42 @@ class RestaurantSheetState extends State<RestaurantSheet> {
                       color: color3.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: _selectedFood,
-                        isExpanded: true,
-                        icon: const Icon(
-                          Icons.expand_more,
-                          color: color11,
-                          size: 18,
-                        ),
-                        hint: const Text(
-                          'Select food',
-                          style: TextStyle(color: color11),
-                        ),
-                        items: _foodOptions
-                            .map(
-                              (food) => DropdownMenuItem<String>(
-                                value: food,
-                                child: Text(
-                                  food,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(color: color11),
+                    child: Theme(
+                      data: Theme.of(context).copyWith(
+                        // 👇 αυτό ορίζει το background του ανοιχτού dropdown menu
+                        canvasColor: color3,
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          value: _selectedFood,
+                          isExpanded: true,
+                          icon: const Icon(
+                            Icons.expand_more,
+                            color: color11,
+                            size: 18,
+                          ),
+                          hint: const Text(
+                            'Select food',
+                            style: TextStyle(color: color11),
+                          ),
+                          items: _foodOptions
+                              .map(
+                                (food) => DropdownMenuItem<String>(
+                                  value: food,
+                                  child: Text(
+                                    food,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(color: color11),
+                                  ),
                                 ),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (value) {
-                          setState(() {
-                            _selectedFood = value;
-                          });
-                        },
+                              )
+                              .toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedFood = value;
+                            });
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -178,7 +184,15 @@ class RestaurantSheetState extends State<RestaurantSheet> {
               ],
             ),
             const SizedBox(height: 16),
-            const PhotoRow(), // If you have any additional widgets to display
+            const PhotoRow(
+            images: [
+              AssetImage('assets/Restaurant/image1.jpg'),
+              AssetImage('assets/Restaurant/image2.jpg'),
+              AssetImage('assets/Restaurant/image3.jpg'),
+              AssetImage('assets/Restaurant/image4.jpg'),
+              AssetImage('assets/Restaurant/image5.jpg'),
+            ],
+            ), // If you have any additional widgets to display
           ],
         );
       },

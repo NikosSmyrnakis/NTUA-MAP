@@ -49,6 +49,10 @@ dependencies:
   # Gia bash dedomenwn me stoixeia xrhstvn
   cloud_firestore: ^6.1.0
 
+  google_fonts: ^6.2.1       # Google Fonts package for bubbly fonts
+  flutter_nfc_kit: ^3.6.0    # NFC functionality
+
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -57,7 +61,7 @@ dev_dependencies:
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
+  # rules and activating additional lint rules.
   flutter_lints: ^2.0.0
 
 # For information on the generic Dart part of this file, see the
@@ -66,14 +70,27 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
-      - assets/floors/ECE0.png
-      - assets/floors/ECE1.png
-      - assets/floors/ECE2.png
-      - assets/floors/ECE3.png
-      - assets/ChatbotFiles/ChatbotInfo.txt
-      - assets/ChatbotFiles/chatbotimage.png
-      - assets/ChatbotFiles/chatbot_bg.png
-      
+    # Main assets folders
+    - assets/floors/
+    - assets/CentralLibrary/
+    - assets/ECELibrary/
+    - assets/ECE/
+    - assets/Restaurant/
+    
+    - assets/connect/calendar.png
+    - assets/roadmap/certificate_active.png
+    - assets/roadmap/certificate_inactive.png
+    - assets/roadmap/chest_active.png
+    - assets/roadmap/chest_inactive.png
+    - assets/roadmap/hat.png
+    - assets/roadmap/pill_active.png
+    - assets/roadmap/pill_inactive.png
+
+    # Chatbot assets (keep explicit list)
+    - assets/ChatbotFiles/ChatbotInfo.txt
+    - assets/ChatbotFiles/chatbotimage.png
+    - assets/ChatbotFiles/chatbot_bg.png
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -109,3 +126,4 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+

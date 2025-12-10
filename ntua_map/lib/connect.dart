@@ -5,8 +5,33 @@ import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
+// Φέρνουμε το PlaceBottomSheet & PlaceType, όπως στο MapPage
+import 'map_page/place_detail_sheets.dart';
+import 'leader_board.dart';
+import 'events.dart';
+
 class ConnectPage extends StatelessWidget {
   const ConnectPage({super.key});
+
+  void _openPlaceSheet(
+    BuildContext context, {
+    required PlaceType type,
+    required String title,
+    List<String>? levelNames,
+    List<String>? floorImages,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => PlaceBottomSheet(
+        type: type,
+        title: title,
+        levelNames: levelNames,
+        floorImages: floorImages,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,27 +65,53 @@ class ConnectPage extends StatelessWidget {
                   _ConnectButton(
                     icon: Icons.person,
                     label: 'Board',
-                    onTap: () => _showMessage(context, 'You clicked on Board'),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LeaderboardPage(),
+                        ),
+                      );
+                    },
                   ),
 
                   _ConnectButton(
                     icon: Icons.book,
                     label: 'Events',
-                    onTap: () => _showMessage(context, 'You clicked on Events'),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const EventsPage(),
+                        ),
+                      );
+                    },
                   ),
 
+                  // -------- RESTAURANT BUTTON --------
                   _ConnectButton(
                     icon: Icons.restaurant,
                     label: 'Restaurant',
-                    onTap: () =>
-                        _showMessage(context, 'You clicked on Restaurant'),
+                    onTap: () {
+                      _openPlaceSheet(
+                        context,
+                        type: PlaceType.restaurant,
+                        title: 'Central Restaurant',
+                      );
+                    },
                   ),
 
+                  // -------- LIBRARIES BUTTON --------
                   _ConnectButton(
                     icon: Icons.library_books,
                     label: 'Libraries',
-                    onTap: () =>
-                        _showMessage(context, 'You clicked on Libraries'),
+                    onTap: () {
+                      _openPlaceSheet(
+                        context,
+                        type: PlaceType.centralLibrary,
+                        title: 'Central Library',
+                      );
+                    },
                   ),
 
                   _ConnectButton(
