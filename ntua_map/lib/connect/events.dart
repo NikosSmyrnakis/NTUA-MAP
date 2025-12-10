@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../globals/colors.dart';
-import '../globals/XP.dart';
-import '../globals/titles.dart'; // CenteredTitleBar
-import '../globals/fonts.dart'; // text styles
+import '../../globals/colors.dart';
+import '../../globals/XP.dart';
+import '../../globals/titles.dart'; // CenteredTitleBar
+import '../../globals/fonts.dart'; // text styles
 
 // σωστό path όπως στο pubspec.yaml (χωρίς ../)
 const String calendarAsset = 'assets/connect/calendar.png';
@@ -19,6 +19,7 @@ class EventsPage extends StatelessWidget {
       backgroundColor: color3,
       body: Stack(
         children: [
+          // ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ
           SafeArea(
             child: Padding(
               padding: EdgeInsets.all(media.size.width * 0.04),
@@ -47,7 +48,7 @@ class EventsPage extends StatelessWidget {
                     child: Center(
                       child: SizedBox(
                         width: media.size.width * 0.7,
-                        child: SingleChildScrollView(
+                        child: const SingleChildScrollView(
                           child: EventsCardSkeleton(),
                         ),
                       ),
@@ -89,9 +90,9 @@ class EventsCardSkeleton extends StatelessWidget {
         horizontal: media.size.width * 0.05,
         vertical: verticalPad,
       ),
-      child: Column(
+      child: const Column(
         mainAxisSize: MainAxisSize.min,
-        children: const [
+        children: [
           EventRowSkeleton(),
           EventRowSkeleton(),
           EventRowSkeleton(),
