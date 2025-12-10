@@ -3,14 +3,43 @@ import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
-import '../globals/fonts.dart'; // <-- text styles
+import '../globals/fonts.dart'; // text styles
+
+import '../services/auth_service.dart';
 
 import 'about.dart';
 import 'notifications.dart';
 import 'profile.dart';
+import '../login_signup_resetP.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
+
+  Future<void> _handleLogout(BuildContext context) async {
+    try {
+      await AuthService().signOut();
+
+      if (!context.mounted) return;
+
+      // Καθάρισε όλο το stack και πήγαινε στο Login
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginPage()),
+        (route) => false,
+      );
+      // Εναλλακτικά αν θες να χρησιμοποιείς routes:
+      // Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            "Logout error: $e",
+            style: smallTextStyle(color: color11),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,8 +112,7 @@ class SettingsPage extends StatelessWidget {
                   _SettingsButton(
                     icon: Icons.logout,
                     label: 'Log out',
-                    onTap: () =>
-                        _showMessage(context, 'You clicked on Log out'),
+                    onTap: () => _handleLogout(context),
                   ),
                 ],
               ),
@@ -104,18 +132,9 @@ class SettingsPage extends StatelessWidget {
       bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
-
-  static void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: smallTextStyle(color: color11), // άσπρα γράμματα στο snackbar
-        ),
-      ),
-    );
-  }
 }
+
+// ------------------------------------------------------------
 
 class _SettingsButton extends StatelessWidget {
   final IconData icon;
@@ -142,3 +161,4 @@ class _SettingsButton extends StatelessWidget {
     );
   }
 }
+
