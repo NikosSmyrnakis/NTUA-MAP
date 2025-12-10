@@ -5,7 +5,6 @@ import 'restaurant.dart';
 import 'library.dart';
 import 'building.dart';
 import '../globals/colors.dart';
-
 enum PlaceType { restaurant, centralLibrary, eceLibrary, building }
 
 class PlaceBottomSheet extends StatelessWidget {
@@ -25,63 +24,12 @@ class PlaceBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final shortestSide = media.size.shortestSide;
     final screenHeight = media.size.height;
-    final isLandscape = media.orientation == Orientation.landscape;
-    final isTabletOrDesktop = shortestSide >= 600;
-
-    // New condition: device is small AND portrait AND short height
-    const bool isSmallPhone = false;
-        //!isTabletOrDesktop && !isLandscape && screenHeight < 600;
-
     // Παλιά λογική ύψους (για tablet / desktop / landscape)
-    final double heightFactor = (isTabletOrDesktop || isLandscape) ? 0.9 : 0.55;
+    final double heightFactor = (666/screenHeight)*0.7;
 
     // 👉 Σε μικρά κινητά: DraggableScrollableSheet + scrollable content
-    if (isSmallPhone) {
-      return DraggableScrollableSheet(
-        initialChildSize: 0.55,
-        minChildSize: 0.45,
-        maxChildSize: 0.95,
-        expand: false,
-        builder: (context, scrollController) {
-          return Container(
-            decoration: const BoxDecoration(
-              color: color5, // το ανοιχτό γαλαζο-πράσινο
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(28),
-                topRight: Radius.circular(28),
-              ),
-            ),
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // μικρή "γραμμούλα" για drag
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: color1.withOpacity(0.6),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                // όλο το περιεχόμενο scrollable με το controller του sheet
-                Expanded(
-                  child: SingleChildScrollView(
-                    controller: scrollController,
-                    child: _buildContent(context),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      );
-    }
+    
 
     // 👉 Σε tablet / desktop / landscape: ίδια συμπεριφορά με πριν
     return FractionallySizedBox(
@@ -109,7 +57,7 @@ class PlaceBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Expanded(child: _buildContent(context)),
+            _buildContent(context),
           ],
         ),
       ),
@@ -139,6 +87,7 @@ class PlaceBottomSheet extends StatelessWidget {
     }
   }
 }
+
 
 // ---------------------- COMMON SMALL WIDGETS ----------------------
 
