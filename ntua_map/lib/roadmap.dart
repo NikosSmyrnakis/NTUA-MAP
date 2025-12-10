@@ -6,15 +6,14 @@ import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
 // TODO: replace these with your actual asset paths
-const String _pillActiveAsset = '../assets/roadmap/pill_active.png';
-const String _pillInactiveAsset = '../assets/roadmap/pill_inactive.png';
-const String _chestActiveAsset = '../assets/roadmap/chest_active.png';
-const String _chestInactiveAsset = '../assets/roadmap/chest_inactive.png';
-const String _certificateActiveAsset =
-    '../assets/roadmap/certificate_active.png';
+const String _pillActiveAsset = 'assets/roadmap/pill_active.png';
+const String _pillInactiveAsset = 'assets/roadmap/pill_inactive.png';
+const String _chestActiveAsset = 'assets/roadmap/chest_active.png';
+const String _chestInactiveAsset = 'assets/roadmap/chest_inactive.png';
+const String _certificateActiveAsset = 'assets/roadmap/certificate_active.png';
 const String _certificateInactiveAsset =
-    '../assets/roadmap/certificate_inactive.png';
-const String _hatAsset = '../assets/roadmap/hat.png';
+    'assets/roadmap/certificate_inactive.png';
+const String _hatAsset = 'assets/roadmap/hat.png';
 
 class RoadmapPage extends StatelessWidget {
   const RoadmapPage({super.key});
