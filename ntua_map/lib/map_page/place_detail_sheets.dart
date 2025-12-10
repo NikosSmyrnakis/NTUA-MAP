@@ -28,11 +28,11 @@ class PlaceBottomSheet extends StatelessWidget {
     final shortestSide = media.size.shortestSide;
     final screenHeight = media.size.height;
     final isLandscape = media.orientation == Orientation.landscape;
-    final isTabletOrDesktop = shortestSide >= 835;
+    final isTabletOrDesktop = shortestSide >= 600;
 
     // New condition: device is small AND portrait AND short height
-    final bool isSmallPhone =
-        !isTabletOrDesktop && !isLandscape && screenHeight < 700;
+    final bool isSmallPhone = false;
+        //!isTabletOrDesktop && !isLandscape && screenHeight < 600;
 
     // Παλιά λογική ύψους (για tablet / desktop / landscape)
     final double heightFactor = (isTabletOrDesktop || isLandscape) ? 0.9 : 0.55;

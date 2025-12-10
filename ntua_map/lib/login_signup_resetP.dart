@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/auth_service.dart';
-import 'services/profile_service.dart'; // ✅ NEW: για να γράφουμε name στο profile
+import 'services/profile_service.dart'; // ✅ κρατάμε: για να γράφουμε name στο profile
 
 // Χρώματα από το Figma
 const Color backgroundColor = Color(0xFFEBD9D6);
@@ -12,7 +12,7 @@ const Color textColor = Colors.black;
 enum AuthView { login, signup, reset }
 
 class LoginPage extends StatefulWidget {
-  // ✅ NEW: για να μπορούμε να ανοίγουμε σε signup μετά από delete
+  // ✅ Για να μπορούμε να ανοίγουμε σε signup/reset αν το θέλουμε (π.χ. μετά από delete)
   final AuthView initialView;
 
   const LoginPage({
@@ -38,7 +38,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
-    // ✅ NEW: ξεκίνα από είτε login είτε signup είτε reset
+    // Ξεκίνα από είτε login είτε signup είτε reset
     view = widget.initialView;
   }
 
@@ -175,7 +175,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Top row (back + title)
+                // Top row (back + title) όπως στο mock
                 SizedBox(
                   width: cardWidth,
                   child: Row(
@@ -191,7 +191,7 @@ class _LoginPageState extends State<LoginPage> {
                           },
                         )
                       else
-                        const SizedBox(width: 48),
+                        const SizedBox(width: 48), // κρατάει ευθυγράμμιση
                       Expanded(
                         child: Text(
                           titleText,
@@ -317,8 +317,7 @@ class _LoginPageState extends State<LoginPage> {
                                   mainButtonText,
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize:
-                                        view == AuthView.reset ? 12.5 : 14,
+                                    fontSize: view == AuthView.reset ? 12.5 : 14,
                                   ),
                                 ),
                         ),
