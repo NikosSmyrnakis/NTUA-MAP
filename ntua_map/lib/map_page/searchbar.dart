@@ -48,6 +48,15 @@ class SearchBarClassState extends State<SearchBarClass> {
         title: 'Restaurant',
       ),
     ),
+    Keyword(
+      name: 'New Building Electrical and Computer Engineering (ECE)',
+      halfscreen: const PlaceBottomSheet(
+        type: PlaceType.building,
+        title: 'New Building ECE',
+        levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
+        floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],
+      ),
+    ),
     // Add more keywords as needed
   ];
 

@@ -17,18 +17,6 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    // 1. ΤΟΥ ΝΙΚΟΥ (Default - Χάρτες & Βάση)
-    await Firebase.initializeApp(
-      options: const FirebaseOptions(
-        apiKey: 'AIzaSyBdw17lpMEt8m_Fv-TVfSjKMsnjIHbo85g',
-        appId: '1:329364284214:web:fb1d3cfae1d3c93cd34997',
-        messagingSenderId: '329364284214',
-        projectId: 'ntuamap',
-        databaseURL: 'https://ntuamap-default-rtdb.firebaseio.com',
-      ),
-    );
-    print("Nick's Firebase initialized (Default)");
-
     // 2. ΤΟ ΔΙΚΟ ΣΟΥ (Secondary - Μόνο για Login)
     await Firebase.initializeApp(
       name: 'authApp', // <--- Δίνουμε ΟΝΟΜΑ για να το ξεχωρίζουμε
