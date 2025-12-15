@@ -20,15 +20,13 @@ class MapPage extends StatefulWidget {
 class _MapPageState extends State<MapPage> {
   final MapController _mapController = MapController();
 
-  // NTUA Zografos
+  final ValueNotifier<double> _markerSize = ValueNotifier<double>(17.0);
+
   static const LatLng targetLocation = LatLng(
     37.97772491205569,
     23.783703732406362,
   );
 
-  double markerSize = 17.0;
-
-  /// Markers + πληροφορία για το ποιο sheet θα ανοίξει
   final List<Map<String, dynamic>> markersData = [
     {
       'location': const LatLng(37.97780890501733, 23.784550777141877),
@@ -55,17 +53,27 @@ class _MapPageState extends State<MapPage> {
     },
   ];
 
+  @override
+  void dispose() {
+    _markerSize.dispose();
+    super.dispose();
+  }
+
+  void _zoomToMarker(LatLng point) {
+    final currentZoom = _mapController.camera.zoom;
+    final targetZoom = (currentZoom < 18.5) ? 18.5 : currentZoom;
+    _mapController.move(point, targetZoom);
+  }
+
   void _onMapZoomChanged(double zoom) {
-    setState(() {
-      markerSize = 17.0 + (zoom - initialZoom) * 10;
-    });
+    final s = 17.0 + (zoom - initialZoom) * 10;
+    final newSize = (s.clamp(8.0, 48.0)).toDouble();
+    if ((newSize - _markerSize.value).abs() < 0.25) return;
+    _markerSize.value = newSize;
   }
 
   void _onMapTapped(LatLng position) {
     debugPrint('Map tapped at: ${position.latitude}, ${position.longitude}');
-
-    // This command removes focus from the currently focused widget (the TextField in SearchBarClass),
-    // causing the FocusNode listener to trigger and hide the options.
   }
 
   void _openPlaceSheet(
@@ -93,14 +101,20 @@ class _MapPageState extends State<MapPage> {
       extendBody: true,
       body: Stack(
         children: [
-          // ---------------- MAP ----------------
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
               initialCenter: targetLocation,
               initialZoom: initialZoom.toDouble(),
+
+              // ✅ IMPORTANT: prevent zooming out too far (Web freeze)
+              minZoom: 15.0,
+              maxZoom: 20.0,
+
               onPositionChanged: (position, hasGesture) {
-                _onMapZoomChanged(position.zoom);
+                final z = position.zoom;
+                if (z == null) return;
+                _onMapZoomChanged(z);
               },
               onTap: (tapPosition, latLng) => _onMapTapped(latLng),
               interactionOptions: const InteractionOptions(
@@ -111,79 +125,92 @@ class _MapPageState extends State<MapPage> {
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.example.ntuamap',
+
+                // ✅ IMPORTANT: reduce tile churn / requests
+                maxNativeZoom: 19,
+                keepBuffer: 1, // lower = fewer offscreen tiles
               ),
-              MarkerLayer(
-                markers: markersData.map((marker) {
-                  return Marker(
-                    point: marker['location'] as LatLng,
-                    width: marker['emoji'] != null
-                        ? markerSize * 2
-                        : markerSize,
-                    height: marker['emoji'] != null
-                        ? markerSize * 2
-                        : markerSize,
-                    child: GestureDetector(
-                      onTap: () {
-                        _openPlaceSheet(
-                          marker['type'] as PlaceType,
-                          marker['title'] as String,
-                          levelNames: marker['levelNames'] as List<String>?,
-                          floorImages: marker['floorImages'] as List<String>?,
-                        );
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: color7.withAlpha(50),
-                          border: Border.all(color: color11, width: 2.0),
-                        ),
-                        child: Center(
-                          child: marker['emoji'] != null
-                              ? Text(
-                                  marker['emoji']!,
-                                  style: TextStyle(fontSize: markerSize / 2)
-                                      .copyWith(
+              ValueListenableBuilder<double>(
+                valueListenable: _markerSize,
+                builder: (_, markerSize, __) {
+                  return MarkerLayer(
+                    markers: markersData.map((marker) {
+                      return Marker(
+                        point: marker['location'] as LatLng,
+                        width: marker['emoji'] != null
+                            ? markerSize * 2
+                            : markerSize,
+                        height: marker['emoji'] != null
+                            ? markerSize * 2
+                            : markerSize,
+                        child: GestureDetector(
+                          onTap: () {
+                            _openPlaceSheet(
+                              marker['type'] as PlaceType,
+                              marker['title'] as String,
+                              levelNames: marker['levelNames'] as List<String>?,
+                              floorImages:
+                                  marker['floorImages'] as List<String>?,
+                            );
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: color7.withAlpha(50),
+                              border: Border.all(color: color11, width: 2.0),
+                            ),
+                            child: Center(
+                              child: marker['emoji'] != null
+                                  ? Text(
+                                      marker['emoji']!,
+                                      style: TextStyle(
+                                        fontSize: markerSize / 2,
                                         color: color8,
-                                      ), // Adjust size as needed
-                                )
-                              : null,
+                                      ),
+                                    )
+                                  : null,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    }).toList(),
                   );
-                }).toList(),
+                },
               ),
             ],
           ),
 
-          // ------------- HEADER + SEARCH ----------
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
             right: 0,
-            child: const Column(
-              children: [HeaderRow(), SizedBox(height: 10), SearchBarClass()],
+            child: Column(
+              children: [
+                const HeaderRow(),
+                const SizedBox(height: 10),
+                SearchBarClass(
+                  places: markersData,
+                  onPlaceSelected: _zoomToMarker,
+                ),
+              ],
             ),
           ),
 
-	// ------------- NEW: CHATBOT FAB ------------- M
           Positioned(
             right: 20,
-            bottom: 190, // Placed 70px above the Recenter button (120 + 70)
+            bottom: 190,
             child: FloatingActionButton(
-              heroTag: "chatBtn", // <--- UNIQUE TAG REQUIRED
+              heroTag: "chatBtn",
               onPressed: () {
                 Navigator.pushNamed(context, '/chatbot');
               },
               shape: const CircleBorder(),
-              backgroundColor: Colors.blueAccent, // Or use color3/color4 from your globals
+              backgroundColor: Colors.blueAccent,
               foregroundColor: Colors.white,
               child: const Icon(Icons.chat_bubble_outline),
             ),
           ),
 
-
-          // ------------- RECENTER FAB -------------
           Positioned(
             right: 20,
             bottom: 120,
