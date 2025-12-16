@@ -24,6 +24,11 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
+	<!-- ✅ Location permission (needed for showing user position on the map) -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Χρησιμοποιούμε την τοποθεσία σου για να δείχνουμε πού βρίσκεσαι στον χάρτη.</string>
+
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

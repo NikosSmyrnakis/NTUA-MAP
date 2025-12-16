@@ -67,6 +67,7 @@ def translate(text: str) -> str:
     text = text.replace('Amphitheater', 'Αμφιθέατρο')
     text = text.replace('Amph', 'Αμφ')
     text = text.replace('Central Library', 'Κεντρική Βιβλιοθήκη')
+    text = text.replace('Central Restaurant', 'Εστιατόριο (Λέσχη)')
     text = text.replace('Library ECE', 'Βιβλιοθήκη ΗΥΜΜΥ')
     text = text.replace('New Building ECE', 'Νέο Κτίριο ΗΥΜΜΥ')
     if old != text:

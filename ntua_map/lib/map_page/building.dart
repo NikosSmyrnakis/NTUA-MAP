@@ -159,7 +159,6 @@ class BuildingSheet extends StatelessWidget {
     );
   }
 }
-
 class BuildingFloorPlanSheet extends StatelessWidget {
   final String title;
   final String floorImage;
@@ -173,7 +172,6 @@ class BuildingFloorPlanSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // Outer container styling (from your original code)
       decoration: const BoxDecoration(
         color: color5,
         borderRadius: BorderRadius.only(
@@ -185,7 +183,6 @@ class BuildingFloorPlanSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Drag handle (from your original code)
           Center(
             child: Container(
               width: 40,
@@ -197,7 +194,7 @@ class BuildingFloorPlanSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          // Title (from your original code)
+
           Text(
             title,
             style: const TextStyle(
@@ -208,36 +205,39 @@ class BuildingFloorPlanSheet extends StatelessWidget {
           ),
           const SizedBox(height: 12),
 
-          // --- 🔑 Key Changes Here ---
           Expanded(
             child: ClipRRect(
-              // Use ClipRRect to round the image corners
               borderRadius: BorderRadius.circular(20),
               child: Container(
                 width: double.infinity,
-                // Keep the background color for padding/visual effect
                 color: color2.withOpacity(0.8),
-                padding: const EdgeInsets.all(
-                  8.0,
-                ), // Optional: Add padding around the image
-                // 1. InteractiveViewer enables zooming and panning
+                padding: const EdgeInsets.all(8.0),
                 child: InteractiveViewer(
-                  // Optional: Adjust boundaries for zoom/pan
-                  boundaryMargin: const EdgeInsets.all(20.0),
-                  minScale: 0.5, // Minimum zoom scale (e.g., zoom out to 50%)
-                  maxScale: 4.0, // Maximum zoom scale (e.g., zoom in to 400%)
-                  // 2. The Image widget loads your asset
-                  child: Image.asset(
-                    'assets/floors/$floorImage', // <-- Update this path to your actual image path
-                    fit: BoxFit
-                        .contain, // Ensures the image fits within the bounds initially
-                    // If the image is large, consider setting frameBuilder for better loading
+                  // more responsive pinch/zoom + still starts by showing whole image
+                  panEnabled: true,
+                  scaleEnabled: true,
+                  constrained: true,
+                  boundaryMargin: const EdgeInsets.all(80.0),
+                  minScale: 1.0,
+                  maxScale: 4.0,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SizedBox(
+                        width: constraints.maxWidth,
+                        height: constraints.maxHeight,
+                        child: FittedBox(
+                          fit: BoxFit.contain, // ✅ show whole image initially
+                          child: Image.asset(
+                            'assets/floors/$floorImage',
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
             ),
           ),
-          // --- End Key Changes ---
         ],
       ),
     );

@@ -1,6 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+
+import 'package:geolocator/geolocator.dart';
+import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
@@ -17,11 +23,24 @@ class MapPage extends StatefulWidget {
   _MapPageState createState() => _MapPageState();
 }
 
-class _MapPageState extends State<MapPage> {
+class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
   final MapController _mapController = MapController();
-
   final ValueNotifier<double> _markerSize = ValueNotifier<double>(17.0);
 
+  // user location state + stream
+  final ValueNotifier<LocationMarkerPosition?> _userPos =
+      ValueNotifier<LocationMarkerPosition?>(null);
+  final StreamController<LocationMarkerPosition> _userPosStream =
+      StreamController<LocationMarkerPosition>.broadcast();
+  StreamSubscription<Position>? _posSub;
+
+  // Guard to prevent updates after dispose
+  bool _isDisposed = false;
+  
+  // Track if location is being initialized to prevent duplicate calls
+  bool _isInitializingLocation = false;
+
+  // NTUA Zografos
   static const LatLng targetLocation = LatLng(
     37.97772491205569,
     23.783703732406362,
@@ -54,18 +73,241 @@ class _MapPageState extends State<MapPage> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    debugPrint('[LOC] initState -> start');
+    _startLocation();
+  }
+
+  @override
   void dispose() {
+    debugPrint('[LOC] dispose - starting cleanup');
+    _isDisposed = true;
+
+    // Remove lifecycle observer first
+    WidgetsBinding.instance.removeObserver(this);
+
+    // Cancel location subscription
+    _posSub?.cancel();
+    _posSub = null;
+
+    // Close stream controller
+    if (!_userPosStream.isClosed) {
+      _userPosStream.close();
+    }
+
+    // Dispose value notifiers
+    _userPos.dispose();
     _markerSize.dispose();
+
+    debugPrint('[LOC] dispose - completed');
     super.dispose();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_isDisposed) return;
+    
+    debugPrint('[LOC] lifecycle = $state');
+    if (state == AppLifecycleState.resumed) {
+      debugPrint('[LOC] resumed -> restarting location');
+      _isInitializingLocation = false;
+      _startLocation();
+    } else if (state == AppLifecycleState.paused) {
+      debugPrint('[LOC] paused -> canceling location subscription');
+      _posSub?.cancel();
+      _posSub = null;
+      _isInitializingLocation = false;
+    }
+  }
+
+  Future<void> _startLocation() async {
+    // Prevent multiple simultaneous initialization attempts
+    if (_isDisposed || _isInitializingLocation) {
+      debugPrint('[LOC] _startLocation() - skipped (disposed: $_isDisposed, initializing: $_isInitializingLocation)');
+      return;
+    }
+
+    _isInitializingLocation = true;
+    debugPrint('[LOC] _startLocation() - beginning');
+
+    // Cancel any existing subscription first
+    await _posSub?.cancel();
+    _posSub = null;
+
+    try {
+      // Check if location services are enabled
+      final enabled = await Geolocator.isLocationServiceEnabled();
+      debugPrint('[LOC] isLocationServiceEnabled = $enabled');
+      if (!enabled) {
+        debugPrint('[LOC] Location services OFF (common on laptops/web).');
+        _isInitializingLocation = false;
+        return;
+      }
+
+      // Check permissions
+      var perm = await Geolocator.checkPermission();
+      debugPrint('[LOC] checkPermission = $perm');
+
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+        debugPrint('[LOC] requestPermission -> $perm');
+      }
+
+      if (perm == LocationPermission.denied) {
+        debugPrint('[LOC] Permission denied.');
+        _isInitializingLocation = false;
+        return;
+      }
+      if (perm == LocationPermission.deniedForever) {
+        debugPrint('[LOC] Permission deniedForever (enable in OS settings).');
+        _isInitializingLocation = false;
+        return;
+      }
+
+      // Check if disposed during async operations
+      if (_isDisposed) {
+        debugPrint('[LOC] Disposed during permission check, aborting');
+        _isInitializingLocation = false;
+        return;
+      }
+
+      // Try to get last known position first for instant display
+      if (!kIsWeb && !_isDisposed) {
+        try {
+          final lastPos = await Geolocator.getLastKnownPosition();
+          if (lastPos != null && !_isDisposed) {
+            debugPrint('[LOC] Using last known pos: ${lastPos.latitude}, ${lastPos.longitude}');
+            _setUserPos(lastPos);
+          }
+        } catch (e) {
+          debugPrint('[LOC] Could not get last known position: $e');
+        }
+      }
+
+      if (_isDisposed) {
+        _isInitializingLocation = false;
+        return;
+      }
+
+      // Set up position stream first
+      debugPrint('[LOC] Setting up position stream...');
+      _posSub = Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          distanceFilter: 2,
+        ),
+      ).listen(
+        (pos) {
+          if (_isDisposed) return;
+          debugPrint('[LOC] Stream pos: ${pos.latitude}, ${pos.longitude} acc=${pos.accuracy}');
+          _setUserPos(pos);
+        },
+        onError: (e) {
+          if (_isDisposed) return;
+          debugPrint('[LOC] Stream error: $e');
+        },
+        cancelOnError: false,
+      );
+
+      // Then try to get current position with timeout
+      debugPrint('[LOC] Getting current position...');
+      try {
+        final currentPos = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+        ).timeout(
+          const Duration(seconds: 5),
+        );
+
+        if (!_isDisposed) {
+          debugPrint('[LOC] Current pos: ${currentPos.latitude}, ${currentPos.longitude} acc=${currentPos.accuracy}');
+          _setUserPos(currentPos);
+        }
+      } on TimeoutException catch (e) {
+        debugPrint('[LOC] getCurrentPosition timeout: $e (stream will provide updates)');
+        //restart
+        
+      } catch (e) {
+        debugPrint('[LOC] getCurrentPosition error: $e (stream will provide updates)');
+      }
+
+      debugPrint('[LOC] Location setup complete');
+    } catch (e, st) {
+      if (!_isDisposed) {
+        debugPrint('[LOC] Exception: $e');
+        debugPrint('[LOC] Stack trace: $st');
+      }
+    } finally {
+      _isInitializingLocation = false;
+    }
+  }
+
+  void _setUserPos(Position p) {
+    if (_isDisposed || !mounted) {
+      debugPrint('[LOC] _setUserPos skipped (disposed: $_isDisposed, mounted: $mounted)');
+      return;
+    }
+
+    try {
+      final loc = LocationMarkerPosition(
+        latitude: p.latitude,
+        longitude: p.longitude,
+        accuracy: p.accuracy,
+      );
+
+      _userPos.value = loc;
+      
+      if (!_userPosStream.isClosed) {
+        _userPosStream.add(loc);
+      }
+    } catch (e) {
+      debugPrint('[LOC] Error in _setUserPos: $e');
+    }
+  }
+
+  // Focus on the blue dot
+  void _recenterToUser() {
+    if (_isDisposed || !mounted) return;
+
+    final p = _userPos.value;
+    if (p == null) {
+      debugPrint('[LOC] Focus pressed but userPos is null');
+      // Optionally show a snackbar to the user
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Waiting for location...'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+      return;
+    }
+    
+    debugPrint('[LOC] Focus -> ${p.latitude}, ${p.longitude}');
+    try {
+      _mapController.move(LatLng(p.latitude, p.longitude), 18.5);
+    } catch (e) {
+      debugPrint('[LOC] Error moving map: $e');
+    }
+  }
+
   void _zoomToMarker(LatLng point) {
-    final currentZoom = _mapController.camera.zoom;
-    final targetZoom = (currentZoom < 18.5) ? 18.5 : currentZoom;
-    _mapController.move(point, targetZoom);
+    if (_isDisposed || !mounted) return;
+
+    try {
+      final currentZoom = _mapController.camera.zoom;
+      final targetZoom = (currentZoom < 18.5) ? 18.5 : currentZoom;
+      _mapController.move(point, targetZoom);
+    } catch (e) {
+      debugPrint('[LOC] Error zooming to marker: $e');
+    }
   }
 
   void _onMapZoomChanged(double zoom) {
+    if (_isDisposed) return;
+
     final s = 17.0 + (zoom - initialZoom) * 10;
     final newSize = (s.clamp(8.0, 48.0)).toDouble();
     if ((newSize - _markerSize.value).abs() < 0.25) return;
@@ -82,6 +324,8 @@ class _MapPageState extends State<MapPage> {
     List<String>? levelNames,
     List<String>? floorImages,
   }) {
+    if (_isDisposed || !mounted) return;
+
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -106,11 +350,8 @@ class _MapPageState extends State<MapPage> {
             options: MapOptions(
               initialCenter: targetLocation,
               initialZoom: initialZoom.toDouble(),
-
-              // ✅ IMPORTANT: prevent zooming out too far (Web freeze)
               minZoom: 15.0,
               maxZoom: 20.0,
-
               onPositionChanged: (position, hasGesture) {
                 final z = position.zoom;
                 if (z == null) return;
@@ -125,11 +366,56 @@ class _MapPageState extends State<MapPage> {
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.example.ntuamap',
-
-                // ✅ IMPORTANT: reduce tile churn / requests
                 maxNativeZoom: 19,
-                keepBuffer: 1, // lower = fewer offscreen tiles
+                keepBuffer: 1,
               ),
+
+              // User location (dot + accuracy) - platform-specific rendering
+              ValueListenableBuilder<LocationMarkerPosition?>(
+                valueListenable: _userPos,
+                builder: (_, pos, __) {
+                  if (pos == null) return const SizedBox.shrink();
+                  
+                  // Check if we're on a mobile platform that supports sensors
+                  final bool isMobilePlatform = 
+                      defaultTargetPlatform == TargetPlatform.iOS ||
+                      defaultTargetPlatform == TargetPlatform.android;
+                  
+                  // On mobile: use CurrentLocationLayer with orientation
+                  // On other platforms: use simple CircleMarker to avoid sensor errors
+                  if (isMobilePlatform) {
+                    return CurrentLocationLayer(
+                      positionStream: _userPosStream.stream,
+                      alignPositionOnUpdate: AlignOnUpdate.never,
+                      alignDirectionOnUpdate: AlignOnUpdate.never,
+                    );
+                  } else {
+                    // Simple marker for web/desktop without sensor dependencies
+                    return CircleLayer(
+                      circles: [
+                        CircleMarker(
+                          point: LatLng(pos.latitude, pos.longitude),
+                          color: Colors.blue.withOpacity(0.15),
+                          borderColor: Colors.blue,
+                          borderStrokeWidth: 2,
+                          radius: pos.accuracy,
+                          useRadiusInMeter: true,
+                        ),
+                        CircleMarker(
+                          point: LatLng(pos.latitude, pos.longitude),
+                          color: Colors.blue,
+                          borderColor: Colors.white,
+                          borderStrokeWidth: 6,
+                          radius: 6,
+                          useRadiusInMeter: false,
+                        ),
+                      ],
+                    );
+                  }
+                },
+              ),
+
+              // Markers
               ValueListenableBuilder<double>(
                 valueListenable: _markerSize,
                 builder: (_, markerSize, __) {
@@ -196,33 +482,56 @@ class _MapPageState extends State<MapPage> {
             ),
           ),
 
+          // Focus blue dot button
           Positioned(
             right: 20,
-            bottom: 190,
+            bottom: 260,
             child: FloatingActionButton(
-              heroTag: "chatBtn",
-              onPressed: () {
-                Navigator.pushNamed(context, '/chatbot');
-              },
+              heroTag: "myLocBtn",
+              onPressed: _recenterToUser,
               shape: const CircleBorder(),
-              backgroundColor: Colors.blueAccent,
-              foregroundColor: Colors.white,
-              child: const Icon(Icons.chat_bubble_outline),
+              backgroundColor: color3,
+              foregroundColor: color8,
+              child: const Icon(Icons.my_location),
             ),
           ),
-
+/*
           Positioned(
             right: 20,
             bottom: 120,
             child: FloatingActionButton(
-              heroTag: "recenterBtn",
+              heroTag: "chatBtn",
               onPressed: () {
-                _mapController.move(targetLocation, initialZoom);
+                if (mounted) {
+                  dispose();
+                  Navigator.pushNamed(context, '/chatbot');
+                }
               },
               shape: const CircleBorder(),
               backgroundColor: color3,
-              foregroundColor: Colors.black,
-              child: const Icon(Icons.send_rounded),
+              foregroundColor: color8,
+              child: const Icon(Icons.chat_bubble_outline),
+            ),
+          ),
+*/
+          Positioned(
+            right: 20,
+            bottom: 190,
+            child: FloatingActionButton(
+              heroTag: "recenterBtn",
+              onPressed: () {
+                if (!_isDisposed && mounted) {
+                  try {
+                    _mapController.move(targetLocation, initialZoom);
+                  } catch (e) {
+                    debugPrint('[LOC] Error recentering: $e');
+                  }
+                }
+              },
+              shape: const CircleBorder(),
+              backgroundColor: color3,
+              foregroundColor: color8,
+              child: const Icon(Icons.location_city),
             ),
           ),
         ],

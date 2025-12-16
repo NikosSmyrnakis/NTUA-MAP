@@ -28,7 +28,7 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 70,
+      height: 90,
       decoration: BoxDecoration(
         color: color1.withValues(alpha: 0.8),
         borderRadius: const BorderRadius.only(
@@ -37,8 +37,8 @@ class CustomBottomNavBar extends StatelessWidget {
         ),
       ),
       padding: EdgeInsets.only(
-        top: 8.0,
-        bottom: MediaQuery.of(context).padding.bottom,
+        top: 0.0,
+        bottom: MediaQuery.of(context).padding.bottom+30,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,

@@ -24,7 +24,9 @@ class SearchBarClassState extends State<SearchBarClass> {
   List<Keyword> _filteredKeywords = [];
   bool _isOptionsVisible = false;
 
-  // NEW: normalize Greek tonos so ά == α, έ == ε, etc.
+  // Flag to track if we are interacting with the results (dragging/holding)
+  bool _isInteractingWithResults = false;
+
   String _norm(String s) {
     final lower = s.toLowerCase();
     return lower
@@ -36,6 +38,7 @@ class SearchBarClassState extends State<SearchBarClass> {
         .replaceAll('ό', 'ο')
         .replaceAll('ύ', 'υ')
         .replaceAll('ΰ', 'υ')
+        .replaceAll('ς', 'σ')
         .replaceAll('ώ', 'ω');
   }
 
@@ -55,8 +58,13 @@ class SearchBarClassState extends State<SearchBarClass> {
   }
 
   void _onFocusChange() {
+    // If we are actively scrolling/dragging, ignore focus loss so results don't vanish
+    if (_isInteractingWithResults) return;
+
     Future.delayed(const Duration(milliseconds: 150), () {
       if (!mounted) return;
+      if (_isInteractingWithResults) return;
+
       setState(() {
         if (_focusNode.hasFocus) {
           _filterKeywords(_controller.text);
@@ -75,10 +83,17 @@ class SearchBarClassState extends State<SearchBarClass> {
             keywordsList.where((k) => _norm(k.name).contains(q)).toList();
         _isOptionsVisible = _focusNode.hasFocus && _filteredKeywords.isNotEmpty;
       });
+    } else {
+      setState(() {
+        _filteredKeywords = keywordsList;
+        _isOptionsVisible = _focusNode.hasFocus;
+      });
     }
   }
 
   void _onKeywordSelected(Keyword keyword) {
+    // We are making a selection, so we reset the interaction flag to allow dismissal
+    _isInteractingWithResults = false;
     debugPrint('Selected keyword: ${keyword.building}');
 
     final Map<String, dynamic>? match =
@@ -96,9 +111,11 @@ class SearchBarClassState extends State<SearchBarClass> {
       }
     }
 
+    // Dismiss options and clear text before showing the sheet
     _dismissOptions();
     _controller.clear();
 
+    // Reverted to showModalBottomSheet to keep original appearance/behavior
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -108,23 +125,41 @@ class SearchBarClassState extends State<SearchBarClass> {
   }
 
   void _dismissOptions() {
-    setState(() {
-      _isOptionsVisible = false;
-    });
+    if (mounted) {
+      // Unfocus closes the keyboard
+      _focusNode.unfocus();
+      setState(() {
+        _isOptionsVisible = false;
+        _isInteractingWithResults = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     const int maxVisibleResults = 5;
     const double tileHeight = 56.0;
+
+    final double maxListHeight = MediaQuery.of(context).size.height * 0.5;
+
     final int visibleCount = _filteredKeywords.length > maxVisibleResults
         ? maxVisibleResults
         : _filteredKeywords.length;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: GestureDetector(
-        onTap: _dismissOptions,
+    final double calculatedHeight = visibleCount * tileHeight;
+    final double finalHeight = calculatedHeight < maxListHeight
+        ? calculatedHeight
+        : maxListHeight;
+
+    // TapRegion detects taps OUTSIDE the search bar to dismiss it
+    return TapRegion(
+      onTapOutside: (event) {
+        if (_isOptionsVisible || _focusNode.hasFocus) {
+          _dismissOptions();
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
@@ -132,6 +167,7 @@ class SearchBarClassState extends State<SearchBarClass> {
             borderRadius: BorderRadius.circular(30),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 8),
               Row(
@@ -157,22 +193,29 @@ class SearchBarClassState extends State<SearchBarClass> {
               ),
               const SizedBox(height: 8),
               if (_isOptionsVisible)
-                SizedBox(
-                  height: visibleCount * tileHeight,
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    itemCount: _filteredKeywords.length,
-                    itemBuilder: (context, index) {
-                      final keyword = _filteredKeywords[index];
-                      return ListTile(
-                        dense: true,
-                        title: Text(
-                          keyword.name,
-                          style: const TextStyle(color: color2),
-                        ),
-                        onTap: () => _onKeywordSelected(keyword),
-                      );
-                    },
+                // Listener + GestureDetector ensures scrolling doesn't close the list
+                Listener(
+                  onPointerDown: (_) => _isInteractingWithResults = true,
+                  child: GestureDetector(
+                    onVerticalDragStart: (_) => _isInteractingWithResults = true,
+                    child: SizedBox(
+                      height: finalHeight,
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: _filteredKeywords.length,
+                        itemBuilder: (context, index) {
+                          final keyword = _filteredKeywords[index];
+                          return ListTile(
+                            dense: true,
+                            title: Text(
+                              keyword.name,
+                              style: const TextStyle(color: color2),
+                            ),
+                            onTap: () => _onKeywordSelected(keyword),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
             ],
