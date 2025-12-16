@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'place_detail_sheets.dart';
+import 'building.dart';
+
+
+class Keyword {
+  final String name;
+  final Widget halfscreen;
+  final String building;
+
+  Keyword({
+    required this.building,
+    required this.name,
+    required this.halfscreen,
+  });
+}
+
+const _floor1 = BuildingFloorPlanSheet(
+    title: 'Floor 1 New Building ECE',
+    floorImage: 'ECE1.png',
+  );
+
+
+final List<Keyword> keywordsList = [
+    Keyword(building: 'New Building ECE', name: 'Room 1.1.1', halfscreen: _floor1),
+    Keyword(
+      building: 'Central Library',
+      name: 'Central Library',
+      halfscreen: const PlaceBottomSheet(
+        type: PlaceType.centralLibrary,
+        title: 'Central Library',
+      ),
+    ),
+    Keyword(
+      building: 'Library ECE',
+      name: 'Library ECE',
+      halfscreen: const PlaceBottomSheet(
+        type: PlaceType.eceLibrary,
+        title: 'Library ECE',
+      ),
+    ),
+    Keyword(
+      building: 'Central Restaurant',
+      name: 'Restaurant',
+      halfscreen: const PlaceBottomSheet(
+        type: PlaceType.restaurant,
+        title: 'Restaurant',
+      ),
+    ),
+    Keyword(
+      building: 'New Building ECE',
+      name: 'New Building Electrical and Computer Engineering (ECE)',
+      halfscreen: const PlaceBottomSheet(
+        type: PlaceType.building,
+        title: 'New Building ECE',
+        levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
+        floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],
+      ),
+    ),
+  ];

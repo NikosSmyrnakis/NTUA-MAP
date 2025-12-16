@@ -1,21 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import '../globals/colors.dart';
-import 'place_detail_sheets.dart';
-import 'building.dart';
-
-// Dummy data for the keywords and their corresponding screens
-class Keyword {
-  final String name;
-  final Widget halfscreen;
-  final String building;
-
-  Keyword({
-    required this.building,
-    required this.name,
-    required this.halfscreen,
-  });
-}
+import 'SearchKeys.dart';
 
 class SearchBarClass extends StatefulWidget {
   final List<Map<String, dynamic>> places;
@@ -35,56 +21,28 @@ class SearchBarClassState extends State<SearchBarClass> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 
-  static const _floor1 = BuildingFloorPlanSheet(
-    title: 'floor 1',
-    floorImage: 'ECE1.png',
-  );
-
-  final List<Keyword> _keywords = [
-    Keyword(building: 'New Building ECE', name: 'Room 1.1.1', halfscreen: _floor1),
-    Keyword(
-      building: 'Central Library',
-      name: 'Central Library',
-      halfscreen: const PlaceBottomSheet(
-        type: PlaceType.centralLibrary,
-        title: 'Central Library',
-      ),
-    ),
-    Keyword(
-      building: 'Library ECE',
-      name: 'Library ECE',
-      halfscreen: const PlaceBottomSheet(
-        type: PlaceType.eceLibrary,
-        title: 'Library ECE',
-      ),
-    ),
-    Keyword(
-      building: 'Central Restaurant',
-      name: 'Restaurant',
-      halfscreen: const PlaceBottomSheet(
-        type: PlaceType.restaurant,
-        title: 'Restaurant',
-      ),
-    ),
-    Keyword(
-      building: 'New Building ECE',
-      name: 'New Building Electrical and Computer Engineering (ECE)',
-      halfscreen: const PlaceBottomSheet(
-        type: PlaceType.building,
-        title: 'New Building ECE',
-        levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
-        floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],
-      ),
-    ),
-  ];
-
   List<Keyword> _filteredKeywords = [];
   bool _isOptionsVisible = false;
+
+  // NEW: normalize Greek tonos so ά == α, έ == ε, etc.
+  String _norm(String s) {
+    final lower = s.toLowerCase();
+    return lower
+        .replaceAll('ά', 'α')
+        .replaceAll('έ', 'ε')
+        .replaceAll('ή', 'η')
+        .replaceAll('ί', 'ι')
+        .replaceAll('ΐ', 'ι')
+        .replaceAll('ό', 'ο')
+        .replaceAll('ύ', 'υ')
+        .replaceAll('ΰ', 'υ')
+        .replaceAll('ώ', 'ω');
+  }
 
   @override
   void initState() {
     super.initState();
-    _filteredKeywords = _keywords;
+    _filteredKeywords = keywordsList;
     _focusNode.addListener(_onFocusChange);
   }
 
@@ -111,10 +69,10 @@ class SearchBarClassState extends State<SearchBarClass> {
 
   void _filterKeywords(String query) {
     if (query.isNotEmpty) {
+      final q = _norm(query);
       setState(() {
-        _filteredKeywords = _keywords
-            .where((k) => k.name.toLowerCase().contains(query.toLowerCase()))
-            .toList();
+        _filteredKeywords =
+            keywordsList.where((k) => _norm(k.name).contains(q)).toList();
         _isOptionsVisible = _focusNode.hasFocus && _filteredKeywords.isNotEmpty;
       });
     }
@@ -157,6 +115,12 @@ class SearchBarClassState extends State<SearchBarClass> {
 
   @override
   Widget build(BuildContext context) {
+    const int maxVisibleResults = 5;
+    const double tileHeight = 56.0;
+    final int visibleCount = _filteredKeywords.length > maxVisibleResults
+        ? maxVisibleResults
+        : _filteredKeywords.length;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: GestureDetector(
@@ -193,16 +157,23 @@ class SearchBarClassState extends State<SearchBarClass> {
               ),
               const SizedBox(height: 8),
               if (_isOptionsVisible)
-                Column(
-                  children: _filteredKeywords.map((keyword) {
-                    return ListTile(
-                      title: Text(
-                        keyword.name,
-                        style: const TextStyle(color: color2),
-                      ),
-                      onTap: () => _onKeywordSelected(keyword),
-                    );
-                  }).toList(),
+                SizedBox(
+                  height: visibleCount * tileHeight,
+                  child: ListView.builder(
+                    padding: EdgeInsets.zero,
+                    itemCount: _filteredKeywords.length,
+                    itemBuilder: (context, index) {
+                      final keyword = _filteredKeywords[index];
+                      return ListTile(
+                        dense: true,
+                        title: Text(
+                          keyword.name,
+                          style: const TextStyle(color: color2),
+                        ),
+                        onTap: () => _onKeywordSelected(keyword),
+                      );
+                    },
+                  ),
                 ),
             ],
           ),
