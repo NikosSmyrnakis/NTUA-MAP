@@ -155,7 +155,7 @@ class _ProfilePageState extends State<ProfilePage> {
       if (ts is Timestamp) dob = ts.toDate();
 
       final name = (data['name'] ?? 'Name Surname') as String;
-      final gender = (data['gender'] ?? 'Female') as String;
+      final gender = (data['gender'] ?? '-') as String;
 
       setState(() {
         _nameController.text = name;
@@ -170,7 +170,7 @@ class _ProfilePageState extends State<ProfilePage> {
       // αν δεν υπάρχει doc ακόμη, defaults
       setState(() {
         _initialName = _nameController.text.trim();
-        _initialGender = _gender ?? 'Female';
+        _initialGender = _gender ?? '-';
         _initialDob = _dob;
       });
     }
@@ -292,13 +292,11 @@ class _ProfilePageState extends State<ProfilePage> {
                           if (picked != null) {
                             setState(() => _dob = picked);
 
-                            if (_initialDob != null &&
-                                picked == _initialDob) {
+                            if (_initialDob != null && picked == _initialDob) {
                               return;
                             }
 
-                            _autoSaveField(
-                                'dob', Timestamp.fromDate(picked));
+                            _autoSaveField('dob', Timestamp.fromDate(picked));
                           }
                         },
                       ),
@@ -309,11 +307,15 @@ class _ProfilePageState extends State<ProfilePage> {
                       _ProfileField(
                         label: 'Gender',
                         valueWidget: DropdownButton<String>(
-                          value: _gender ?? 'Female',
+                          value: _gender ?? '-',
                           underline: const SizedBox.shrink(),
                           isDense: true,
-                          style: smallTextStyle(), // ίδιο style
+                          style: smallTextStyle(),
                           items: const [
+                            DropdownMenuItem(
+                              value: '-',
+                              child: Text('-', style: TextStyle()),
+                            ),
                             DropdownMenuItem(
                               value: 'Female',
                               child: Text('Female', style: TextStyle()),
@@ -328,7 +330,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ],
                           selectedItemBuilder: (context) {
-                            return ['Female', 'Male', 'Other']
+                            return ['-', 'Female', 'Male', 'Other']
                                 .map((g) => Text(g, style: smallTextStyle()))
                                 .toList();
                           },
@@ -336,10 +338,11 @@ class _ProfilePageState extends State<ProfilePage> {
                             setState(() => _gender = v);
                             if (v == null) return;
 
-                            if (_initialGender != null &&
-                                v == _initialGender) {
+                            if (_initialGender != null && v == _initialGender)
                               return;
-                            }
+
+                            // ✅ μην αποθηκεύεις "-" στο Firebase
+                            if (v == '-') return;
 
                             _autoSaveField('gender', v);
                           },
@@ -371,7 +374,9 @@ class _ProfilePageState extends State<ProfilePage> {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const ProfileSettingsPage()),
+                            MaterialPageRoute(
+                              builder: (_) => const ProfileSettingsPage(),
+                            ),
                           );
                         },
                       ),
@@ -488,4 +493,3 @@ class _ProfileButton extends StatelessWidget {
     );
   }
 }
-

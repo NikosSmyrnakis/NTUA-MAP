@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
-import '../globals/titles.dart'; // CenteredTitleBar
-import '../globals/fonts.dart'; // text styles
+import '../globals/titles.dart';
+import '../globals/fonts.dart';
+
+import '../services/profile_service.dart';
 
 class NotificationsPage extends StatefulWidget {
   const NotificationsPage({super.key});
@@ -13,93 +16,128 @@ class NotificationsPage extends StatefulWidget {
 }
 
 class _NotificationsPageState extends State<NotificationsPage> {
+  final ProfileService _profileService = ProfileService();
+
   bool _popup = false;
   bool _inApp = false;
   bool _update = false;
 
+  // initial values από Firestore (για να αποφεύγουμε άσκοπα writes)
+  bool? _initialPopup;
+  bool? _initialInApp;
+  bool? _initialUpdate;
+
+  bool _loading = true;
+  bool _saving = false;
+
   @override
-  Widget build(BuildContext context) {
-    final media = MediaQuery.of(context);
-    final double verticalGap = media.size.height * 0.02; // ~2% ύψος
-    final double smallGap = media.size.height * 0.015; // ~1.5% ύψος
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
 
-    return Scaffold(
-      backgroundColor: color13, // background = Pink
+  Future<void> _loadSettings() async {
+    setState(() => _loading = true);
+    try {
+      final data = await _profileService.getMyProfile();
+      if (!mounted) return;
 
-      body: Stack(
-        children: [
-          // ------- ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ -------
-          SafeArea(
-            child: Padding(
-              padding: EdgeInsets.all(media.size.width * 0.04), // 4% πλάτος
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // χώρος κάτω από το XP που είναι σε Positioned
-                  SizedBox(height: verticalGap * 3),
+      final popup = (data?['popupnotifications'] as bool?) ?? false;
+      final inApp = (data?['inappnotifications'] as bool?) ?? false;
+      final update = (data?['updatenotifications'] as bool?) ?? false;
 
-                  // Τίτλος σελίδας με back και ΧΩΡΙΣ icon
-                  const CenteredTitleBar(
-                    title: 'Notifications',
-                    showBack: true,
-                  ),
+      setState(() {
+        _popup = popup;
+        _inApp = inApp;
+        _update = update;
 
-                  SizedBox(height: verticalGap * 2),
+        _initialPopup = popup;
+        _initialInApp = inApp;
+        _initialUpdate = update;
 
-                  // ----- Pop up notifications -----
-                  _NotificationRow(
-                    label: 'Pop up notifications',
-                    value: _popup,
-                    onChanged: (val) {
-                      setState(() => _popup = val);
-                      _showToggleMessage(context, 'Pop up notifications', val);
-                    },
-                  ),
+        _loading = false;
+      });
 
-                  SizedBox(height: smallGap),
-                  const Divider(color: color8),
+      // Αν θέλεις να “σπρώχνεις” defaults στο Firestore όταν λείπουν:
+      // (προαιρετικό, αλλά βοηθάει να έχει κάθε χρήστης τα πεδία)
+      if (data == null ||
+          !data.containsKey('popupnotifications') ||
+          !data.containsKey('inappnotifications') ||
+          !data.containsKey('updatenotifications')) {
+        await _profileService.updateMyProfile({
+          'popupnotifications': popup,
+          'inappnotifications': inApp,
+          'updatenotifications': update,
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      _snack("Σφάλμα φόρτωσης: $e");
+    }
+  }
 
-                  // ----- In app notifications -----
-                  _NotificationRow(
-                    label: 'In app notifications',
-                    value: _inApp,
-                    onChanged: (val) {
-                      setState(() => _inApp = val);
-                      _showToggleMessage(context, 'In app notifications', val);
-                    },
-                  ),
+  Future<void> _saveToggle({
+    required String field,
+    required bool value,
+    required String label,
+  }) async {
+    // Avoid no-op writes
+    if (field == 'popupnotifications' &&
+        _initialPopup != null &&
+        value == _initialPopup)
+      return;
 
-                  SizedBox(height: smallGap),
-                  const Divider(color: color8),
+    if (field == 'inappnotifications' &&
+        _initialInApp != null &&
+        value == _initialInApp)
+      return;
 
-                  // ----- Update notification -----
-                  _NotificationRow(
-                    label: 'Update notification',
-                    value: _update,
-                    onChanged: (val) {
-                      setState(() => _update = val);
-                      _showToggleMessage(context, 'Update notification', val);
-                    },
-                  ),
+    if (field == 'updatenotifications' &&
+        _initialUpdate != null &&
+        value == _initialUpdate)
+      return;
 
-                  SizedBox(height: smallGap),
-                  const Divider(color: color8),
-                ],
-              ),
-            ),
-          ),
+    // rollback values if save fails
+    final oldPopup = _popup;
+    final oldInApp = _inApp;
+    final oldUpdate = _update;
 
-          // ------- XP BUBBLE (ίδιες συντεταγμένες με Settings/Connect) -------
-          Positioned(
-            top: MediaQuery.of(context).padding.top + 10,
-            left: 0,
-            right: 0,
-            child: const HeaderRow(),
-          ),
-        ],
+    setState(() => _saving = true);
+
+    try {
+      await _profileService.updateMyProfile({field: value});
+      if (!mounted) return;
+
+      setState(() {
+        if (field == 'popupnotifications') _initialPopup = value;
+        if (field == 'inappnotifications') _initialInApp = value;
+        if (field == 'updatenotifications') _initialUpdate = value;
+      });
+
+      _showToggleMessage(context, label, value);
+    } catch (e) {
+      if (!mounted) return;
+
+      // rollback UI
+      setState(() {
+        _popup = oldPopup;
+        _inApp = oldInApp;
+        _update = oldUpdate;
+      });
+
+      _snack("Σφάλμα αποθήκευσης: $e");
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg, style: smallTextStyle(color: color11)),
+        duration: const Duration(seconds: 2),
       ),
-
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 
@@ -108,7 +146,109 @@ class _NotificationsPageState extends State<NotificationsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$label: $state', style: smallTextStyle(color: color11)),
+        duration: const Duration(seconds: 1),
       ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final double verticalGap = media.size.height * 0.02;
+    final double smallGap = media.size.height * 0.015;
+
+    return Scaffold(
+      backgroundColor: color13,
+      body: Stack(
+        children: [
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(media.size.width * 0.04),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: verticalGap * 3),
+
+                  const CenteredTitleBar(
+                    title: 'Notifications',
+                    showBack: true,
+                  ),
+
+                  SizedBox(height: verticalGap * 2),
+
+                  if (_loading)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  else ...[
+                    _NotificationRow(
+                      label: 'Pop up notifications',
+                      value: _popup,
+                      enabled: !_saving,
+                      onChanged: (val) {
+                        setState(() => _popup = val);
+                        _saveToggle(
+                          field: 'popupnotifications',
+                          value: val,
+                          label: 'Pop up notifications',
+                        );
+                      },
+                    ),
+
+                    SizedBox(height: smallGap),
+                    const Divider(color: color8),
+
+                    _NotificationRow(
+                      label: 'In app notifications',
+                      value: _inApp,
+                      enabled: !_saving,
+                      onChanged: (val) {
+                        setState(() => _inApp = val);
+                        _saveToggle(
+                          field: 'inappnotifications',
+                          value: val,
+                          label: 'In app notifications',
+                        );
+                      },
+                    ),
+
+                    SizedBox(height: smallGap),
+                    const Divider(color: color8),
+
+                    _NotificationRow(
+                      label: 'Update notification',
+                      value: _update,
+                      enabled: !_saving,
+                      onChanged: (val) {
+                        setState(() => _update = val);
+                        _saveToggle(
+                          field: 'updatenotifications',
+                          value: val,
+                          label: 'Update notification',
+                        );
+                      },
+                    ),
+
+                    SizedBox(height: smallGap),
+                    const Divider(color: color8),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            left: 0,
+            right: 0,
+            child: const HeaderRow(),
+          ),
+        ],
+      ),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }
@@ -116,12 +256,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
 class _NotificationRow extends StatelessWidget {
   final String label;
   final bool value;
+  final bool enabled;
   final ValueChanged<bool> onChanged;
 
   const _NotificationRow({
     required this.label,
     required this.value,
     required this.onChanged,
+    this.enabled = true,
   });
 
   @override
@@ -132,7 +274,7 @@ class _NotificationRow extends StatelessWidget {
         Text(label, style: mediumTextStyle()),
         Switch(
           value: value,
-          onChanged: onChanged,
+          onChanged: enabled ? onChanged : null,
           activeThumbColor: color7,
           activeTrackColor: color1,
           inactiveThumbColor: color2,
