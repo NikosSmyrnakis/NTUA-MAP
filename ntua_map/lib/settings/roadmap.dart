@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
+import '../services/auth_service.dart';
 
 // TODO: replace these with your actual asset paths
 const String _pillActiveAsset = 'assets/roadmap/pill_active.png';
@@ -18,6 +22,70 @@ const String _hatAsset = 'assets/roadmap/hat.png';
 class RoadmapPage extends StatelessWidget {
   const RoadmapPage({super.key});
 
+  // Firestore από το secondary app (authApp)
+  FirebaseFirestore get _db =>
+      FirebaseFirestore.instanceFor(app: Firebase.app('authApp'));
+
+  // ===== SAME LOGIC AS ProfilePage (fallback) =====
+  int? _extractAdmissionYear(String email) {
+    final local = email.split('@').first;
+    final match = RegExp(r'(\d{2})').firstMatch(local);
+    if (match == null) return null;
+
+    final yy = int.tryParse(match.group(1)!);
+    if (yy == null) return null;
+
+    return 2000 + yy;
+  }
+
+  int _calculateSemester(int admissionYear, DateTime now) {
+    DateTime periodStart = DateTime(admissionYear, 9, 28);
+    int sem = 1;
+
+    if (now.isBefore(periodStart)) return 1;
+
+    while (sem <= 10) {
+      DateTime periodEnd;
+
+      if (sem.isOdd) {
+        periodEnd = DateTime(periodStart.year + 1, 2, 15);
+      } else {
+        periodEnd = DateTime(periodStart.year, 9, 27);
+      }
+
+      final endInclusive = periodEnd.add(const Duration(days: 1));
+      if (now.isBefore(endInclusive)) return sem;
+
+      periodStart = endInclusive;
+      sem++;
+    }
+
+    return 10;
+  }
+
+  int _computeSemesterFromEmail(String? email) {
+    if (email == null) return 1;
+    final admissionYear = _extractAdmissionYear(email);
+    if (admissionYear == null) return 1;
+    return _calculateSemester(admissionYear, DateTime.now());
+  }
+
+  Stream<int> _currentSemesterStream() {
+    final user = AuthService().currentUser;
+    if (user == null) return Stream<int>.value(1);
+
+    return _db.collection('users').doc(user.uid).snapshots().map((snap) {
+      final data = snap.data();
+
+      // 1) try Firestore first
+      final sem = data?['currentSemester'];
+      if (sem is int && sem >= 1 && sem <= 10) return sem;
+
+      // 2) fallback: compute locally from email (same as ProfilePage)
+      return _computeSemesterFromEmail(user.email);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -27,7 +95,6 @@ class RoadmapPage extends StatelessWidget {
       backgroundColor: color3,
       body: Stack(
         children: [
-          // -------- ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ --------
           SafeArea(
             child: Padding(
               padding: EdgeInsets.all(media.size.width * 0.04),
@@ -35,17 +102,23 @@ class RoadmapPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: verticalGap * 3),
-
                   const CenteredTitleBar(title: 'Roadmap', showBack: true),
-
                   SizedBox(height: verticalGap),
 
-                  // Το “μονοπάτι” της διαδρομής
                   Expanded(
                     child: Center(
                       child: SizedBox(
                         width: media.size.width * 0.35,
-                        child: const _RoadmapTrack(),
+                        child: StreamBuilder<int>(
+                          stream: _currentSemesterStream(),
+                          initialData: 1,
+                          builder: (context, snapshot) {
+                            final currentSemester = snapshot.data ?? 1;
+                            return _RoadmapTrack(
+                              currentSemester: currentSemester,
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -54,7 +127,7 @@ class RoadmapPage extends StatelessWidget {
             ),
           ),
 
-          // -------- XP BUBBLE --------
+          // XP BUBBLE
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
@@ -70,17 +143,27 @@ class RoadmapPage extends StatelessWidget {
 
 enum RoadmapStepState { done, current, locked }
 
-// helper: active vs inactive για ΟΛΑ τα instances
+// helper: active vs inactive
 extension RoadmapStateX on RoadmapStepState {
   bool get isActive =>
       this == RoadmapStepState.done || this == RoadmapStepState.current;
-
-  bool get isInactive => this == RoadmapStepState.locked;
 }
 
-/// Κύρια κάθετη διαδρομή: 1–10
 class _RoadmapTrack extends StatelessWidget {
-  const _RoadmapTrack();
+  final int currentSemester;
+
+  const _RoadmapTrack({required this.currentSemester});
+
+  RoadmapStepState _stateForStep(int step) {
+    if (step < currentSemester) return RoadmapStepState.done;
+    if (step == currentSemester) return RoadmapStepState.current;
+    return RoadmapStepState.locked;
+  }
+
+  RoadmapStepState _rewardStateAfterStep(int stepUnlockedAfter) {
+    if (currentSemester > stepUnlockedAfter) return RoadmapStepState.done;
+    return RoadmapStepState.locked;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,99 +181,124 @@ class _RoadmapTrack extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 1
           alignStep(
-            const _RoadmapPill(step: 1, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 1,
+              state: _stateForStep(1),
+              showHat: currentSemester == 1,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing),
 
-          // 2
           alignStep(
-            const _RoadmapPill(step: 2, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 2,
+              state: _stateForStep(2),
+              showHat: currentSemester == 2,
+            ),
             true,
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          // Chest (unlocked/active)
-          alignStep(const _RoadmapChest(state: RoadmapStepState.done), false),
+          alignStep(_RoadmapChest(state: _rewardStateAfterStep(2)), false),
           SizedBox(height: itemSpacing),
 
-          // 3
           alignStep(
-            const _RoadmapPill(step: 3, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 3,
+              state: _stateForStep(3),
+              showHat: currentSemester == 3,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing),
 
-          // 4
           alignStep(
-            const _RoadmapPill(step: 4, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 4,
+              state: _stateForStep(4),
+              showHat: currentSemester == 4,
+            ),
             true,
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          // Chest (unlocked)
-          alignStep(const _RoadmapChest(state: RoadmapStepState.done), false),
+          alignStep(_RoadmapChest(state: _rewardStateAfterStep(4)), false),
           SizedBox(height: itemSpacing),
 
-          // 5
           alignStep(
-            const _RoadmapPill(step: 5, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 5,
+              state: _stateForStep(5),
+              showHat: currentSemester == 5,
+            ),
             true,
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          // Chest (unlocked)
-          alignStep(const _RoadmapChest(state: RoadmapStepState.done), false),
+          alignStep(_RoadmapChest(state: _rewardStateAfterStep(5)), false),
           SizedBox(height: itemSpacing),
 
-          // 6
           alignStep(
-            const _RoadmapPill(step: 6, state: RoadmapStepState.done),
+            _RoadmapPill(
+              step: 6,
+              state: _stateForStep(6),
+              showHat: currentSemester == 6,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing),
 
-          // 7 – current
           alignStep(
-            const _RoadmapPill(
+            _RoadmapPill(
               step: 7,
-              state: RoadmapStepState.current,
-              showHat: true,
+              state: _stateForStep(7),
+              showHat: currentSemester == 7,
             ),
             true,
           ),
           SizedBox(height: itemSpacing),
 
-          // 8 – locked
           alignStep(
-            const _RoadmapPill(step: 8, state: RoadmapStepState.locked),
+            _RoadmapPill(
+              step: 8,
+              state: _stateForStep(8),
+              showHat: currentSemester == 8,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          // Chest – locked (inactive)
-          alignStep(const _RoadmapChest(state: RoadmapStepState.locked), true),
+          alignStep(_RoadmapChest(state: _rewardStateAfterStep(8)), true),
           SizedBox(height: itemSpacing),
 
-          // 9 – locked
           alignStep(
-            const _RoadmapPill(step: 9, state: RoadmapStepState.locked),
+            _RoadmapPill(
+              step: 9,
+              state: _stateForStep(9),
+              showHat: currentSemester == 9,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing),
 
-          // 10 – locked
           alignStep(
-            const _RoadmapPill(step: 10, state: RoadmapStepState.locked),
+            _RoadmapPill(
+              step: 10,
+              state: _stateForStep(10),
+              showHat: currentSemester == 10,
+            ),
             true,
           ),
           SizedBox(height: itemSpacing),
 
-          // Certificate – locked (inactive)
           alignStep(
-            const _RoadmapCertificate(state: RoadmapStepState.locked),
+            _RoadmapCertificate(
+              state: currentSemester == 10
+                  ? RoadmapStepState.current
+                  : RoadmapStepState.locked,
+            ),
             false,
           ),
           SizedBox(height: itemSpacing),
@@ -200,7 +308,6 @@ class _RoadmapTrack extends StatelessWidget {
   }
 }
 
-/// Pill με αριθμό (1–10) - active / inactive + ειδικό current
 class _RoadmapPill extends StatelessWidget {
   final int step;
   final RoadmapStepState state;
@@ -225,7 +332,6 @@ class _RoadmapPill extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // ροζ δαχτυλίδι μόνο στο current (αλλά το pill είναι πάλι active)
           if (isCurrent)
             Container(
               width: size * 1.3,
@@ -236,10 +342,8 @@ class _RoadmapPill extends StatelessWidget {
               ),
             ),
 
-          // pill image (active/inactive)
           Image.asset(asset, width: size, fit: BoxFit.contain),
 
-          // αριθμός
           Transform.translate(
             offset: const Offset(0, -20),
             child: Text(
@@ -251,7 +355,6 @@ class _RoadmapPill extends StatelessWidget {
             ),
           ),
 
-          // καπελάκι μόνο στο current που έχουμε ορίσει
           if (showHat)
             Align(
               alignment: Alignment.center,
@@ -270,7 +373,6 @@ class _RoadmapPill extends StatelessWidget {
   }
 }
 
-/// Σεντούκι (reward) – active ή inactive
 class _RoadmapChest extends StatelessWidget {
   final RoadmapStepState state;
 
@@ -292,7 +394,6 @@ class _RoadmapChest extends StatelessWidget {
   }
 }
 
-/// Τελικό certificate – active ή inactive
 class _RoadmapCertificate extends StatelessWidget {
   final RoadmapStepState state;
 
