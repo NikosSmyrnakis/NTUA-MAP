@@ -353,7 +353,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                       _ProfileField(
                         label: 'XP',
-                        valueWidget: Text('125', style: smallTextStyle()),
+                        valueWidget: XpValueText(style: smallTextStyle()),
                       ),
 
                       SizedBox(height: fieldGap),
