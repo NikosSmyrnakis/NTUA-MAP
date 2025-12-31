@@ -51,11 +51,35 @@ class _LibrarySheetState extends State<LibrarySheet> {
         _currentIndex == 0 ? 'Central Library' : 'Library ECE';
     final String subtitle =
         _currentIndex == 0 ? 'Main NTUA library' : 'ECE department library';
+    final OpeningHours hours;
 
+  if (title == "Library ECE") {
+    hours = OpeningHours({
+      DateTime.monday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.tuesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.wednesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.thursday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.friday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.saturday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+      DateTime.sunday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+    });
+  } else {
+    // default to Library ECE (covers the "not assigned" case)
+    hours = OpeningHours({
+      DateTime.monday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.tuesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.wednesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.thursday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.friday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.saturday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+      DateTime.sunday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+    });
+  }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const StatusRow(isOpen: true),
+
+        StatusRow(hours: hours),
         const SizedBox(height: 8),
 
         // ---------- TOP ROW WITH ARROWS + TITLE ----------
@@ -147,7 +171,10 @@ class _LibrarySheetState extends State<LibrarySheet> {
           style: TextStyle(color: color11, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
-        const EmojiRow(),
+        if (_currentIndex == 0)
+          const EmojiRow(placeId: "central_library"),
+        if (_currentIndex == 1)
+          const EmojiRow(placeId: "ece_library"),
       ],
     );
   }

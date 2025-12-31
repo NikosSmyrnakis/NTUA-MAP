@@ -9,12 +9,11 @@ ECE_secondG = ['Room G2.1.a','Room G2.1.b','Room G2.1.c', 'Room G2.2', 'Room G2.
 
 ECE_thirdB = ['Room B.3.1', 'Room B.3.2', 'Room B.3.3', 'Room B.3.4', 'Room B.3.5', 'Room B.3.6', 'Room B.3.7', 'Room B.3.8', 'Room B.3.9', 'Room B.3.10', 'Room B.3.11', 'Room B.3.12', 'Room B.3.13', 'Room B.3.14', 'Room B.3.15', 'Room B.3.16', 'Room B.3.17', 'Room B.3.18', 'Room B.3.19', 'Room B.3.20', 'Room B.3.21']
 
-Libraries = [['Central Library','centralLibrary'], ['Library ECE','eceLibrary']]
+Libraries = [['Central Library','centralLibrary',0.65], ['Library ECE','eceLibrary',0.65]]
 
-Restauarnts = [['Central Restaurant','restaurant']]
+Restauarnts = [['Central Restaurant','restaurant',0.75]]
 
-Buildings = [['New Building ECE','building',['Level 00', 'Level 01', 'Level 02', 'Level 03'], ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png']],]
-
+Buildings = [['New Building ECE','building',['Level 00', 'Level 01', 'Level 02', 'Level 03'], ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'], "\"assets/floors/Building.png\"", "[77,-5,1.6]", "0.92"],]
 #Keyword(building: 'New Building ECE', name: 'Room 1.1.1', halfscreen: _floor1)
 #Keyword(building: 'Central Library',name: 'Central Library',halfscreen: const PlaceBottomSheet(type: PlaceType.centralLibrary,title: 'Central Library',)
 #Keyword(building: 'New Building ECE',name: 'New Building Electrical and Computer Engineering (ECE)',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: 'New Building ECE',levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],),)
@@ -76,16 +75,21 @@ def translate(text: str) -> str:
 #name: 'Central Library'
 
 for library in Libraries:
-    Output += f"Keyword(building: '{library[0]}',name: '{library[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.{library[1]},title: '{library[0]}',),),\n"
-    Output += f"Keyword(building: '{library[0]}',name: '{translate(library[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.{library[1]},title: '{library[0]}',),),\n"
+    Output += f"Keyword(building: '{library[0]}',name: '{library[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.{library[1]},title: '{library[0]}',coef: {library[2]}),),\n"
+    Output += f"Keyword(building: '{library[0]}',name: '{translate(library[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.{library[1]},title: '{library[0]}',coef: {library[2]}),),\n"
 
 for restaurant in Restauarnts:
-    Output += f"Keyword(building: '{restaurant[0]}',name: '{restaurant[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.{restaurant[1]},title: '{restaurant[0]}',),),\n"
-    Output += f"Keyword(building: '{restaurant[0]}',name: '{translate(restaurant[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.{restaurant[1]},title: '{restaurant[0]}',),),\n"
+    Output += f"Keyword(building: '{restaurant[0]}',name: '{restaurant[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.{restaurant[1]},title: '{restaurant[0]}',coef: {restaurant[2]}),),\n"
+    Output += f"Keyword(building: '{restaurant[0]}',name: '{translate(restaurant[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.{restaurant[1]},title: '{restaurant[0]}',coef: {restaurant[2]}),),\n"
+
+#      'buildingImageAsset': "assets/floors/Building.png",
+#      'buildingImageTransform': [77,-5,1.6],
+#      'emoji': '🏢⚡',
+#      'coef': 0.92
 
 for building in Buildings:
-    Output += f"Keyword(building: '{building[0]}',name: '{building[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: '{building[0]}',levelNames: {building[2]},floorImages: {building[3]},),),\n"
-    Output += f"Keyword(building: '{building[0]}',name: '{translate(building[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: '{building[0]}',levelNames: {building[2]},floorImages: {building[3]},),),\n"
+    Output += f"Keyword(building: '{building[0]}',name: '{building[0]}',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: '{building[0]}',levelNames: {building[2]},floorImages: {building[3]}, buildingImageAsset: {building[4]}, buildingImageTransform: {building[5]}, coef: {building[6]}),),\n"
+    Output += f"Keyword(building: '{building[0]}',name: '{translate(building[0])}',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: '{building[0]}',levelNames: {building[2]},floorImages: {building[3]}, buildingImageAsset: {building[4]}, buildingImageTransform: {building[5]}, coef: {building[6]}),),\n"
 
 building = ' (New Building ECE)'
 for room in ECE_zero:

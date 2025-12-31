@@ -51,16 +51,19 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       'location': const LatLng(37.97780890501733, 23.784550777141877),
       'title': 'Central Restaurant',
       'type': PlaceType.restaurant,
+      'coef': 0.75
     },
     {
       'location': const LatLng(37.97847496571573, 23.781970653792584),
       'title': 'Central Library',
       'type': PlaceType.centralLibrary,
+      'coef': 0.65
     },
     {
       'location': const LatLng(37.97944237389803, 23.78280020609911),
       'title': 'Library ECE',
       'type': PlaceType.eceLibrary,
+      'coef': 0.65
     },
     {
       'location': const LatLng(37.9791, 23.7833),
@@ -68,7 +71,10 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       'type': PlaceType.building,
       'levelNames': ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
       'floorImages': ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],
+      'buildingImageAsset': "assets/floors/Building.png",
+      'buildingImageTransform': [77,-5,1.6],
       'emoji': '🏢⚡',
+      'coef': 0.92
     },
   ];
 
@@ -323,9 +329,11 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
     String title, {
     List<String>? levelNames,
     List<String>? floorImages,
+    String? buildingImageAsset,
+    List<double>? buildingImageTransform,
+    double? coef,
   }) {
     if (_isDisposed || !mounted) return;
-
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -335,6 +343,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
         title: title,
         levelNames: levelNames,
         floorImages: floorImages,
+        buildingImageAsset: buildingImageAsset,
+        buildingImageTransform: buildingImageTransform,
+        coef: coef,
       ),
     );
   }
@@ -431,13 +442,17 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
                             : markerSize,
                         child: GestureDetector(
                           onTap: () {
-                            _openPlaceSheet(
-                              marker['type'] as PlaceType,
-                              marker['title'] as String,
-                              levelNames: marker['levelNames'] as List<String>?,
-                              floorImages:
-                                  marker['floorImages'] as List<String>?,
-                            );
+                          _openPlaceSheet(
+                            marker['type'] as PlaceType,
+                            marker['title'] as String,
+                            levelNames: (marker['levelNames'] as List?)?.cast<String>(),
+                            floorImages: (marker['floorImages'] as List?)?.cast<String>(),
+                            buildingImageAsset: marker['buildingImageAsset'] as String?,
+                            buildingImageTransform: (marker['buildingImageTransform'] as List?)
+                                ?.map((e) => (e as num).toDouble())
+                                .toList(),
+                            coef: marker['coef'] as double?,
+                          );
                           },
                           child: Container(
                             decoration: BoxDecoration(

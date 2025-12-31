@@ -65,10 +65,48 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
 
   @override
   Widget build(BuildContext context) {
+    const _hours = OpeningHours({
+  DateTime.monday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.tuesday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.wednesday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.thursday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.friday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.saturday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0), TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0), TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0), TimeOfDay(hour: 21, minute: 0)),
+  ],
+  DateTime.sunday: [
+    TimeRange( TimeOfDay(hour: 9, minute: 0), TimeOfDay(hour: 10, minute: 30)),
+    TimeRange( TimeOfDay(hour: 12, minute: 0), TimeOfDay(hour: 16, minute: 0)),
+    TimeRange( TimeOfDay(hour: 18, minute: 0), TimeOfDay(hour: 21, minute: 0)),
+  ],
+});
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const StatusRow(isOpen: true),
+        const StatusRow(hours: _hours),
         const SizedBox(height: 8),
         Center(
           child: Text(

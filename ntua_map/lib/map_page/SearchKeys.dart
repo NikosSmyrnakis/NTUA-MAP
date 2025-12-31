@@ -38,14 +38,14 @@ const _floor3 = BuildingFloorPlanSheet(
 
 final List<Keyword> keywordsList = [
   
-Keyword(building: 'Central Library',name: 'Central Library',halfscreen: const PlaceBottomSheet(type: PlaceType.centralLibrary,title: 'Central Library',),),
-Keyword(building: 'Central Library',name: 'Κεντρική Βιβλιοθήκη',halfscreen: const PlaceBottomSheet(type: PlaceType.centralLibrary,title: 'Central Library',),),
-Keyword(building: 'Library ECE',name: 'Library ECE',halfscreen: const PlaceBottomSheet(type: PlaceType.eceLibrary,title: 'Library ECE',),),
-Keyword(building: 'Library ECE',name: 'Βιβλιοθήκη ΗΥΜΜΥ',halfscreen: const PlaceBottomSheet(type: PlaceType.eceLibrary,title: 'Library ECE',),),
-Keyword(building: 'Central Restaurant',name: 'Central Restaurant',halfscreen: const PlaceBottomSheet(type: PlaceType.restaurant,title: 'Central Restaurant',),),
-Keyword(building: 'Central Restaurant',name: 'Εστιατόριο (Λέσχη)',halfscreen: const PlaceBottomSheet(type: PlaceType.restaurant,title: 'Central Restaurant',),),
-Keyword(building: 'New Building ECE',name: 'New Building ECE',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: 'New Building ECE',levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],),),
-Keyword(building: 'New Building ECE',name: 'Νέο Κτίριο ΗΥΜΜΥ',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: 'New Building ECE',levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],),),
+Keyword(building: 'Central Library',name: 'Central Library',halfscreen: const PlaceBottomSheet(type: PlaceType.centralLibrary,title: 'Central Library',coef: 0.65),),
+Keyword(building: 'Central Library',name: 'Κεντρική Βιβλιοθήκη',halfscreen: const PlaceBottomSheet(type: PlaceType.centralLibrary,title: 'Central Library',coef: 0.65),),
+Keyword(building: 'Library ECE',name: 'Library ECE',halfscreen: const PlaceBottomSheet(type: PlaceType.eceLibrary,title: 'Library ECE',coef: 0.65),),
+Keyword(building: 'Library ECE',name: 'Βιβλιοθήκη ΗΥΜΜΥ',halfscreen: const PlaceBottomSheet(type: PlaceType.eceLibrary,title: 'Library ECE',coef: 0.65),),
+Keyword(building: 'Central Restaurant',name: 'Central Restaurant',halfscreen: const PlaceBottomSheet(type: PlaceType.restaurant,title: 'Central Restaurant',coef: 0.75),),
+Keyword(building: 'Central Restaurant',name: 'Εστιατόριο (Λέσχη)',halfscreen: const PlaceBottomSheet(type: PlaceType.restaurant,title: 'Central Restaurant',coef: 0.75),),
+Keyword(building: 'New Building ECE',name: 'New Building ECE',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: 'New Building ECE',levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'], buildingImageAsset: "assets/floors/Building.png", buildingImageTransform: [77,-5,1.6], coef: 0.92),),
+Keyword(building: 'New Building ECE',name: 'Νέο Κτίριο ΗΥΜΜΥ',halfscreen: const PlaceBottomSheet(type: PlaceType.building,title: 'New Building ECE',levelNames: ['Level 00', 'Level 01', 'Level 02', 'Level 03'],floorImages: ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'], buildingImageAsset: "assets/floors/Building.png", buildingImageTransform: [77,-5,1.6], coef: 0.92),),
 Keyword(building: 'New Building ECE', name: 'Amphitheater 1 (Amph1) (New Building ECE)', halfscreen: _floor0),
 Keyword(building: 'New Building ECE', name: 'Αμφιθέατρο 1 (Αμφ1) (Νέο Κτίριο ΗΥΜΜΥ)', halfscreen: _floor0),
 Keyword(building: 'New Building ECE', name: 'Amphitheater 2 (Amph2) (New Building ECE)', halfscreen: _floor0),
