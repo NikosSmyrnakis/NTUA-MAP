@@ -11,7 +11,7 @@ class HeaderRow extends StatelessWidget {
   const HeaderRow({super.key});
 
   FirebaseFirestore get _db =>
-      FirebaseFirestore.instanceFor(app: Firebase.app('authApp'));
+      FirebaseFirestore.instanceFor(app: Firebase.app());
 
   Stream<int> _xpStream() {
     final user = AuthService().currentUser;
@@ -103,7 +103,7 @@ class XpValueText extends StatelessWidget {
   const XpValueText({super.key, this.style});
 
   FirebaseFirestore get _db =>
-      FirebaseFirestore.instanceFor(app: Firebase.app('authApp'));
+      FirebaseFirestore.instanceFor(app: Firebase.app());
 
   Stream<int> _xpStream() {
     final user = AuthService().currentUser;

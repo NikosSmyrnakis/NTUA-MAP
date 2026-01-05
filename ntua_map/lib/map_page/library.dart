@@ -24,7 +24,7 @@ class _LibrarySheetState extends State<LibrarySheet> {
   @override
   void initState() {
     super.initState();
-    // Αρχικό index με βάση το title που στέλνεις
+    // Initial index based on the title passed in
     if (widget.title == 'Library ECE') {
       _currentIndex = 1;
     } else {
@@ -51,34 +51,35 @@ class _LibrarySheetState extends State<LibrarySheet> {
         _currentIndex == 0 ? 'Central Library' : 'Library ECE';
     final String subtitle =
         _currentIndex == 0 ? 'Main NTUA library' : 'ECE department library';
-    final OpeningHours hours;
 
-  if (title == "Library ECE") {
-    hours = OpeningHours({
-      DateTime.monday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.tuesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.wednesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.thursday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.friday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.saturday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
-      DateTime.sunday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 18, minute: 0))],
+    // ✅ FIXED: correct if/else (Central vs ECE)
+    final OpeningHours hours;
+    if (title == "Library ECE") {
+    hours = const OpeningHours({
+      DateTime.monday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.tuesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.wednesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.thursday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.friday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.saturday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
+      DateTime.sunday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
     });
   } else {
     // default to Library ECE (covers the "not assigned" case)
-    hours = OpeningHours({
-      DateTime.monday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.tuesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.wednesday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.thursday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.friday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.saturday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
-      DateTime.sunday: [TimeRange(const TimeOfDay(hour: 9, minute: 0), const TimeOfDay(hour: 20, minute: 0))],
+    hours = const OpeningHours({
+      DateTime.monday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.tuesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.wednesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.thursday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.friday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.saturday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
+      DateTime.sunday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
     });
   }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         StatusRow(hours: hours),
         const SizedBox(height: 8),
 
@@ -107,21 +108,6 @@ class _LibrarySheetState extends State<LibrarySheet> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  /*const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.star, size: 18, color: color10),
-                      Icon(Icons.star, size: 18, color: color10),
-                      Icon(Icons.star, size: 18, color: color10),
-                      Icon(Icons.star, size: 18, color: color10),
-                      Icon(Icons.star_border, size: 18, color: color10),
-                    ],
-                    
-                  ),
-                  */
-                  const SizedBox(height: 4),
-                  const SizedBox(height: 4),
                   Text(
                     subtitle,
                     textAlign: TextAlign.center,
@@ -143,7 +129,7 @@ class _LibrarySheetState extends State<LibrarySheet> {
 
         const SizedBox(height: 16),
 
-        // ---------- PHOTOS ΑΝΑΛΟΓΑ ΜΕ ΤΗ ΒΙΒΛΙΟΘΗΚΗ ----------
+        // ---------- PHOTOS ----------
         if (title == 'Central Library')
           const PhotoRow(
             images: [
@@ -154,7 +140,7 @@ class _LibrarySheetState extends State<LibrarySheet> {
               AssetImage('assets/CentralLibrary/image5.jpg'),
             ],
           )
-        else if (title == 'Library ECE')
+        else
           const PhotoRow(
             images: [
               AssetImage('assets/ECELibrary/image1.jpg'),
@@ -166,15 +152,24 @@ class _LibrarySheetState extends State<LibrarySheet> {
           ),
 
         const SizedBox(height: 16),
+
         const Text(
           'Were there seats to sit?',
           style: TextStyle(color: color11, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
-        if (_currentIndex == 0)
-          const EmojiRow(placeId: "central_library"),
-        if (_currentIndex == 1)
-          const EmojiRow(placeId: "ece_library"),
+
+        // ✅ FIXED: no const + add key so it resets/loads per library
+        if (title == 'Central Library')
+          const EmojiRow(
+            key: const ValueKey('central_library'),
+            placeId: "central_library",
+          ),
+        if (title == 'Library ECE')
+          const EmojiRow(
+            key: const ValueKey('ece_library'),
+            placeId: "ece_library",
+          ),
       ],
     );
   }

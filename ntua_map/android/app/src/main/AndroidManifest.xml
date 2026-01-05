@@ -3,7 +3,7 @@
     <!-- ✅ Location permissions (for showing user position) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Optional (only if you want location updates in background) -->
     <!-- <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" /> -->
 

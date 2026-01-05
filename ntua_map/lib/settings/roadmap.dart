@@ -22,9 +22,9 @@ const String _hatAsset = 'assets/roadmap/hat.png';
 class RoadmapPage extends StatelessWidget {
   const RoadmapPage({super.key});
 
-  // Firestore από το secondary app (authApp)
+  // Firestore από το secondary app (DEFAULT)
   FirebaseFirestore get _db =>
-      FirebaseFirestore.instanceFor(app: Firebase.app('authApp'));
+      FirebaseFirestore.instanceFor(app: Firebase.app());
 
   // ===== SAME LOGIC AS ProfilePage (fallback) =====
   int? _extractAdmissionYear(String email) {

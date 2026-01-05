@@ -38,7 +38,7 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       padding: EdgeInsets.only(
         top: 0.0,
-        bottom: MediaQuery.of(context).padding.bottom+30,
+        bottom: MediaQuery.of(context).padding.bottom,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,

@@ -4,7 +4,7 @@ import '../services/auth_service.dart';
 
 class EmojiService {
   final FirebaseFirestore _db = FirebaseFirestore.instanceFor(
-    app: Firebase.app('authApp'),
+    app: Firebase.app(),
   );
 
   String? get _uid => AuthService().currentUser?.uid;

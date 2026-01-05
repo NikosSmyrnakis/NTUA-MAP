@@ -12,14 +12,23 @@ import 'chat_screen.dart'; // Import Chibby
 // --- ΝΕΑ IMPORTS ΓΙΑ ΤΟ LOGIN ---
 import 'login_signup_resetP.dart'; // Η σελίδα εισόδου
 import 'services/auth_service.dart'; // Η λογική της σύνδεσης
+import 'bug_report/bug_report_controller.dart';
+import 'bug_report/route_tracker.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+final RouteTracker routeTracker = RouteTracker();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  BugReportController.instance.init(
+    navigatorKey: navigatorKey,
+    routeTracker: routeTracker,
+  );
+
   try {
     // 2. ΤΟ ΔΙΚΟ ΣΟΥ (Secondary - Μόνο για Login)
     await Firebase.initializeApp(
-      name: 'authApp', // <--- Δίνουμε ΟΝΟΜΑ για να το ξεχωρίζουμε
       options: const FirebaseOptions(
         apiKey: 'AIzaSyAxb-PhXyX490W3opz8VLIvPFvjpxikFtY',
         appId: '1:192260770928:android:b78072cb0272e5b72538b5',
@@ -44,6 +53,8 @@ class NTUAmapApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: navigatorKey,
+      navigatorObservers: [routeTracker],
       title: 'NTUAmap',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: color4, useMaterial3: true),

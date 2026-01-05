@@ -46,7 +46,7 @@ dependencies:
   # ... other direct dependencies you have
   google_fonts: ^6.2.1       # Google Fonts package for bubbly fonts
   flutter_nfc_kit: ^3.6.0    # NFC functionality
-
+  speech_to_text: ^7.3.0
   
   # For chatbot:
   google_generative_ai: ^0.4.0
@@ -54,6 +54,12 @@ dependencies:
   
   # Gia bash dedomenwn me stoixeia xrhstvn
   cloud_firestore: ^6.1.0
+
+  #gia shake detection
+  shake: ^3.0.0
+  package_info_plus: ^8.0.0
+  device_info_plus: ^10.1.0
+  sensors_plus: ^6.1.1
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'dart:async';
 import '../globals/colors.dart';
 import 'SearchKeys.dart';
 
@@ -27,6 +29,11 @@ class SearchBarClassState extends State<SearchBarClass> {
   // Flag to track if we are interacting with the results (dragging/holding)
   bool _isInteractingWithResults = false;
 
+  // Speech-to-text
+  final stt.SpeechToText _speech = stt.SpeechToText();
+  bool _speechAvailable = false;
+  bool _isListening = false;
+
   String _norm(String s) {
     final lower = s.toLowerCase();
     return lower
@@ -47,13 +54,53 @@ class SearchBarClassState extends State<SearchBarClass> {
     super.initState();
     _filteredKeywords = keywordsList;
     _focusNode.addListener(_onFocusChange);
+    _initSpeech();
   }
+
+  Timer? _autoStopTimer;
+
+  Future<void> _stopListening() async {
+    _autoStopTimer?.cancel();
+    _autoStopTimer = null;
+
+    if (_isListening) {
+      await _speech.stop();
+    }
+
+    if (!mounted) return;
+    setState(() => _isListening = false);
+  }
+
+
+  Future<void> _initSpeech() async {
+    final ok = await _speech.initialize(
+      onError: (e) {
+        if (!mounted) return;
+        setState(() => _isListening = false);
+        debugPrint("Speech error: $e");
+      },
+      onStatus: (s) {
+        // statuses: listening, notListening, done, etc.
+        if (!mounted) return;
+        if (s == 'notListening' || s == 'done') {
+          setState(() => _isListening = false);
+        }
+      },
+    );
+
+    if (!mounted) return;
+    setState(() => _speechAvailable = ok);
+  }
+
+
 
   @override
   void dispose() {
     _focusNode.removeListener(_onFocusChange);
     _focusNode.dispose();
     _controller.dispose();
+    _autoStopTimer?.cancel();
+    _speech.stop();
     super.dispose();
   }
 
@@ -91,42 +138,94 @@ class SearchBarClassState extends State<SearchBarClass> {
     }
   }
 
-  void _onKeywordSelected(Keyword keyword) {
-    // We are making a selection, so we reset the interaction flag to allow dismissal
-    _isInteractingWithResults = false;
-    debugPrint('Selected keyword: ${keyword.building}');
+  Future<void> _toggleListening() async {
+  if (!_speechAvailable) return;
 
-    final Map<String, dynamic>? match =
-        widget.places.cast<Map<String, dynamic>?>().firstWhere(
-              (p) =>
-                  (p?['title'] as String?)?.toLowerCase() ==
-                  keyword.building.toLowerCase(),
-              orElse: () => null,
-            );
-
-    if (match != null) {
-      final loc = match['location'];
-      if (loc is LatLng) {
-        widget.onPlaceSelected(loc);
-      }
-    }
-
-    // Dismiss options and clear text before showing the sheet
-    _dismissOptions();
-    _controller.clear();
-
-    // Reverted to showModalBottomSheet to keep original appearance/behavior
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (_) => keyword.halfscreen,
-    );
+  if (_isListening) {
+    await _stopListening();
+    return;
   }
+
+  _focusNode.requestFocus();
+
+  setState(() => _isListening = true);
+
+  // ✅ hard stop after X seconds even if user says nothing
+  _autoStopTimer?.cancel();
+  _autoStopTimer = Timer(const Duration(seconds: 10), () {
+    _stopListening();
+  });
+
+  await _speech.listen(
+    localeId: 'el_GR',
+    listenMode: stt.ListenMode.dictation,
+    partialResults: true,
+
+    // ✅ stop automatically if there is silence for this long
+    pauseFor: const Duration(seconds: 3),
+
+    // ✅ absolute max listening time (acts as another safety stop)
+    listenFor: const Duration(seconds: 12),
+
+    onResult: (result) {
+      final text = result.recognizedWords;
+
+      _controller.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+
+      _filterKeywords(text);
+
+      // Optional: reset the hard-stop timer whenever we keep getting speech
+      _autoStopTimer?.cancel();
+      _autoStopTimer = Timer(const Duration(seconds: 10), () {
+        _stopListening();
+      });
+
+      if (result.finalResult) {
+        _stopListening();
+      }
+    },
+  );
+}
+
+
+  void _onKeywordSelected(Keyword keyword) {
+  _stopListening();
+
+  _isInteractingWithResults = false;
+  debugPrint('Selected keyword: ${keyword.building}');
+
+  final Map<String, dynamic>? match =
+      widget.places.cast<Map<String, dynamic>?>().firstWhere(
+            (p) =>
+                (p?['title'] as String?)?.toLowerCase() ==
+                keyword.building.toLowerCase(),
+            orElse: () => null,
+          );
+
+  if (match != null) {
+    final loc = match['location'];
+    if (loc is LatLng) {
+      widget.onPlaceSelected(loc);
+    }
+  }
+
+  _dismissOptions();
+  _controller.clear();
+
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (_) => keyword.halfscreen,
+  );
+}
+
 
   void _dismissOptions() {
     if (mounted) {
-      // Unfocus closes the keyboard
       _focusNode.unfocus();
       setState(() {
         _isOptionsVisible = false;
@@ -147,11 +246,9 @@ class SearchBarClassState extends State<SearchBarClass> {
         : _filteredKeywords.length;
 
     final double calculatedHeight = visibleCount * tileHeight;
-    final double finalHeight = calculatedHeight < maxListHeight
-        ? calculatedHeight
-        : maxListHeight;
+    final double finalHeight =
+        calculatedHeight < maxListHeight ? calculatedHeight : maxListHeight;
 
-    // TapRegion detects taps OUTSIDE the search bar to dismiss it
     return TapRegion(
       onTapOutside: (event) {
         if (_isOptionsVisible || _focusNode.hasFocus) {
@@ -169,7 +266,7 @@ class SearchBarClassState extends State<SearchBarClass> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 8),
+              const SizedBox(height: 2),
               Row(
                 children: [
                   const Icon(Icons.search, color: color2),
@@ -188,12 +285,19 @@ class SearchBarClassState extends State<SearchBarClass> {
                       style: const TextStyle(color: color2),
                     ),
                   ),
-                  const Icon(Icons.mic, color: color2),
+
+                  // Mic button (tap to start/stop voice typing)
+                  IconButton(
+                    icon: Icon(
+                      _isListening ? Icons.mic : Icons.mic_none,
+                      color: color2,
+                    ),
+                    onPressed: _toggleListening,
+                  ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 2),
               if (_isOptionsVisible)
-                // Listener + GestureDetector ensures scrolling doesn't close the list
                 Listener(
                   onPointerDown: (_) => _isInteractingWithResults = true,
                   child: GestureDetector(

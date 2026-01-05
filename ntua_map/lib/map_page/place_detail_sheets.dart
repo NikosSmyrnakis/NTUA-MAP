@@ -535,22 +535,29 @@ class _EmojiRowState extends State<EmojiRow> {
   }
 
   Future<void> _loadLast() async {
-    final last = await _emojiService.getTodayLastEmojiIndex(widget.placeId);
-    if (!mounted) return;
-    setState(() {
-      _selectedIndex = last;
-      _loading = false;
-    });
-  }
+  final last = await _emojiService.getTodayLastEmojiIndex(widget.placeId);
+  if (!mounted) return; // 🔥 CRITICAL
+  setState(() {
+    _selectedIndex = last;
+    _loading = false;
+  });
+}
 
   Future<void> _onTap(int i) async {
+    if (!mounted) return;
     setState(() => _selectedIndex = i);
-    await _emojiService.logEmojiClick(
-      placeId: widget.placeId,
-      index: i,
-      emoji: emojis[i],
-    );
+
+    try {
+      await _emojiService.logEmojiClick(
+        placeId: widget.placeId,
+        index: i,
+        emoji: emojis[i],
+      );
+    } catch (_) {
+      // ignore or show snackbar
+    }
   }
+
 
   @override
   Widget build(BuildContext context) {

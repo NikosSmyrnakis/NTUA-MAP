@@ -3,9 +3,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'auth_service.dart';
 
 class ProfileService {
-  // Firestore από το secondary app (authApp)
+  // Firestore από το secondary app (DEFAULT)
   final FirebaseFirestore _db = FirebaseFirestore.instanceFor(
-    app: Firebase.app('authApp'),
+    app: Firebase.app(),
   );
 
   Future<Map<String, dynamic>?> getMyProfile() async {

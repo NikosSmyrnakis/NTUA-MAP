@@ -1,11 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart'; // χρειάζεται για Firebase.app('authApp')
+import 'package:firebase_core/firebase_core.dart'; // χρειάζεται για Firebase.app()
 
 class AuthService {
-  // Χρησιμοποιούμε το secondary Firebase app με όνομα 'authApp'
+  // Χρησιμοποιούμε το secondary Firebase app με όνομα 
   // ώστε να κάνουμε auth στο δικό σου Firebase project.
   final FirebaseAuth _auth = FirebaseAuth.instanceFor(
-    app: Firebase.app('authApp'),
+    app: Firebase.app(),
   );
 
   User? get currentUser => _auth.currentUser;

@@ -46,8 +46,8 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
   @override
   void initState() {
     super.initState();
-    // Get Firestore instance for the named app 'authAPP'
-    _firestore = FirebaseFirestore.instanceFor(app: Firebase.app('authApp'));
+    // Get Firestore instance for the named app 
+    _firestore = FirebaseFirestore.instanceFor(app: Firebase.app());
     
     // Create stream that listens to food_history collection, ordered by timestamp
     _historyStream = _firestore
