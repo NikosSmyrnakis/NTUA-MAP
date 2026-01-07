@@ -19,6 +19,7 @@ class ConnectPage extends StatelessWidget {
     required String title,
     List<String>? levelNames,
     List<String>? floorImages,
+    double? coef,
   }) {
     showModalBottomSheet(
       context: context,
@@ -29,6 +30,7 @@ class ConnectPage extends StatelessWidget {
         title: title,
         levelNames: levelNames,
         floorImages: floorImages,
+        coef: coef,
       ),
     );
   }
@@ -97,6 +99,7 @@ class ConnectPage extends StatelessWidget {
                         context,
                         type: PlaceType.restaurant,
                         title: 'Central Restaurant',
+                        coef: 0.75,
                       );
                     },
                   ),
@@ -110,6 +113,7 @@ class ConnectPage extends StatelessWidget {
                         context,
                         type: PlaceType.centralLibrary,
                         title: 'Central Library',
+                        coef: 0.65,
                       );
                     },
                   ),
