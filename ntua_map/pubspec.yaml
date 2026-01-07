@@ -60,6 +60,8 @@ dependencies:
   package_info_plus: ^8.0.0
   device_info_plus: ^10.1.0
   sensors_plus: ^6.1.1
+  flutter_launcher_icons: ^0.13.1
+
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +74,12 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
 
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"
+#dart run flutter_launcher_icons
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 

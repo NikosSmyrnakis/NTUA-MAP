@@ -107,14 +107,6 @@ class _ReportBugSheetState extends State<ReportBugSheet> {
                     ),
                   ],
                 ),
-                if (route != null)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Page: $route",
-                      style: const TextStyle(fontSize: 12, color: Colors.black54),
-                    ),
-                  ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _title,
