@@ -12,15 +12,24 @@ import 'chat_screen.dart'; // Import Chibby
 // --- ΝΕΑ IMPORTS ΓΙΑ ΤΟ LOGIN ---
 import 'login_signup_resetP.dart'; // Η σελίδα εισόδου
 import 'services/auth_service.dart'; // Η λογική της σύνδεσης
+
+// ✅ ADDED (from the "correct one"): bug report + route tracking + navigatorKey
 import 'bug_report/bug_report_controller.dart';
 import 'bug_report/route_tracker.dart';
 
+import 'settings/notifications_inbox.dart';
+import 'settings/notifications.dart';
+import 'settings/profile.dart';
+import 'settings/roadmap.dart';
+
+// ✅ ADDED: same globals as the "correct one"
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final RouteTracker routeTracker = RouteTracker();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // ✅ ADDED: initialize BugReportController exactly like the "correct one"
   BugReportController.instance.init(
     navigatorKey: navigatorKey,
     routeTracker: routeTracker,
@@ -38,7 +47,6 @@ void main() async {
       ),
     );
     print("My Auth Firebase initialized (Secondary)");
-
   } catch (e) {
     print("Error initializing Firebase: $e");
   }
@@ -46,23 +54,25 @@ void main() async {
   runApp(const NTUAmapApp());
 }
 
-
 class NTUAmapApp extends StatelessWidget {
   const NTUAmapApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // ✅ ADDED: same navigatorKey + observers as the "correct one"
       navigatorKey: navigatorKey,
       navigatorObservers: [routeTracker],
+
       title: 'NTUAmap',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: color4, useMaterial3: true),
-      
+
       // --- ΑΛΛΑΓΗ ΕΔΩ ---
       // Αντί για 'initialRoute: /map', χρησιμοποιούμε το home για να ελέγξουμε αν υπάρχει χρήστης.
       home: StreamBuilder<User?>(
-        stream: AuthService().authStateChanges, // Ακούει αν ο χρήστης μπήκε ή βγήκε
+        stream:
+            AuthService().authStateChanges, // Ακούει αν ο χρήστης μπήκε ή βγήκε
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return const MapPage(); // Αν είναι συνδεδεμένος -> Χάρτης
@@ -77,6 +87,13 @@ class NTUAmapApp extends StatelessWidget {
         '/settings': (context) => const SettingsPage(),
         '/connect': (context) => const ConnectPage(),
         '/chatbot': (context) => const ChatScreen(),
+        // ✅ Notifications
+        '/notifications-settings': (context) => const NotificationsPage(),
+        '/notifications': (context) => NotificationsInboxPage(),
+
+        // ✅ Needed because NotificationService uses these
+        '/profile': (context) => const ProfilePage(),
+        '/roadmap': (context) => const RoadmapPage(),
       },
     );
   }

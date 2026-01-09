@@ -8,6 +8,16 @@ class ProfileService {
     app: Firebase.app(),
   );
 
+  // ✅ Added (extra helpers like NotificationService)
+  String? get _uid => AuthService().currentUser?.uid;
+
+  // ✅ Added: handy ref to /users/{uid}
+  DocumentReference<Map<String, dynamic>>? _myUserRef() {
+    final uid = _uid;
+    if (uid == null) return null;
+    return _db.collection('users').doc(uid);
+  }
+
   Future<Map<String, dynamic>?> getMyProfile() async {
     final user = AuthService().currentUser;
     if (user == null) return null;
@@ -41,5 +51,66 @@ class ProfileService {
 
     await _db.collection('users').doc(user.uid).delete();
   }
-}
 
+  // ---------------------------------------------------------------------------
+  // ✅ Added features (patterned after NotificationService)
+  // ---------------------------------------------------------------------------
+
+  /// ✅ Stream του profile doc (live updates)
+  Stream<DocumentSnapshot<Map<String, dynamic>>> streamMyProfile() {
+    final ref = _myUserRef();
+    if (ref == null) return const Stream.empty();
+    return ref.snapshots();
+  }
+
+  /// ✅ Public: read notification toggles from /users/{uid}
+  Future<Map<String, bool>> getUserNotifPrefs() async {
+    final uid = _uid;
+    if (uid == null) {
+      return {
+        'inappnotifications': false,
+        'popupnotifications': false,
+        'updatenotifications': false,
+      };
+    }
+
+    try {
+      final doc = await _db.collection('users').doc(uid).get();
+      final data = doc.data();
+
+      return {
+        'inappnotifications': (data?['inappnotifications'] as bool?) ?? false,
+        'popupnotifications': (data?['popupnotifications'] as bool?) ?? false,
+        'updatenotifications': (data?['updatenotifications'] as bool?) ?? false,
+      };
+    } catch (_) {
+      return {
+        'inappnotifications': false,
+        'popupnotifications': false,
+        'updatenotifications': false,
+      };
+    }
+  }
+
+  /// ✅ Update notification toggles (partial, merge:true)
+  Future<void> updateUserNotifPrefs({
+    bool? inApp,
+    bool? popup,
+    bool? updates,
+  }) async {
+    final ref = _myUserRef();
+    if (ref == null) return;
+
+    final Map<String, dynamic> fields = {};
+    if (inApp != null) fields['inappnotifications'] = inApp;
+    if (popup != null) fields['popupnotifications'] = popup;
+    if (updates != null) fields['updatenotifications'] = updates;
+
+    if (fields.isEmpty) return;
+
+    await ref.set({
+      ...fields,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
+}

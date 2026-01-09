@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../globals/colors.dart';
 import 'place_detail_sheets.dart';
 import 'package:firebase_core/firebase_core.dart';
+import '../services/auth_service.dart';
 
 class RestaurantSheet extends StatelessWidget {
   final String title;
@@ -28,11 +29,11 @@ class _RestaurantSheetContent extends StatefulWidget {
 class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
   final ValueNotifier<String?> _selectedFoodNotifier = ValueNotifier(null);
   final ScrollController _scrollController = ScrollController();
-  
+
   // Firestore instance using the named app
   late final FirebaseFirestore _firestore;
   late final Stream<QuerySnapshot> _historyStream;
-  
+
   final List<String> _foodOptions = const [
     'Pasta with red sauce',
     'Pita: spaghetti with minced meat',
@@ -46,9 +47,9 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
   @override
   void initState() {
     super.initState();
-    // Get Firestore instance for the named app 
+    // Get Firestore instance for the named app
     _firestore = FirebaseFirestore.instanceFor(app: Firebase.app());
-    
+
     // Create stream that listens to food_history collection, ordered by timestamp
     _historyStream = _firestore
         .collection('food_history')
@@ -64,44 +65,160 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
   }
 
   @override
+  void _showTopToast(String msg) {
+    if (!mounted) return;
+
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'toast',
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 150),
+      pageBuilder: (_, __, ___) {
+        return SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Material(
+                color: Colors.transparent,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.85),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    msg,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (_, anim, __, child) {
+        return FadeTransition(opacity: anim, child: child);
+      },
+    );
+
+    // Auto close after 2 seconds
+    Future.delayed(const Duration(seconds: 2), () {
+      if (Navigator.of(context, rootNavigator: true).canPop()) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     const _hours = OpeningHours({
-  DateTime.monday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.tuesday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.wednesday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.thursday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.friday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0),  TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0),  TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.saturday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0), TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0), TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0), TimeOfDay(hour: 21, minute: 0)),
-  ],
-  DateTime.sunday: [
-    TimeRange( TimeOfDay(hour: 9, minute: 0), TimeOfDay(hour: 10, minute: 30)),
-    TimeRange( TimeOfDay(hour: 12, minute: 0), TimeOfDay(hour: 16, minute: 0)),
-    TimeRange( TimeOfDay(hour: 18, minute: 0), TimeOfDay(hour: 21, minute: 0)),
-  ],
-});
+      DateTime.monday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.tuesday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.wednesday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.thursday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.friday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.saturday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+      DateTime.sunday: [
+        TimeRange(
+          TimeOfDay(hour: 9, minute: 0),
+          TimeOfDay(hour: 10, minute: 30),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 16, minute: 0),
+        ),
+        TimeRange(
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 21, minute: 0),
+        ),
+      ],
+    });
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,8 +273,10 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
                   );
                 }
 
-                final List<_FoodEntry> history = _processSnapshot(streamSnapshot);
-                
+                final List<_FoodEntry> history = _processSnapshot(
+                  streamSnapshot,
+                );
+
                 if (streamSnapshot.hasData && history.isNotEmpty) {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     if (_scrollController.hasClients) {
@@ -200,27 +319,19 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
             const Expanded(
               child: Text(
                 'What food did you have?',
-                style: TextStyle(
-                  color: color11,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(color: color11, fontWeight: FontWeight.w500),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: color3.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Theme(
-                  data: Theme.of(context).copyWith(
-                    canvasColor: color3,
-                  ),
+                  data: Theme.of(context).copyWith(canvasColor: color3),
                   child: ValueListenableBuilder<String?>(
                     valueListenable: _selectedFoodNotifier,
                     builder: (context, selectedFood, child) {
@@ -300,11 +411,11 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
         final text = data['text'] ?? '';
         final timestamp = data['timestamp'] ?? '';
         if (timestamp != '') {
-        if (timestamp.toDate().year == DateTime.now().year &&
-            timestamp.toDate().month == DateTime.now().month &&
-            timestamp.toDate().day == DateTime.now().day) {
-          history.add(_FoodEntry(time: time, text: text));
-        }
+          if (timestamp.toDate().year == DateTime.now().year &&
+              timestamp.toDate().month == DateTime.now().month &&
+              timestamp.toDate().day == DateTime.now().day) {
+            history.add(_FoodEntry(time: time, text: text));
+          }
         }
       }
     }
@@ -319,7 +430,9 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
     }
 
     final now = TimeOfDay.now();
-    final formattedTime = MaterialLocalizations.of(context).formatTimeOfDay(now);
+    final formattedTime = MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(now);
 
     try {
       // Add document to Firestore with timestamp for ordering
@@ -328,9 +441,29 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
         'text': selectedFood,
         'timestamp': FieldValue.serverTimestamp(),
       });
-      
+      // ✅ ADD XP +5 to current user (only after successful share)
+      final user = AuthService().currentUser;
+      if (user != null) {
+        await _firestore.collection('users').doc(user.uid).set({
+          'xp': FieldValue.increment(5),
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
+
+        // 3) In-app notification (SnackBar) ONLY if enabled
+        final userSnap = await _firestore
+            .collection('users')
+            .doc(user.uid)
+            .get();
+        final inApp =
+            (userSnap.data()?['inappnotifications'] as bool?) ?? false;
+
+        if (inApp) {
+          _showTopToast('Shared! +5 XP ✅');
+        }
+      }
+
       print("New food entry uploaded");
-      
+
       // Reset the dropdown after successful upload
       _selectedFoodNotifier.value = null;
     } catch (e) {

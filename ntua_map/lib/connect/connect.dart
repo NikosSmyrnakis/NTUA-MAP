@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
+
+import '../services/notification_service.dart';
+import '../services/auth_service.dart';
 
 // Φέρνουμε το PlaceBottomSheet & PlaceType, όπως στο MapPage
 import '../map_page/place_detail_sheets.dart';
@@ -19,7 +25,7 @@ class ConnectPage extends StatelessWidget {
     required String title,
     List<String>? levelNames,
     List<String>? floorImages,
-    double? coef,
+    double? coef, // ✅ added (from the first)
   }) {
     showModalBottomSheet(
       context: context,
@@ -30,7 +36,7 @@ class ConnectPage extends StatelessWidget {
         title: title,
         levelNames: levelNames,
         floorImages: floorImages,
-        coef: coef,
+        coef: coef, // ✅ added (from the first)
       ),
     );
   }
@@ -99,7 +105,7 @@ class ConnectPage extends StatelessWidget {
                         context,
                         type: PlaceType.restaurant,
                         title: 'Central Restaurant',
-                        coef: 0.75,
+                        coef: 0.75, // ✅ kept from the first
                       );
                     },
                   ),
@@ -113,7 +119,7 @@ class ConnectPage extends StatelessWidget {
                         context,
                         type: PlaceType.centralLibrary,
                         title: 'Central Library',
-                        coef: 0.65,
+                        coef: 0.65, // ✅ kept from the first
                       );
                     },
                   ),
@@ -121,8 +127,9 @@ class ConnectPage extends StatelessWidget {
                   _ConnectButton(
                     icon: Icons.nfc,
                     label: 'Scan NFC',
-                    onTap: () =>
-                        _showMessage(context, 'You clicked on Scan NFC'),
+                    onTap: () async {
+                      await _simulateNfcScan(context); // ✅ added feature
+                    },
                   ),
                 ],
               ),
@@ -199,5 +206,89 @@ class _ConnectButton extends StatelessWidget {
         SizedBox(height: gap),
       ],
     );
+  }
+}
+
+void showTopToast(BuildContext context, String msg) {
+  showGeneralDialog(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: 'toast',
+    barrierColor: Colors.transparent,
+    transitionDuration: const Duration(milliseconds: 150),
+    pageBuilder: (_, __, ___) {
+      return SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.85),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+    transitionBuilder: (_, anim, __, child) {
+      return FadeTransition(opacity: anim, child: child);
+    },
+  );
+
+  Future.delayed(const Duration(seconds: 2), () {
+    final nav = Navigator.of(context, rootNavigator: true);
+    if (nav.canPop()) nav.pop();
+  });
+}
+
+Future<void> _simulateNfcScan(BuildContext context) async {
+  // 0) Must have user
+  final user = AuthService().currentUser;
+  if (user == null) {
+    ConnectPage._showMessage(context, 'No user logged in');
+    return;
+  }
+
+  // 1) Always increment XP (core action)
+  try {
+    final db = FirebaseFirestore.instanceFor(app: Firebase.app());
+    await db.collection('users').doc(user.uid).set({
+      'xp': FieldValue.increment(5),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  } catch (e) {
+    ConnectPage._showMessage(context, 'XP write Error: $e');
+    return;
+  }
+
+  // 2) Show in-app message ONLY if inappnotifications == true
+  try {
+    final doc = await FirebaseFirestore.instanceFor(
+      app: Firebase.app(),
+    ).collection('users').doc(user.uid).get();
+
+    final inApp = (doc.data()?['inappnotifications'] as bool?) ?? false;
+
+    if (inApp) {
+      showTopToast(context, 'XP +5 ✅');
+    }
+  } catch (e) {
+    // If toggle read fails, be silent (or show error if you prefer)
   }
 }
