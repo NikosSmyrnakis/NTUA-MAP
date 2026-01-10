@@ -15,35 +15,35 @@ class NotificationService {
     return _db.collection('users').doc(uid).collection('notifications');
   }
 
-  // ✅ Reads notification toggles from /users/{uid}
-  Future<Map<String, bool>> _getUserNotifPrefs() async {
-    final uid = _uid;
-    if (uid == null) {
-      return {
-        'inappnotifications': false,
-        'popupnotifications': false,
-        'updatenotifications': false,
-      };
-    }
+  // // ✅ Reads notification toggles from /users/{uid}
+  // Future<Map<String, bool>> _getUserNotifPrefs() async {
+  //   final uid = _uid;
+  //   if (uid == null) {
+  //     return {
+  //       'inappnotifications': false,
+  //       'popupnotifications': false,
+  //       'updatenotifications': false,
+  //     };
+  //   }
 
-    try {
-      final doc = await _db.collection('users').doc(uid).get();
-      final data = doc.data();
+  //   try {
+  //     final doc = await _db.collection('users').doc(uid).get();
+  //     final data = doc.data();
 
-      return {
-        'inappnotifications': (data?['inappnotifications'] as bool?) ?? false,
-        'popupnotifications': (data?['popupnotifications'] as bool?) ?? false,
-        'updatenotifications': (data?['updatenotifications'] as bool?) ?? false,
-      };
-    } catch (_) {
-      // If rules/network fail, default to OFF to avoid writing.
-      return {
-        'inappnotifications': false,
-        'popupnotifications': false,
-        'updatenotifications': false,
-      };
-    }
-  }
+  //     return {
+  //       'inappnotifications': (data?['inappnotifications'] as bool?) ?? false,
+  //       'popupnotifications': (data?['popupnotifications'] as bool?) ?? false,
+  //       'updatenotifications': (data?['updatenotifications'] as bool?) ?? false,
+  //     };
+  //   } catch (_) {
+  //     // If rules/network fail, default to OFF to avoid writing.
+  //     return {
+  //       'inappnotifications': false,
+  //       'popupnotifications': false,
+  //       'updatenotifications': false,
+  //     };
+  //   }
+  // }
 
   Stream<QuerySnapshot<Map<String, dynamic>>> streamMyNotifications() {
     final ref = _myNotifsRef();
@@ -92,10 +92,7 @@ class NotificationService {
     final ref = _myNotifsRef();
     if (ref == null) return;
 
-    final prefs = await _getUserNotifPrefs();
-
-    // ✅ If in-app is OFF, do not write to inbox
-    if (prefs['inappnotifications'] != true) return;
+    // final prefs = await _getUserNotifPrefs();
 
     await ref.add({
       'type': type,

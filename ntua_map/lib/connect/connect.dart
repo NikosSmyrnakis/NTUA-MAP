@@ -8,8 +8,8 @@ import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 
-import '../services/notification_service.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 
 // Φέρνουμε το PlaceBottomSheet & PlaceType, όπως στο MapPage
 import '../map_page/place_detail_sheets.dart';
@@ -276,6 +276,10 @@ Future<void> _simulateNfcScan(BuildContext context) async {
     ConnectPage._showMessage(context, 'XP write Error: $e');
     return;
   }
+  try {
+    final notif = NotificationService();
+    await notif.addXpNotification(delta: 5, reason: 'NFC scan');
+  } catch (_) {}
 
   // 2) Show in-app message ONLY if inappnotifications == true
   try {

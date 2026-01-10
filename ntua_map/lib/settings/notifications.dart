@@ -85,18 +85,21 @@ class _NotificationsPageState extends State<NotificationsPage> {
     // Avoid no-op writes
     if (field == 'popupnotifications' &&
         _initialPopup != null &&
-        value == _initialPopup)
+        value == _initialPopup) {
       return;
+    }
 
     if (field == 'inappnotifications' &&
         _initialInApp != null &&
-        value == _initialInApp)
+        value == _initialInApp) {
       return;
+    }
 
     if (field == 'updatenotifications' &&
         _initialUpdate != null &&
-        value == _initialUpdate)
+        value == _initialUpdate) {
       return;
+    }
 
     // rollback values if save fails
     final oldPopup = _popup;

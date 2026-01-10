@@ -4,6 +4,7 @@ import '../globals/colors.dart';
 import 'place_detail_sheets.dart';
 import 'package:firebase_core/firebase_core.dart';
 import '../services/auth_service.dart';
+import '../services/notification_service.dart';
 
 class RestaurantSheet extends StatelessWidget {
   final String title;
@@ -119,7 +120,7 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
 
   @override
   Widget build(BuildContext context) {
-    const _hours = OpeningHours({
+    const hours = OpeningHours({
       DateTime.monday: [
         TimeRange(
           TimeOfDay(hour: 9, minute: 0),
@@ -223,7 +224,7 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const StatusRow(hours: _hours),
+        const StatusRow(hours: hours),
         const SizedBox(height: 8),
         Center(
           child: Text(
@@ -448,6 +449,8 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
           'xp': FieldValue.increment(5),
           'updatedAt': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
+        final notif = NotificationService();
+        await notif.addXpNotification(delta: 5, reason: 'Restaurant share');
 
         // 3) In-app notification (SnackBar) ONLY if enabled
         final userSnap = await _firestore

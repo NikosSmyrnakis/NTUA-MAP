@@ -105,12 +105,10 @@ class NotificationsInboxPage extends StatelessWidget {
                               ),
                               subtitle: Text(body, style: smallTextStyle()),
                               onTap: () async {
-                                // mark as read
                                 if (!read) {
                                   await _service.markAsRead(doc.id);
                                 }
 
-                                // optional navigation
                                 if (route != null && route.isNotEmpty) {
                                   Navigator.pushNamed(
                                     context,
@@ -123,22 +121,6 @@ class NotificationsInboxPage extends StatelessWidget {
                           },
                         );
                       },
-                    ),
-                  ),
-
-                  // TEST κουμπί (βγάλε το μετά)
-                  SizedBox(height: verticalGap * 0.5),
-                  SizedBox(
-                    width: double.infinity,
-                    height: media.size.height * 0.06,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        _service.addXpNotification(
-                          delta: 5,
-                          reason: 'Test XP scan',
-                        );
-                      },
-                      child: const Text('TEST: Add XP notification'),
                     ),
                   ),
                 ],

@@ -34,7 +34,7 @@ class HeaderRow extends StatelessWidget {
         return 0;
       }
 
-      return data!['xp'] as int;
+      return data['xp'] as int;
     });
   }
 
@@ -124,7 +124,7 @@ class XpValueText extends StatelessWidget {
         return 0;
       }
 
-      return data!['xp'] as int;
+      return data['xp'] as int;
     });
   }
 

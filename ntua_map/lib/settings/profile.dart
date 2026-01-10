@@ -338,8 +338,9 @@ class _ProfilePageState extends State<ProfilePage> {
                             setState(() => _gender = v);
                             if (v == null) return;
 
-                            if (_initialGender != null && v == _initialGender)
+                            if (_initialGender != null && v == _initialGender) {
                               return;
+                            }
 
                             // ✅ μην αποθηκεύεις "-" στο Firebase
                             if (v == '-') return;

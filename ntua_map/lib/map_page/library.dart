@@ -7,11 +7,7 @@ class LibrarySheet extends StatefulWidget {
   final String title;
   final String subtitle;
 
-  const LibrarySheet({
-    super.key,
-    required this.title,
-    required this.subtitle,
-  });
+  const LibrarySheet({super.key, required this.title, required this.subtitle});
 
   @override
   State<LibrarySheet> createState() => _LibrarySheetState();
@@ -47,35 +43,105 @@ class _LibrarySheetState extends State<LibrarySheet> {
 
   @override
   Widget build(BuildContext context) {
-    final String title =
-        _currentIndex == 0 ? 'Central Library' : 'Library ECE';
-    final String subtitle =
-        _currentIndex == 0 ? 'Main NTUA library' : 'ECE department library';
+    final String title = _currentIndex == 0 ? 'Central Library' : 'Library ECE';
+    final String subtitle = _currentIndex == 0
+        ? 'Main NTUA library'
+        : 'ECE department library';
 
     // ✅ FIXED: correct if/else (Central vs ECE)
     final OpeningHours hours;
     if (title == "Library ECE") {
-    hours = const OpeningHours({
-      DateTime.monday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.tuesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.wednesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.thursday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.friday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.saturday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-      DateTime.sunday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 18, minute: 0))],
-    });
-  } else {
-    // default to Library ECE (covers the "not assigned" case)
-    hours = const OpeningHours({
-      DateTime.monday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.tuesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.wednesday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.thursday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.friday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.saturday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-      DateTime.sunday: [TimeRange( TimeOfDay(hour: 9, minute: 0),  TimeOfDay(hour: 20, minute: 0))],
-    });
-  }
+      hours = const OpeningHours({
+        DateTime.monday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.tuesday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.wednesday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.thursday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.friday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.saturday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+        DateTime.sunday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 18, minute: 0),
+          ),
+        ],
+      });
+    } else {
+      // default to Library ECE (covers the "not assigned" case)
+      hours = const OpeningHours({
+        DateTime.monday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.tuesday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.wednesday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.thursday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.friday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.saturday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+        DateTime.sunday: [
+          TimeRange(
+            TimeOfDay(hour: 9, minute: 0),
+            TimeOfDay(hour: 20, minute: 0),
+          ),
+        ],
+      });
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,14 +228,11 @@ class _LibrarySheetState extends State<LibrarySheet> {
         // ✅ FIXED: no const + add key so it resets/loads per library
         if (title == 'Central Library')
           const EmojiRow(
-            key: const ValueKey('central_library'),
+            key: ValueKey('central_library'),
             placeId: "central_library",
           ),
         if (title == 'Library ECE')
-          const EmojiRow(
-            key: const ValueKey('ece_library'),
-            placeId: "ece_library",
-          ),
+          const EmojiRow(key: ValueKey('ece_library'), placeId: "ece_library"),
       ],
     );
   }

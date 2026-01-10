@@ -9,6 +9,9 @@ import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
 import '../services/auth_service.dart';
 
+import '../services/reward_service.dart';
+import 'chest_open_page.dart';
+
 // TODO: replace these with your actual asset paths
 const String _pillActiveAsset = 'assets/roadmap/pill_active.png';
 const String _pillInactiveAsset = 'assets/roadmap/pill_inactive.png';
@@ -114,8 +117,30 @@ class RoadmapPage extends StatelessWidget {
                           initialData: 1,
                           builder: (context, snapshot) {
                             final currentSemester = snapshot.data ?? 1;
-                            return _RoadmapTrack(
-                              currentSemester: currentSemester,
+                            final rewardService = RewardService();
+
+                            return StreamBuilder<
+                              QuerySnapshot<Map<String, dynamic>>
+                            >(
+                              stream: rewardService.streamAvailableChests(),
+                              builder: (context, snap) {
+                                final map =
+                                    <String, String>{}; // chestKey -> rewardId
+
+                                if (snap.hasData) {
+                                  for (final d in snap.data!.docs) {
+                                    final data = d.data();
+                                    final key =
+                                        (data['chestKey'] as String?) ?? '';
+                                    if (key.isNotEmpty) map[key] = d.id;
+                                  }
+                                }
+
+                                return _RoadmapTrack(
+                                  currentSemester: currentSemester,
+                                  availableChestIdsByKey: map,
+                                );
+                              },
                             );
                           },
                         ),
@@ -132,7 +157,7 @@ class RoadmapPage extends StatelessWidget {
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
             right: 0,
-            child: const HeaderRow(),
+            child: const IgnorePointer(ignoring: true, child: HeaderRow()),
           ),
         ],
       ),
@@ -151,8 +176,12 @@ extension RoadmapStateX on RoadmapStepState {
 
 class _RoadmapTrack extends StatelessWidget {
   final int currentSemester;
+  final Map<String, String> availableChestIdsByKey;
 
-  const _RoadmapTrack({required this.currentSemester});
+  const _RoadmapTrack({
+    required this.currentSemester,
+    required this.availableChestIdsByKey,
+  });
 
   RoadmapStepState _stateForStep(int step) {
     if (step < currentSemester) return RoadmapStepState.done;
@@ -201,7 +230,15 @@ class _RoadmapTrack extends StatelessWidget {
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          alignStep(_RoadmapChest(state: _rewardStateAfterStep(2)), false),
+          alignStep(
+            _RoadmapChest(
+              state: _rewardStateAfterStep(2),
+              chestKey: 'after2',
+              rewardId: availableChestIdsByKey['after2'],
+            ),
+            false,
+          ),
+
           SizedBox(height: itemSpacing),
 
           alignStep(
@@ -224,7 +261,15 @@ class _RoadmapTrack extends StatelessWidget {
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          alignStep(_RoadmapChest(state: _rewardStateAfterStep(4)), false),
+          alignStep(
+            _RoadmapChest(
+              state: _rewardStateAfterStep(4),
+              chestKey: 'after4',
+              rewardId: availableChestIdsByKey['after4'],
+            ),
+            false,
+          ),
+
           SizedBox(height: itemSpacing),
 
           alignStep(
@@ -237,7 +282,15 @@ class _RoadmapTrack extends StatelessWidget {
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          alignStep(_RoadmapChest(state: _rewardStateAfterStep(5)), false),
+          alignStep(
+            _RoadmapChest(
+              state: _rewardStateAfterStep(5),
+              chestKey: 'after5',
+              rewardId: availableChestIdsByKey['after5'],
+            ),
+            false,
+          ),
+
           SizedBox(height: itemSpacing),
 
           alignStep(
@@ -249,7 +302,15 @@ class _RoadmapTrack extends StatelessWidget {
             false,
           ),
           SizedBox(height: itemSpacing),
-
+          alignStep(
+            _RoadmapChest(
+              state: _rewardStateAfterStep(6),
+              chestKey: 'after6',
+              rewardId: availableChestIdsByKey['after6'],
+            ),
+            false,
+          ),
+          SizedBox(height: itemSpacing),
           alignStep(
             _RoadmapPill(
               step: 7,
@@ -270,7 +331,14 @@ class _RoadmapTrack extends StatelessWidget {
           ),
           SizedBox(height: itemSpacing * 0.7),
 
-          alignStep(_RoadmapChest(state: _rewardStateAfterStep(8)), true),
+          alignStep(
+            _RoadmapChest(
+              state: _rewardStateAfterStep(8),
+              chestKey: 'after8',
+              rewardId: availableChestIdsByKey['after8'],
+            ),
+            true,
+          ),
           SizedBox(height: itemSpacing),
 
           alignStep(
@@ -332,16 +400,15 @@ class _RoadmapPill extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          if (isCurrent)
-            Container(
-              width: size * 1.3,
-              height: size * 1.3,
-              decoration: BoxDecoration(
-                color: Colors.pinkAccent.withOpacity(0.3),
-                shape: BoxShape.circle,
-              ),
-            ),
-
+          // if (isCurrent)
+          //   Container(
+          //     width: size * 1.3,
+          //     height: size * 1.3,
+          //     decoration: BoxDecoration(
+          //       color: Colors.pinkAccent.withOpacity(0.3),
+          //       shape: BoxShape.circle,
+          //     ),
+          //   ),
           Image.asset(asset, width: size, fit: BoxFit.contain),
 
           Transform.translate(
@@ -359,7 +426,7 @@ class _RoadmapPill extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: Transform.translate(
-                offset: Offset(0, -size * 0.6),
+                offset: Offset(0, -size * 0.8),
                 child: Image.asset(
                   _hatAsset,
                   width: size * 0.9,
@@ -375,21 +442,77 @@ class _RoadmapPill extends StatelessWidget {
 
 class _RoadmapChest extends StatelessWidget {
   final RoadmapStepState state;
+  final String chestKey;
+  final String? rewardId;
 
-  const _RoadmapChest({required this.state});
+  const _RoadmapChest({
+    required this.state,
+    required this.chestKey,
+    required this.rewardId,
+  });
 
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double size = media.size.width * 0.17;
 
+    // 🔧 DEBUG ΤΩΡΑ
+    const bool isAvailable = true;
+    // 🔒 PROD ΜΕΤΑ:
+    // final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
+
+    final bool canInteract = state.isActive && isAvailable;
+
     final String asset = state.isActive
         ? _chestActiveAsset
         : _chestInactiveAsset;
 
+    final chestImage = Image.asset(asset, width: size, fit: BoxFit.contain);
+
+    if (!canInteract) {
+      return SizedBox(height: size * 1.2, child: chestImage);
+    }
+
     return SizedBox(
       height: size * 1.2,
-      child: Image.asset(asset, width: size, fit: BoxFit.contain),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.6, end: 1.0),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeInOut,
+        builder: (context, t, child) {
+          return Transform.scale(
+            scale: 0.95 + 0.05 * t,
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.pinkAccent.withOpacity(0.25 + 0.25 * t),
+                    blurRadius: 18 + 12 * t,
+                    spreadRadius: 2 + 2 * t,
+                  ),
+                ],
+              ),
+              child: child,
+            ),
+          );
+        },
+        child: GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ChestOpenPage(
+                  rewardId: rewardId,
+                  debugMode:
+                      isAvailable && (rewardId == null || rewardId!.isEmpty),
+                ),
+              ),
+            );
+          },
+          child: chestImage,
+        ),
+      ),
     );
   }
 }

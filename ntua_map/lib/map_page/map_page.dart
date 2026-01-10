@@ -36,7 +36,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
 
   // Guard to prevent updates after dispose
   bool _isDisposed = false;
-  
+
   // Track if location is being initialized to prevent duplicate calls
   bool _isInitializingLocation = false;
 
@@ -51,19 +51,19 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       'location': const LatLng(37.97780890501733, 23.784550777141877),
       'title': 'Central Restaurant',
       'type': PlaceType.restaurant,
-      'coef': 0.75
+      'coef': 0.75,
     },
     {
       'location': const LatLng(37.97847496571573, 23.781970653792584),
       'title': 'Central Library',
       'type': PlaceType.centralLibrary,
-      'coef': 0.65
+      'coef': 0.65,
     },
     {
       'location': const LatLng(37.97944237389803, 23.78280020609911),
       'title': 'Library ECE',
       'type': PlaceType.eceLibrary,
-      'coef': 0.65
+      'coef': 0.65,
     },
     {
       'location': const LatLng(37.9791, 23.7833),
@@ -72,9 +72,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       'levelNames': ['Level 00', 'Level 01', 'Level 02', 'Level 03'],
       'floorImages': ['ECE0.png', 'ECE1.png', 'ECE2.png', 'ECE3.png'],
       'buildingImageAsset': "assets/floors/Building.png",
-      'buildingImageTransform': [77,-5,1.6],
+      'buildingImageTransform': [77, -5, 1.6],
       'emoji': '🏢⚡',
-      'coef': 0.92
+      'coef': 0.92,
     },
   ];
 
@@ -114,7 +114,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_isDisposed) return;
-    
+
     debugPrint('[LOC] lifecycle = $state');
     if (state == AppLifecycleState.resumed) {
       debugPrint('[LOC] resumed -> restarting location');
@@ -131,7 +131,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
   Future<void> _startLocation() async {
     // Prevent multiple simultaneous initialization attempts
     if (_isDisposed || _isInitializingLocation) {
-      debugPrint('[LOC] _startLocation() - skipped (disposed: $_isDisposed, initializing: $_isInitializingLocation)');
+      debugPrint(
+        '[LOC] _startLocation() - skipped (disposed: $_isDisposed, initializing: $_isInitializingLocation)',
+      );
       return;
     }
 
@@ -184,7 +186,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
         try {
           final lastPos = await Geolocator.getLastKnownPosition();
           if (lastPos != null && !_isDisposed) {
-            debugPrint('[LOC] Using last known pos: ${lastPos.latitude}, ${lastPos.longitude}');
+            debugPrint(
+              '[LOC] Using last known pos: ${lastPos.latitude}, ${lastPos.longitude}',
+            );
             _setUserPos(lastPos);
           }
         } catch (e) {
@@ -199,43 +203,49 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
 
       // Set up position stream first
       debugPrint('[LOC] Setting up position stream...');
-      _posSub = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 2,
-        ),
-      ).listen(
-        (pos) {
-          if (_isDisposed) return;
-          debugPrint('[LOC] Stream pos: ${pos.latitude}, ${pos.longitude} acc=${pos.accuracy}');
-          _setUserPos(pos);
-        },
-        onError: (e) {
-          if (_isDisposed) return;
-          debugPrint('[LOC] Stream error: $e');
-        },
-        cancelOnError: false,
-      );
+      _posSub =
+          Geolocator.getPositionStream(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              distanceFilter: 2,
+            ),
+          ).listen(
+            (pos) {
+              if (_isDisposed) return;
+              debugPrint(
+                '[LOC] Stream pos: ${pos.latitude}, ${pos.longitude} acc=${pos.accuracy}',
+              );
+              _setUserPos(pos);
+            },
+            onError: (e) {
+              if (_isDisposed) return;
+              debugPrint('[LOC] Stream error: $e');
+            },
+            cancelOnError: false,
+          );
 
       // Then try to get current position with timeout
       debugPrint('[LOC] Getting current position...');
       try {
         final currentPos = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high,
-        ).timeout(
-          const Duration(seconds: 5),
-        );
+        ).timeout(const Duration(seconds: 5));
 
         if (!_isDisposed) {
-          debugPrint('[LOC] Current pos: ${currentPos.latitude}, ${currentPos.longitude} acc=${currentPos.accuracy}');
+          debugPrint(
+            '[LOC] Current pos: ${currentPos.latitude}, ${currentPos.longitude} acc=${currentPos.accuracy}',
+          );
           _setUserPos(currentPos);
         }
       } on TimeoutException catch (e) {
-        debugPrint('[LOC] getCurrentPosition timeout: $e (stream will provide updates)');
+        debugPrint(
+          '[LOC] getCurrentPosition timeout: $e (stream will provide updates)',
+        );
         //restart
-        
       } catch (e) {
-        debugPrint('[LOC] getCurrentPosition error: $e (stream will provide updates)');
+        debugPrint(
+          '[LOC] getCurrentPosition error: $e (stream will provide updates)',
+        );
       }
 
       debugPrint('[LOC] Location setup complete');
@@ -251,7 +261,9 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
 
   void _setUserPos(Position p) {
     if (_isDisposed || !mounted) {
-      debugPrint('[LOC] _setUserPos skipped (disposed: $_isDisposed, mounted: $mounted)');
+      debugPrint(
+        '[LOC] _setUserPos skipped (disposed: $_isDisposed, mounted: $mounted)',
+      );
       return;
     }
 
@@ -263,7 +275,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       );
 
       _userPos.value = loc;
-      
+
       if (!_userPosStream.isClosed) {
         _userPosStream.add(loc);
       }
@@ -290,7 +302,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       }
       return;
     }
-    
+
     debugPrint('[LOC] Focus -> ${p.latitude}, ${p.longitude}');
     try {
       _mapController.move(LatLng(p.latitude, p.longitude), 18.5);
@@ -365,7 +377,6 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
               maxZoom: 20.0,
               onPositionChanged: (position, hasGesture) {
                 final z = position.zoom;
-                if (z == null) return;
                 _onMapZoomChanged(z);
               },
               onTap: (tapPosition, latLng) => _onMapTapped(latLng),
@@ -386,12 +397,12 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
                 valueListenable: _userPos,
                 builder: (_, pos, __) {
                   if (pos == null) return const SizedBox.shrink();
-                  
+
                   // Check if we're on a mobile platform that supports sensors
-                  final bool isMobilePlatform = 
+                  final bool isMobilePlatform =
                       defaultTargetPlatform == TargetPlatform.iOS ||
                       defaultTargetPlatform == TargetPlatform.android;
-                  
+
                   // On mobile: use CurrentLocationLayer with orientation
                   // On other platforms: use simple CircleMarker to avoid sensor errors
                   if (isMobilePlatform) {
@@ -442,17 +453,21 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
                             : markerSize,
                         child: GestureDetector(
                           onTap: () {
-                          _openPlaceSheet(
-                            marker['type'] as PlaceType,
-                            marker['title'] as String,
-                            levelNames: (marker['levelNames'] as List?)?.cast<String>(),
-                            floorImages: (marker['floorImages'] as List?)?.cast<String>(),
-                            buildingImageAsset: marker['buildingImageAsset'] as String?,
-                            buildingImageTransform: (marker['buildingImageTransform'] as List?)
-                                ?.map((e) => (e as num).toDouble())
-                                .toList(),
-                            coef: marker['coef'] as double?,
-                          );
+                            _openPlaceSheet(
+                              marker['type'] as PlaceType,
+                              marker['title'] as String,
+                              levelNames: (marker['levelNames'] as List?)
+                                  ?.cast<String>(),
+                              floorImages: (marker['floorImages'] as List?)
+                                  ?.cast<String>(),
+                              buildingImageAsset:
+                                  marker['buildingImageAsset'] as String?,
+                              buildingImageTransform:
+                                  (marker['buildingImageTransform'] as List?)
+                                      ?.map((e) => (e as num).toDouble())
+                                      .toList(),
+                              coef: marker['coef'] as double?,
+                            );
                           },
                           child: Container(
                             decoration: BoxDecoration(
@@ -510,7 +525,7 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
               child: const Icon(Icons.my_location),
             ),
           ),
-/*
+          /*
           Positioned(
             right: 20,
             bottom: 120,
