@@ -10,8 +10,7 @@ import '../../services/ece_event_service.dart';
 // σωστό path όπως στο pubspec.yaml (χωρίς ../)
 const String calendarAsset = 'assets/connect/calendar.png';
 
-const Color _textColor = Colors.black; // <-- όλα τα κείμενα μαύρα
-
+const Color _textColor = color8;
 String _formatDateShort(DateTime? dt) {
   if (dt == null) return '';
   final d = dt.toLocal();
@@ -375,4 +374,3 @@ class EventRowSkeleton extends StatelessWidget {
     );
   }
 }
-  
