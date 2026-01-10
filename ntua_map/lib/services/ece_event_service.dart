@@ -1,90 +1,118 @@
 import 'dart:convert';
-import 'package:html/parser.dart' as html;
 import 'package:http/http.dart' as http;
 
 class EceEvent {
+  final String id; // newsEventId
+  final DateTime? displayedDate;
+  final String displayedDateRaw;
+
   final String title;
-  final String dateLabel; // κρατάμε string για robustness
-  final String url;
+  final String textPreview;
+  final String? location;
+
+  final String? thumbnail; // path-ish string
+  final bool isNews;
 
   const EceEvent({
+    required this.id,
+    required this.displayedDate,
+    required this.displayedDateRaw,
     required this.title,
-    required this.dateLabel,
-    required this.url,
+    required this.textPreview,
+    required this.location,
+    required this.thumbnail,
+    required this.isNews,
   });
+
+  String? get thumbnailUrl {
+    // sometimes it looks like: "<id>%2Ffile.png"
+    // safest: leave it as relative if it’s empty.
+    if (thumbnail == null) return null;
+    final t = thumbnail!.trim();
+    if (t.isEmpty) return null;
+
+    // In many setups files are served from /api/files/<thumbnail>
+    // If this doesn't load in your app, we'll adjust after quick check.
+    return 'https://www.ece.ntua.gr/api/files/$t';
+  }
+
+  String get detailsUrl {
+    // Most likely details page:
+    // https://www.ece.ntua.gr/el/newsEventDetails/<newsEventId>
+    return 'https://www.ece.ntua.gr/el/newsEventDetails/$id';
+  }
+
+  factory EceEvent.fromJson(Map<String, dynamic> m) {
+    final rawDate = (m['displayedDate'] ?? '').toString();
+    final dt = DateTime.tryParse(rawDate);
+
+    return EceEvent(
+      id: (m['newsEventId'] ?? '').toString(),
+      displayedDate: dt,
+      displayedDateRaw: rawDate,
+      title: (m['title'] ?? '').toString(),
+      textPreview: (m['textPreview'] ?? '').toString(),
+      location: m['location']?.toString(),
+      thumbnail: m['thumbnail']?.toString(),
+      isNews: (m['isNews'] ?? 0).toString() == '1',
+    );
+  }
 }
 
 class EceEventsService {
   static const String _base = 'https://www.ece.ntua.gr';
-  static const String _eventsPath = '/el/school/events';
 
-  /// Fetch list from /el/school/events and parse anchors that point to newsEventDetails.
-  static Future<List<EceEvent>> fetchEvents({int limit = 30}) async {
-    final uri = Uri.parse('$_base$_eventsPath');
+  static Future<List<EceEvent>> fetchEvents({
+    bool flag = false, // false = events (από το endpoint που βρήκες)
+    int limit = 25,
+  }) async {
+    final uri = Uri.parse('$_base/api/newsEvents/$flag');
 
     final res = await http.get(
       uri,
-      headers: const {'Accept': 'text/html,application/xhtml+xml'},
+      headers: const {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Flutter)',
+      },
     );
 
     if (res.statusCode != 200) {
-      throw Exception('Failed to fetch ECE events. HTTP ${res.statusCode}');
+      throw Exception('ECE events API failed: HTTP ${res.statusCode}');
     }
 
-    final doc = html.parse(utf8.decode(res.bodyBytes));
+    final body = utf8.decode(res.bodyBytes, allowMalformed: true);
+    final decoded = jsonDecode(body);
 
-    // The events list contains links to /el/newsEventDetails/<uuid>
-    final anchors = doc.querySelectorAll('a[href*="newsEventDetails"]');
+    if (decoded is! List) {
+      throw Exception('Unexpected JSON: expected List');
+    }
 
-    final out = <EceEvent>[];
-
-    for (final a in anchors) {
-      final href = a.attributes['href'];
-      if (href == null || href.trim().isEmpty) continue;
-
-      final absoluteUrl = href.startsWith('http') ? href : '$_base$href';
-
-      final rawText = a.text.replaceAll(RegExp(r'\s+'), ' ').trim();
-      if (rawText.isEmpty) continue;
-
-      // Many list items end with "· <date>" (e.g. "· 9η Ιαν, 2026").
-      // We'll split on "·" and treat last part as date label when present.
-      final parts = rawText
-          .split('·')
-          .map((s) => s.trim())
-          .where((s) => s.isNotEmpty)
-          .toList();
-
-      String dateLabel = '';
-      String mainText = rawText;
-
-      if (parts.length >= 2) {
-        dateLabel = parts.last;
-        mainText = parts.sublist(0, parts.length - 1).join(' · ');
+    final events = <EceEvent>[];
+    for (final item in decoded) {
+      if (item is Map<String, dynamic>) {
+        final e = EceEvent.fromJson(item);
+        if (e.id.isNotEmpty && e.title.trim().isNotEmpty) {
+          events.add(e);
+        }
+      } else if (item is Map) {
+        final e = EceEvent.fromJson(item.cast<String, dynamic>());
+        if (e.id.isNotEmpty && e.title.trim().isNotEmpty) {
+          events.add(e);
+        }
       }
-
-      // Clean title from long previews like "Title:" / "Abstract:" that sometimes appear.
-      var title = mainText;
-      title = title.split('Title:').first.trim();
-      title = title.split('Abstract:').first.trim();
-
-      // Optional: shorten super-long titles
-      if (title.length > 140) {
-        title = '${title.substring(0, 140).trim()}…';
-      }
-
-      out.add(EceEvent(title: title, dateLabel: dateLabel, url: absoluteUrl));
-
-      if (out.length >= limit) break;
     }
 
-    // De-duplicate by URL (sometimes duplicates appear)
-    final seen = <String>{};
-    final unique = <EceEvent>[];
-    for (final e in out) {
-      if (seen.add(e.url)) unique.add(e);
-    }
+    // sort by date desc when possible
+    events.sort((a, b) {
+      final ad = a.displayedDate;
+      final bd = b.displayedDate;
+      if (ad == null && bd == null) return 0;
+      if (ad == null) return 1;
+      if (bd == null) return -1;
+      return bd.compareTo(ad);
+    });
 
-    return unique;
+    if (events.length > limit) return events.take(limit).toList();
+    return events;
   }
 }

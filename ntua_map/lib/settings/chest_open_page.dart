@@ -8,6 +8,7 @@ import 'package:video_player/video_player.dart';
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
+import '../globals/titles.dart'; // kept (used in ChestBlankPage)
 
 import '../services/auth_service.dart';
 import '../services/reward_service.dart';
@@ -70,7 +71,7 @@ class _ChestOpenPageState extends State<ChestOpenPage> {
 
   Future<void> _initVideo() async {
     final controller = VideoPlayerController.asset(
-      'assets/roadmap/animation.mp4',
+      'assets/roadmap/chest_video_final_final_final.mp4',
     );
 
     await controller.initialize();
@@ -280,37 +281,79 @@ class _ChestOpenPageState extends State<ChestOpenPage> {
 
   @override
   Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final double verticalGap = media.size.height * 0.02;
+
     return Scaffold(
       backgroundColor: color3,
       body: Stack(
         children: [
           SafeArea(
-            child: Center(
-              child: GestureDetector(
-                onTap: _opening ? null : _openChest,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!_videoReady || _controller == null)
-                      const SizedBox(
-                        width: 220,
-                        height: 220,
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    else
-                      SizedBox(
-                        width: 220,
-                        child: AspectRatio(
-                          aspectRatio: _controller!.value.aspectRatio,
-                          child: VideoPlayer(_controller!),
+            child: Padding(
+              padding: EdgeInsets.all(media.size.width * 0.04),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(height: verticalGap * 3),
+
+                  // ✅ Back button only (NO title)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded),
+                      color: Colors.white,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+
+                  SizedBox(height: verticalGap * 1.2),
+
+                  Expanded(
+                    child: Center(
+                      child: GestureDetector(
+                        onTap: _opening ? null : _openChest,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (!_videoReady || _controller == null)
+                              const SizedBox(
+                                width: 220,
+                                height: 220,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              )
+                            else
+                              SizedBox(
+                                width: 220,
+                                child: AspectRatio(
+                                  aspectRatio: _controller!.value.aspectRatio,
+                                  child: VideoPlayer(_controller!),
+                                ),
+                              ),
+                            const SizedBox(height: 14),
+
+                            // ✅ Tap to open text below
+                            Text(
+                              _opening ? 'Opening...' : 'Tap to open',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
                       ),
-                    const SizedBox(height: 12),
-                  ],
-                ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
+
+          // XP bubble
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
@@ -422,6 +465,7 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double pad = media.size.width * 0.06;
+    final double verticalGap = media.size.height * 0.02;
 
     return Scaffold(
       backgroundColor: color3,
@@ -429,32 +473,29 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
         children: [
           SafeArea(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(pad, pad * 1.2, pad, pad),
-              child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                stream: _service.streamMyNotifications(),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
+              padding: EdgeInsets.fromLTRB(pad, pad, pad, pad),
+              child: Column(
+                children: [
+                  SizedBox(height: verticalGap * 3),
 
-                  final docs = snapshot.data!.docs;
+                  // keeps your title + back for history page
+                  const CenteredTitleBar(title: 'History', showBack: true),
 
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 56),
-                      Text(
-                        'Notifications',
-                        style: TextStyle(
-                          color: Colors.white.withOpacity(0.85),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
+                  SizedBox(height: verticalGap * 1.2),
 
-                      Expanded(
-                        child: docs.isEmpty
+                  Expanded(
+                    child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                      stream: _service.streamMyNotifications(),
+                      builder: (context, snapshot) {
+                        if (!snapshot.hasData) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+
+                        final docs = snapshot.data!.docs;
+
+                        return docs.isEmpty
                             ? Center(
                                 child: Text(
                                   'No notifications yet.',
@@ -523,11 +564,11 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
                                     ],
                                   );
                                 },
-                              ),
-                      ),
-                    ],
-                  );
-                },
+                              );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

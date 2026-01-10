@@ -5,11 +5,23 @@ import '../../globals/colors.dart';
 import '../../globals/XP.dart';
 import '../../globals/titles.dart'; // CenteredTitleBar
 import '../../globals/fonts.dart'; // text styles
-
 import '../../services/ece_event_service.dart';
 
 // σωστό path όπως στο pubspec.yaml (χωρίς ../)
 const String calendarAsset = 'assets/connect/calendar.png';
+
+const Color _textColor = Colors.black; // <-- όλα τα κείμενα μαύρα
+
+String _formatDateShort(DateTime? dt) {
+  if (dt == null) return '';
+  final d = dt.toLocal();
+  final dd = d.day.toString().padLeft(2, '0');
+  final mm = d.month.toString().padLeft(2, '0');
+  final yyyy = d.year.toString();
+  final hh = d.hour.toString().padLeft(2, '0');
+  final min = d.minute.toString().padLeft(2, '0');
+  return '$dd/$mm/$yyyy • $hh:$min';
+}
 
 class EventsPage extends StatefulWidget {
   const EventsPage({super.key});
@@ -24,12 +36,12 @@ class _EventsPageState extends State<EventsPage> {
   @override
   void initState() {
     super.initState();
-    _futureEvents = EceEventsService.fetchEvents(limit: 25);
+    _futureEvents = EceEventsService.fetchEvents(flag: false, limit: 25);
   }
 
   void _retry() {
     setState(() {
-      _futureEvents = EceEventsService.fetchEvents(limit: 25);
+      _futureEvents = EceEventsService.fetchEvents(flag: false, limit: 25);
     });
   }
 
@@ -50,9 +62,7 @@ class _EventsPageState extends State<EventsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: verticalGap * 3),
-
                   const CenteredTitleBar(title: 'Events', showBack: true),
-
                   SizedBox(height: verticalGap * 1.2),
 
                   // Μικρό calendar image στο κέντρο
@@ -175,7 +185,12 @@ class EventRow extends StatelessWidget {
     if (uri == null) return;
 
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) {
+
+    // Για compatibility: σε κάποιες εκδόσεις Flutter δεν υπάρχει context.mounted.
+    final element = context is Element ? context : null;
+    if (element != null && !element.mounted) return;
+
+    if (!ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Δεν μπόρεσα να ανοίξω το link.')),
       );
@@ -187,9 +202,11 @@ class EventRow extends StatelessWidget {
     final media = MediaQuery.of(context);
     final double rowMinHeight = media.size.height * 0.055;
 
+    final dateStr = _formatDateShort(event.displayedDate);
+
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () => _openUrl(context, event.url),
+      onTap: () => _openUrl(context, event.detailsUrl),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: ConstrainedBox(
@@ -201,19 +218,20 @@ class EventRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(event.title, style: smallTextStyle(color: color11)),
-                    if (event.dateLabel.isNotEmpty) ...[
+                    Text(event.title, style: smallTextStyle(color: _textColor)),
+                    if (dateStr.isNotEmpty) ...[
                       const SizedBox(height: 6),
-                      Text(
-                        event.dateLabel,
-                        style: smallTextStyle(color: color8),
-                      ),
+                      Text(dateStr, style: smallTextStyle(color: _textColor)),
                     ],
                   ],
                 ),
               ),
               const SizedBox(width: 10),
-              Icon(Icons.open_in_new_rounded, color: color8, size: 18),
+              const Icon(
+                Icons.open_in_new_rounded,
+                color: _textColor,
+                size: 18,
+              ),
             ],
           ),
         ),
@@ -255,11 +273,15 @@ class EventsErrorCard extends StatelessWidget {
         children: [
           Text(
             message,
-            style: smallTextStyle(color: color11),
+            style: smallTextStyle(color: _textColor),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
-          ElevatedButton(onPressed: onRetry, child: const Text('Retry')),
+          ElevatedButton(
+            onPressed: onRetry,
+            style: ElevatedButton.styleFrom(foregroundColor: _textColor),
+            child: const Text('Retry'),
+          ),
         ],
       ),
     );
@@ -286,7 +308,7 @@ class EventsEmptyCard extends StatelessWidget {
       child: Center(
         child: Text(
           'Δεν υπάρχουν διαθέσιμα events.',
-          style: smallTextStyle(color: color11),
+          style: smallTextStyle(color: _textColor),
         ),
       ),
     );
@@ -345,7 +367,7 @@ class EventRowSkeleton extends StatelessWidget {
           height: rowHeight,
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text('', style: smallTextStyle(color: color11)),
+            child: Text('', style: smallTextStyle(color: _textColor)),
           ),
         ),
         const Divider(color: color8, thickness: 1),
@@ -353,3 +375,4 @@ class EventRowSkeleton extends StatelessWidget {
     );
   }
 }
+  
