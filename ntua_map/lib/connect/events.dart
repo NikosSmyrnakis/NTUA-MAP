@@ -93,12 +93,10 @@ class _EventsPageState extends State<EventsPage> {
 
                             // Error: κάρτα error (μέσα στο ίδιο layout)
                             if (snapshot.hasError) {
-                              return SingleChildScrollView(
-                                child: EventsErrorCard(
-                                  message:
-                                      'Δεν μπόρεσα να φορτώσω τα events.\n${snapshot.error}',
-                                  onRetry: _retry,
-                                ),
+                              return EventsErrorCard(
+                                message:
+                                    'Δεν μπόρεσα να φορτώσω τα events.\n${snapshot.error}',
+                                onRetry: _retry,
                               );
                             }
 
@@ -161,15 +159,11 @@ class EventsCard extends StatelessWidget {
         horizontal: media.size.width * 0.05,
         vertical: verticalPad,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (int i = 0; i < events.length; i++) ...[
-            EventRow(event: events[i]),
-            if (i != events.length - 1)
-              const Divider(color: color8, thickness: 1),
-          ],
-        ],
+      child: ListView.separated(
+        physics: const BouncingScrollPhysics(),
+        itemCount: events.length,
+        separatorBuilder: (_, __) => const Divider(color: color8, thickness: 1),
+        itemBuilder: (context, i) => EventRow(event: events[i]),
       ),
     );
   }

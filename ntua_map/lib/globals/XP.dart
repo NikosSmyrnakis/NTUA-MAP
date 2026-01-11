@@ -4,9 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 
 import '../globals/colors.dart';
 import '../services/auth_service.dart';
-// import '../settings/profile.dart';
+import '../settings/profile.dart';
 import '../settings/roadmap.dart';
-import '../settings/history_page.dart';
+// import '../settings/history_page.dart';
 
 class HeaderRow extends StatelessWidget {
   const HeaderRow({super.key});
@@ -56,13 +56,13 @@ class HeaderRow extends StatelessWidget {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const RoadmapPage()),
+                    MaterialPageRoute(builder: (_) => const ProfilePage()),
                   );
                 },
                 onLongPress: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const HistoryPage()),
+                    MaterialPageRoute(builder: (_) => const RoadmapPage()),
                   );
                 },
                 child: Container(

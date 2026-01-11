@@ -207,6 +207,7 @@ class _RoadmapTrack extends StatelessWidget {
     }
 
     return SingleChildScrollView(
+      padding: EdgeInsets.only(top: itemSpacing), // ✅ αυτό αρκεί
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:ntua_map/settings/history_page.dart';
 
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
@@ -12,6 +13,7 @@ import '../services/profile_service.dart';
 
 import 'profile_settings.dart';
 import 'roadmap.dart';
+import 'history_page.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -389,6 +391,17 @@ class _ProfilePageState extends State<ProfilePage> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => const RoadmapPage(),
+                            ),
+                          );
+                        },
+                      ),
+                      _ProfileButton(
+                        label: 'History',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HistoryPage(),
                             ),
                           );
                         },
