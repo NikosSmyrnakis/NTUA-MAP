@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import '../services/auth_service.dart';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
@@ -13,6 +14,9 @@ import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import 'place_detail_sheets.dart';
 import 'searchbar.dart';
+
+import '../services/profile_service.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 const double initialZoom = 17;
 
@@ -24,6 +28,9 @@ class MapPage extends StatefulWidget {
 }
 
 class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
+  final ProfileService _profileService = ProfileService();
+  bool _notifInitStarted = false;
+
   final MapController _mapController = MapController();
   final ValueNotifier<double> _markerSize = ValueNotifier<double>(17.0);
 
@@ -84,6 +91,10 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     debugPrint('[LOC] initState -> start');
     _startLocation();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initNotificationsPermissionOnce();
+    });
   }
 
   @override
@@ -256,6 +267,66 @@ class _MapPageState extends State<MapPage> with WidgetsBindingObserver {
       }
     } finally {
       _isInitializingLocation = false;
+    }
+  }
+
+  Future<void> _initNotificationsPermissionOnce() async {
+    if (_notifInitStarted) return;
+    _notifInitStarted = true;
+
+    try {
+      // ✅ Αν το MapPage ανοίγει πριν “κάτσει” το Auth, περίμενε λίγο
+      final user = AuthService().currentUser;
+      if (user == null) {
+        // retry (μία-δύο φορές είναι αρκετές)
+        _notifInitStarted = false;
+        await Future.delayed(const Duration(milliseconds: 600));
+        if (!mounted) return;
+        return _initNotificationsPermissionOnce();
+      }
+
+      final data = await _profileService.getMyProfile();
+      if (!mounted) return;
+
+      // ✅ ΝΕΟ flag για να τρέξει 1 φορά (migration-safe)
+      final bool defaultsInit =
+          (data?['notificationsDefaultsInitialized'] as bool?) ?? false;
+      if (defaultsInit) return;
+
+      bool granted = true;
+
+      // Δεν έχει νόημα στο web
+      if (!kIsWeb) {
+        final status = await Permission.notification.status;
+        debugPrint('[NOTIF] status before request = $status');
+
+        if (!status.isGranted) {
+          final res = await Permission.notification.request();
+          debugPrint('[NOTIF] request result = $res');
+          granted = res.isGranted;
+        }
+      }
+
+      if (!mounted) return;
+
+      if (granted) {
+        await _profileService.updateMyProfile({
+          'notificationsPermissionAsked': true,
+          'notificationsDefaultsInitialized': true,
+          'popupnotifications': true,
+          'inappnotifications': true,
+          'updatenotifications': true,
+        });
+      } else {
+        await _profileService.updateMyProfile({
+          'notificationsPermissionAsked': true,
+          'notificationsDefaultsInitialized': true,
+        });
+      }
+
+      debugPrint('[NOTIF] init done. granted=$granted');
+    } catch (e) {
+      debugPrint('[NOTIF] init permission error: $e');
     }
   }
 

@@ -38,13 +38,15 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
   Future<void> _loadSettings() async {
     setState(() => _loading = true);
+
     try {
       final data = await _profileService.getMyProfile();
       if (!mounted) return;
 
-      final popup = (data?['popupnotifications'] as bool?) ?? false;
-      final inApp = (data?['inappnotifications'] as bool?) ?? false;
-      final update = (data?['updatenotifications'] as bool?) ?? false;
+      // existing values (default false if missing)
+      final bool popup = (data?['popupnotifications'] as bool?) ?? false;
+      final bool inApp = (data?['inappnotifications'] as bool?) ?? false;
+      final bool update = (data?['updatenotifications'] as bool?) ?? false;
 
       setState(() {
         _popup = popup;
@@ -58,8 +60,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
         _loading = false;
       });
 
-      // Αν θέλεις να “σπρώχνεις” defaults στο Firestore όταν λείπουν:
-      // (προαιρετικό, αλλά βοηθάει να έχει κάθε χρήστης τα πεδία)
+      // (προαιρετικό) σπρώχνει defaults αν λείπουν πεδία
       if (data == null ||
           !data.containsKey('popupnotifications') ||
           !data.containsKey('inappnotifications') ||
@@ -171,12 +172,10 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: verticalGap * 3),
-
                   const CenteredTitleBar(
                     title: 'Notifications',
                     showBack: true,
                   ),
-
                   SizedBox(height: verticalGap * 2),
 
                   if (_loading)
@@ -200,7 +199,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
                         );
                       },
                     ),
-
                     SizedBox(height: smallGap),
                     const Divider(color: color8),
 
@@ -217,7 +215,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
                         );
                       },
                     ),
-
                     SizedBox(height: smallGap),
                     const Divider(color: color8),
 
@@ -234,7 +231,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
                         );
                       },
                     ),
-
                     SizedBox(height: smallGap),
                     const Divider(color: color8),
                   ],
@@ -242,7 +238,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
               ),
             ),
           ),
-
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,

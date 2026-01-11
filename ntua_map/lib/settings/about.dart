@@ -56,6 +56,16 @@ class AboutPage extends StatelessWidget {
                   ),
 
                   const Spacer(),
+                  //names
+                  Text(
+                    'Developed by:\n'
+                    'Marina Fragkouli\n'
+                    'Michalis Frantzeskakis\n'
+                    'Nikolas Smyrnakis\n',
+                    style: mediumTextStyle(),
+                    textAlign: TextAlign.center,
+                  ),
+                  const Spacer(),
 
                   // Footer
                   Text(
