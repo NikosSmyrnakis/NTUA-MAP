@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../globals/colors.dart';
 import '../../globals/XP.dart';
 import '../../globals/titles.dart'; // CenteredTitleBar
@@ -9,7 +8,6 @@ import '../../services/ece_event_service.dart';
 
 // σωστό path όπως στο pubspec.yaml (χωρίς ../)
 const String calendarAsset = 'assets/connect/calendar.png';
-
 const Color _textColor = color8;
 String _formatDateShort(DateTime? dt) {
   if (dt == null) return '';
@@ -24,14 +22,12 @@ String _formatDateShort(DateTime? dt) {
 
 class EventsPage extends StatefulWidget {
   const EventsPage({super.key});
-
   @override
   State<EventsPage> createState() => _EventsPageState();
 }
 
 class _EventsPageState extends State<EventsPage> {
   late Future<List<EceEvent>> _futureEvents;
-
   @override
   void initState() {
     super.initState();
@@ -48,7 +44,6 @@ class _EventsPageState extends State<EventsPage> {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double verticalGap = media.size.height * 0.02;
-
     return Scaffold(
       backgroundColor: color3,
       body: Stack(
@@ -63,7 +58,6 @@ class _EventsPageState extends State<EventsPage> {
                   SizedBox(height: verticalGap * 3),
                   const CenteredTitleBar(title: 'Events', showBack: true),
                   SizedBox(height: verticalGap * 1.2),
-
                   // Μικρό calendar image στο κέντρο
                   Center(
                     child: Image.asset(
@@ -72,9 +66,7 @@ class _EventsPageState extends State<EventsPage> {
                       fit: BoxFit.contain,
                     ),
                   ),
-
                   SizedBox(height: verticalGap * 1.2),
-
                   // Κάρτα με events (scrollable) - κρατάμε το ίδιο structure με πριν
                   Expanded(
                     child: Center(
@@ -90,25 +82,23 @@ class _EventsPageState extends State<EventsPage> {
                                 child: EventsCardSkeleton(),
                               );
                             }
-
                             // Error: κάρτα error (μέσα στο ίδιο layout)
                             if (snapshot.hasError) {
-                              return EventsErrorCard(
-                                message:
-                                    'Δεν μπόρεσα να φορτώσω τα events.\n${snapshot.error}',
-                                onRetry: _retry,
+                              return SingleChildScrollView(
+                                child: EventsErrorCard(
+                                  message:
+                                      'Δεν μπόρεσα να φορτώσω τα events.\n${snapshot.error}',
+                                  onRetry: _retry,
+                                ),
                               );
                             }
-
                             final events = snapshot.data ?? const <EceEvent>[];
-
                             // Empty: κάρτα empty
                             if (events.isEmpty) {
                               return const SingleChildScrollView(
                                 child: EventsEmptyCard(),
                               );
                             }
-
                             // Success: κάρτα με πραγματικά events (still scrollable)
                             return SingleChildScrollView(
                               child: EventsCard(events: events),
@@ -122,7 +112,6 @@ class _EventsPageState extends State<EventsPage> {
               ),
             ),
           ),
-
           // XP bubble
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
@@ -140,16 +129,13 @@ class _EventsPageState extends State<EventsPage> {
 /* =======================
    REAL EVENTS CARD
 ======================= */
-
 class EventsCard extends StatelessWidget {
   final List<EceEvent> events;
   const EventsCard({super.key, required this.events});
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double verticalPad = media.size.height * 0.015;
-
     return Container(
       decoration: BoxDecoration(
         color: color12, // ίδια ροζ κάρτα
@@ -159,11 +145,15 @@ class EventsCard extends StatelessWidget {
         horizontal: media.size.width * 0.05,
         vertical: verticalPad,
       ),
-      child: ListView.separated(
-        physics: const BouncingScrollPhysics(),
-        itemCount: events.length,
-        separatorBuilder: (_, __) => const Divider(color: color8, thickness: 1),
-        itemBuilder: (context, i) => EventRow(event: events[i]),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < events.length; i++) ...[
+            EventRow(event: events[i]),
+            if (i != events.length - 1)
+              const Divider(color: color8, thickness: 1),
+          ],
+        ],
       ),
     );
   }
@@ -172,17 +162,13 @@ class EventsCard extends StatelessWidget {
 class EventRow extends StatelessWidget {
   final EceEvent event;
   const EventRow({super.key, required this.event});
-
   Future<void> _openUrl(BuildContext context, String url) async {
     final uri = Uri.tryParse(url);
     if (uri == null) return;
-
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-
     // Για compatibility: σε κάποιες εκδόσεις Flutter δεν υπάρχει context.mounted.
     final element = context is Element ? context : null;
     if (element != null && !element.mounted) return;
-
     if (!ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Δεν μπόρεσα να ανοίξω το link.')),
@@ -194,9 +180,7 @@ class EventRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double rowMinHeight = media.size.height * 0.055;
-
     final dateStr = _formatDateShort(event.displayedDate);
-
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () => _openUrl(context, event.detailsUrl),
@@ -236,22 +220,18 @@ class EventRow extends StatelessWidget {
 /* =======================
    ERROR / EMPTY CARDS
 ======================= */
-
 class EventsErrorCard extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
-
   const EventsErrorCard({
     super.key,
     required this.message,
     required this.onRetry,
   });
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double verticalPad = media.size.height * 0.015;
-
     return Container(
       decoration: BoxDecoration(
         color: color12,
@@ -283,12 +263,10 @@ class EventsErrorCard extends StatelessWidget {
 
 class EventsEmptyCard extends StatelessWidget {
   const EventsEmptyCard({super.key});
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double verticalPad = media.size.height * 0.015;
-
     return Container(
       decoration: BoxDecoration(
         color: color12,
@@ -311,15 +289,12 @@ class EventsEmptyCard extends StatelessWidget {
 /* =======================
    YOUR EXISTING SKELETON
 ======================= */
-
 class EventsCardSkeleton extends StatelessWidget {
   const EventsCardSkeleton({super.key});
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double verticalPad = media.size.height * 0.015;
-
     return Container(
       decoration: BoxDecoration(
         color: color12, // ροζ κάρτα
@@ -348,12 +323,10 @@ class EventsCardSkeleton extends StatelessWidget {
 
 class EventRowSkeleton extends StatelessWidget {
   const EventRowSkeleton({super.key});
-
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final double rowHeight = media.size.height * 0.045;
-
     return Column(
       children: [
         SizedBox(

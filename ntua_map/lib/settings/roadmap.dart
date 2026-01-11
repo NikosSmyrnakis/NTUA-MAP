@@ -157,7 +157,7 @@ class RoadmapPage extends StatelessWidget {
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
             right: 0,
-            child: HeaderRow(),
+            child: const HeaderRow(),
           ),
         ],
       ),

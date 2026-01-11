@@ -456,7 +456,7 @@ class _NfcScanSheetState extends State<NfcScanSheet> {
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'Supported tags:',
                     style: TextStyle(
@@ -547,8 +547,8 @@ class _NfcScanSheetState extends State<NfcScanSheet> {
             const SizedBox(height: 12),
 
             // ✅ (Change #3) Help/info row
-            Row(
-              children: const [
+            const Row(
+              children: [
                 Icon(Icons.info_outline, color: color11, size: 16),
                 SizedBox(width: 8),
                 Expanded(

@@ -13,7 +13,6 @@ import '../services/profile_service.dart';
 
 import 'profile_settings.dart';
 import 'roadmap.dart';
-import 'history_page.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});

@@ -8,7 +8,7 @@ import 'package:video_player/video_player.dart';
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
 import '../globals/XP.dart';
-import '../globals/titles.dart'; // kept (used in ChestBlankPage)
+// kept (used in ChestBlankPage)
 
 import '../services/auth_service.dart';
 import '../services/reward_service.dart';
