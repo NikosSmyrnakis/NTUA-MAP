@@ -15,7 +15,6 @@ class RewardService {
     return _db.collection('users').doc(uid).collection('rewards');
   }
 
-  // available chests stream
   Stream<QuerySnapshot<Map<String, dynamic>>> streamAvailableChests() {
     final ref = _rewardsRef();
     if (ref == null) return const Stream.empty();
@@ -25,7 +24,6 @@ class RewardService {
         .snapshots();
   }
 
-  // DEBUG helper: create a chest
   Future<void> createDebugChest({required String chestKey, int xp = 50}) async {
     final ref = _rewardsRef();
     if (ref == null) return;
@@ -40,7 +38,6 @@ class RewardService {
     });
   }
 
-  // claim chest transaction-safe
   Future<Map<String, dynamic>?> claimChest(String rewardId) async {
     final uid = _uid;
     if (uid == null) return null;
@@ -65,5 +62,27 @@ class RewardService {
 
       return data;
     });
+  }
+
+  // ✅ ΒΑΛΤΟ ΜΕΣΑ ΣΤΗΝ CLASS
+  Future<void> upsertBroadcastChest({
+    required String chestKey,
+    required int broadcastSeq,
+    int xp = 50,
+  }) async {
+    final ref = _rewardsRef();
+    if (ref == null) return;
+
+    final docRef = ref.doc('chest_$chestKey');
+
+    await docRef.set({
+      'type': 'chest',
+      'status': 'available',
+      'availableAt': FieldValue.serverTimestamp(),
+      'claimedAt': null,
+      'xp': xp,
+      'chestKey': chestKey,
+      'broadcastSeq': broadcastSeq,
+    }, SetOptions(merge: true));
   }
 }

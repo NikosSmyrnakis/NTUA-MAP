@@ -32,12 +32,14 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
     switch (type) {
       case 'xp':
         return Icons.bolt;
-      case 'chest':
-        return Icons.card_giftcard;
-      case 'event':
-        return Icons.event;
-      case 'announcement':
-        return Icons.campaign;
+      // case 'chest':
+      //   return Icons.card_giftcard;
+      // case 'event':
+      //   return Icons.event;
+      // case 'announcement':
+      //   return Icons.campaign;
+      // case 'update':
+      //   return Icons.system_update;
       default:
         return Icons.notifications;
     }
@@ -103,6 +105,13 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
     });
   }
 
+  String _fmtTs(dynamic ts) {
+    if (ts is! Timestamp) return '';
+    final d = ts.toDate();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(d.day)}/${two(d.month)}/${d.year}  ${two(d.hour)}:${two(d.minute)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -121,13 +130,14 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
                   SizedBox(height: verticalGap * 3),
 
                   // keeps your title + back for history page
-                  const CenteredTitleBar(title: 'History', showBack: true),
+                  const CenteredTitleBar(title: 'XP History', showBack: true),
 
                   SizedBox(height: verticalGap * 1.2),
 
                   Expanded(
                     child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                      stream: _service.streamMyNotifications(),
+                      stream: _service
+                          .streamMyNotifications(), //XpNotifications(),//MyNotifications(),
                       builder: (context, snapshot) {
                         if (!snapshot.hasData) {
                           return const Center(
@@ -135,12 +145,14 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
                           );
                         }
 
-                        final docs = snapshot.data!.docs;
-
+                        final allDocs = snapshot.data!.docs;
+                        final docs = allDocs
+                            .where((d) => (d.data()['type'] as String?) == 'xp')
+                            .toList();
                         return docs.isEmpty
                             ? Center(
                                 child: Text(
-                                  'No notifications yet.',
+                                  'No XP history yet.',
                                   style: TextStyle(
                                     color: Colors.white.withOpacity(0.7),
                                   ),
@@ -158,6 +170,8 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
                                   final body = (data['body'] ?? '') as String;
                                   final read = (data['read'] ?? false) as bool;
                                   final type = data['type'] as String?;
+                                  final createdAt = data['createdAt'];
+                                  final createdStr = _fmtTs(createdAt);
 
                                   return Row(
                                     crossAxisAlignment:
@@ -188,6 +202,18 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
                                                     : FontWeight.w900,
                                               ),
                                             ),
+                                            if (createdStr.isNotEmpty) ...[
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                createdStr,
+                                                style: TextStyle(
+                                                  color: Colors.white
+                                                      .withOpacity(0.55),
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
                                             const SizedBox(height: 4),
                                             Text(
                                               body,

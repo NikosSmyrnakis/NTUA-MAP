@@ -395,7 +395,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         },
                       ),
                       _ProfileButton(
-                        label: 'History',
+                        label: 'XP History',
                         onTap: () {
                           Navigator.push(
                             context,

@@ -53,6 +53,16 @@ class NotificationService {
     return ref.orderBy('createdAt', descending: true).snapshots();
   }
 
+  // Stream<QuerySnapshot<Map<String, dynamic>>> streamXpNotifications() {
+  //   final ref = _myNotifsRef();
+  //   if (ref == null) return const Stream.empty();
+
+  //   return ref
+  //       .where('type', isEqualTo: 'xp')
+  //       .orderBy('createdAt', descending: true)
+  //       .snapshots();
+  // }
+
   Stream<int> streamUnreadCount() {
     final ref = _myNotifsRef();
     if (ref == null) return Stream<int>.value(0);

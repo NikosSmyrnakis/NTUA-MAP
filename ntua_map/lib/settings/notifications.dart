@@ -18,12 +18,12 @@ class NotificationsPage extends StatefulWidget {
 class _NotificationsPageState extends State<NotificationsPage> {
   final ProfileService _profileService = ProfileService();
 
-  bool _popup = false;
+  // bool _popup = false;
   bool _inApp = false;
   bool _update = false;
 
   // initial values από Firestore (για να αποφεύγουμε άσκοπα writes)
-  bool? _initialPopup;
+  // bool? _initialPopup;
   bool? _initialInApp;
   bool? _initialUpdate;
 
@@ -44,16 +44,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
       if (!mounted) return;
 
       // existing values (default false if missing)
-      final bool popup = (data?['popupnotifications'] as bool?) ?? false;
+      // final bool popup = (data?['popupnotifications'] as bool?) ?? false;
       final bool inApp = (data?['inappnotifications'] as bool?) ?? false;
       final bool update = (data?['updatenotifications'] as bool?) ?? false;
 
       setState(() {
-        _popup = popup;
+        // _popup = popup;
         _inApp = inApp;
         _update = update;
 
-        _initialPopup = popup;
+        // _initialPopup = popup;
         _initialInApp = inApp;
         _initialUpdate = update;
 
@@ -62,11 +62,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
       // (προαιρετικό) σπρώχνει defaults αν λείπουν πεδία
       if (data == null ||
-          !data.containsKey('popupnotifications') ||
+          // !data.containsKey('popupnotifications') ||
           !data.containsKey('inappnotifications') ||
           !data.containsKey('updatenotifications')) {
         await _profileService.updateMyProfile({
-          'popupnotifications': popup,
+          // 'popupnotifications': popup,
           'inappnotifications': inApp,
           'updatenotifications': update,
         });
@@ -84,11 +84,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
     required String label,
   }) async {
     // Avoid no-op writes
-    if (field == 'popupnotifications' &&
-        _initialPopup != null &&
-        value == _initialPopup) {
-      return;
-    }
+    // if (field == 'popupnotifications' &&
+    //     _initialPopup != null &&
+    //     value == _initialPopup) {
+    //   return;
+    // }
 
     if (field == 'inappnotifications' &&
         _initialInApp != null &&
@@ -103,7 +103,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     }
 
     // rollback values if save fails
-    final oldPopup = _popup;
+    // final oldPopup = _popup;
     final oldInApp = _inApp;
     final oldUpdate = _update;
 
@@ -114,7 +114,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
       if (!mounted) return;
 
       setState(() {
-        if (field == 'popupnotifications') _initialPopup = value;
+        // if (field == 'popupnotifications') _initialPopup = value;
         if (field == 'inappnotifications') _initialInApp = value;
         if (field == 'updatenotifications') _initialUpdate = value;
       });
@@ -125,7 +125,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
       // rollback UI
       setState(() {
-        _popup = oldPopup;
+        // _popup = oldPopup;
         _inApp = oldInApp;
         _update = oldUpdate;
       });
@@ -186,22 +186,21 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       ),
                     )
                   else ...[
-                    _NotificationRow(
-                      label: 'Pop up notifications',
-                      value: _popup,
-                      enabled: !_saving,
-                      onChanged: (val) {
-                        setState(() => _popup = val);
-                        _saveToggle(
-                          field: 'popupnotifications',
-                          value: val,
-                          label: 'Pop up notifications',
-                        );
-                      },
-                    ),
-                    SizedBox(height: smallGap),
-                    const Divider(color: color8),
-
+                    // _NotificationRow(
+                    //   label: 'Pop up notifications',
+                    //   value: _popup,
+                    //   enabled: !_saving,
+                    //   onChanged: (val) {
+                    //     setState(() => _popup = val);
+                    //     _saveToggle(
+                    //       field: 'popupnotifications',
+                    //       value: val,
+                    //       label: 'Pop up notifications',
+                    //     );
+                    //   },
+                    // ),
+                    // SizedBox(height: smallGap),
+                    // const Divider(color: color8),
                     _NotificationRow(
                       label: 'In app notifications',
                       value: _inApp,

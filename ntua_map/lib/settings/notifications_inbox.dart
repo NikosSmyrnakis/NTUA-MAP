@@ -20,10 +20,12 @@ class NotificationsInboxPage extends StatelessWidget {
         return Icons.bolt;
       case 'chest':
         return Icons.card_giftcard;
-      case 'event':
-        return Icons.event;
-      case 'announcement':
-        return Icons.campaign;
+      // case 'event':
+      //   return Icons.event;
+      // case 'announcement':
+      //   return Icons.campaign;
+      case 'update':
+        return Icons.system_update;
       default:
         return Icons.notifications;
     }

@@ -22,6 +22,9 @@ import 'settings/notifications.dart';
 import 'settings/profile.dart';
 import 'settings/roadmap.dart';
 
+import 'services/chest_notification_service.dart';
+import 'services/update_notification_service.dart';
+
 // ✅ ADDED: same globals as the "correct one"
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final RouteTracker routeTracker = RouteTracker();
@@ -50,6 +53,8 @@ void main() async {
   } catch (e) {
     print("Error initializing Firebase: $e");
   }
+  chestnotificationService.instance.init(navigatorKey: navigatorKey);
+  UpdateNotificationService.instance.init(navigatorKey: navigatorKey); // ✅
 
   runApp(const NTUAmapApp());
 }
@@ -71,13 +76,19 @@ class NTUAmapApp extends StatelessWidget {
       // --- ΑΛΛΑΓΗ ΕΔΩ ---
       // Αντί για 'initialRoute: /map', χρησιμοποιούμε το home για να ελέγξουμε αν υπάρχει χρήστης.
       home: StreamBuilder<User?>(
-        stream:
-            AuthService().authStateChanges, // Ακούει αν ο χρήστης μπήκε ή βγήκε
+        stream: AuthService().authStateChanges,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            return const MapPage(); // Αν είναι συνδεδεμένος -> Χάρτης
+            chestnotificationService.instance.startForUser(snapshot.data!);
+            UpdateNotificationService.instance.startForUser(
+              snapshot.data!,
+            ); // ✅
+
+            return const MapPage();
           }
-          return const LoginPage(); // Αν όχι -> Login
+          chestnotificationService.instance.stop();
+          UpdateNotificationService.instance.stop(); // ✅
+          return const LoginPage();
         },
       ),
 

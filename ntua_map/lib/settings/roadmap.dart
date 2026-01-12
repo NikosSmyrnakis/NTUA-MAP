@@ -111,7 +111,7 @@ class RoadmapPage extends StatelessWidget {
                   Expanded(
                     child: Center(
                       child: SizedBox(
-                        width: media.size.width * 0.35,
+                        width: media.size.width * 0.55,
                         child: StreamBuilder<int>(
                           stream: _currentSemesterStream(),
                           initialData: 1,
@@ -207,171 +207,189 @@ class _RoadmapTrack extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      padding: EdgeInsets.only(top: itemSpacing), // ✅ αυτό αρκεί
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          alignStep(
-            _RoadmapPill(
-              step: 1,
-              state: _stateForStep(1),
-              showHat: currentSemester == 1,
-            ),
-            false,
+      // clipBehavior: Clip.none, // ✅ μην κόβεις glow/shadows
+      padding: EdgeInsets.only(top: itemSpacing),
+      child: Center(
+        child: Container(
+          // ✅ inner frame ΠΙΣΩ από τα εικονίδια + extra χώρο L/R για glow
+          padding: EdgeInsets.symmetric(
+            horizontal: media.size.width * 0.06,
+            vertical: itemSpacing * 0.35,
           ),
-          SizedBox(height: itemSpacing),
+          decoration: null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              alignStep(
+                _RoadmapPill(
+                  step: 1,
+                  state: _stateForStep(1),
+                  showHat: currentSemester == 1,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
 
-          alignStep(
-            _RoadmapPill(
-              step: 2,
-              state: _stateForStep(2),
-              showHat: currentSemester == 2,
-            ),
-            true,
+              alignStep(
+                _RoadmapPill(
+                  step: 2,
+                  state: _stateForStep(2),
+                  showHat: currentSemester == 2,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing * 0.7),
+
+              alignStep(
+                _RoadmapChest(
+                  state: _rewardStateAfterStep(2),
+                  chestKey: 'after2',
+                  rewardId: availableChestIdsByKey['after2'],
+                  showglow: currentSemester == 3,
+                ),
+                false,
+              ),
+
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 3,
+                  state: _stateForStep(3),
+                  showHat: currentSemester == 3,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 4,
+                  state: _stateForStep(4),
+                  showHat: currentSemester == 4,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing * 0.7),
+
+              alignStep(
+                _RoadmapChest(
+                  state: _rewardStateAfterStep(4),
+                  chestKey: 'after4',
+                  rewardId: availableChestIdsByKey['after4'],
+                  showglow: currentSemester == 5,
+                ),
+                false,
+              ),
+
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 5,
+                  state: _stateForStep(5),
+                  showHat: currentSemester == 5,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing * 0.7),
+
+              alignStep(
+                _RoadmapChest(
+                  state: _rewardStateAfterStep(5),
+                  chestKey: 'after5',
+                  rewardId: availableChestIdsByKey['after5'],
+                  showglow: currentSemester == 6,
+                ),
+                false,
+              ),
+
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 6,
+                  state: _stateForStep(6),
+                  showHat: currentSemester == 6,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapChest(
+                  state: _rewardStateAfterStep(6),
+                  chestKey: 'after6',
+                  rewardId: availableChestIdsByKey['after6'],
+                  showglow: currentSemester == 7,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 7,
+                  state: _stateForStep(7),
+                  showHat: currentSemester == 7,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 8,
+                  state: _stateForStep(8),
+                  showHat: currentSemester == 8,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing * 0.7),
+
+              alignStep(
+                _RoadmapChest(
+                  state: _rewardStateAfterStep(8),
+                  chestKey: 'after8',
+                  rewardId: availableChestIdsByKey['after8'],
+                  showglow: currentSemester == 9,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 9,
+                  state: _stateForStep(9),
+                  showHat: currentSemester == 9,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapPill(
+                  step: 10,
+                  state: _stateForStep(10),
+                  showHat: currentSemester == 10,
+                ),
+                true,
+              ),
+              SizedBox(height: itemSpacing),
+
+              alignStep(
+                _RoadmapCertificate(
+                  state: currentSemester == 10
+                      ? RoadmapStepState.current
+                      : RoadmapStepState.locked,
+                ),
+                false,
+              ),
+              SizedBox(height: itemSpacing),
+            ],
           ),
-          SizedBox(height: itemSpacing * 0.7),
-
-          alignStep(
-            _RoadmapChest(
-              state: _rewardStateAfterStep(2),
-              chestKey: 'after2',
-              rewardId: availableChestIdsByKey['after2'],
-            ),
-            false,
-          ),
-
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 3,
-              state: _stateForStep(3),
-              showHat: currentSemester == 3,
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 4,
-              state: _stateForStep(4),
-              showHat: currentSemester == 4,
-            ),
-            true,
-          ),
-          SizedBox(height: itemSpacing * 0.7),
-
-          alignStep(
-            _RoadmapChest(
-              state: _rewardStateAfterStep(4),
-              chestKey: 'after4',
-              rewardId: availableChestIdsByKey['after4'],
-            ),
-            false,
-          ),
-
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 5,
-              state: _stateForStep(5),
-              showHat: currentSemester == 5,
-            ),
-            true,
-          ),
-          SizedBox(height: itemSpacing * 0.7),
-
-          alignStep(
-            _RoadmapChest(
-              state: _rewardStateAfterStep(5),
-              chestKey: 'after5',
-              rewardId: availableChestIdsByKey['after5'],
-            ),
-            false,
-          ),
-
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 6,
-              state: _stateForStep(6),
-              showHat: currentSemester == 6,
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing),
-          alignStep(
-            _RoadmapChest(
-              state: _rewardStateAfterStep(6),
-              chestKey: 'after6',
-              rewardId: availableChestIdsByKey['after6'],
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing),
-          alignStep(
-            _RoadmapPill(
-              step: 7,
-              state: _stateForStep(7),
-              showHat: currentSemester == 7,
-            ),
-            true,
-          ),
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 8,
-              state: _stateForStep(8),
-              showHat: currentSemester == 8,
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing * 0.7),
-
-          alignStep(
-            _RoadmapChest(
-              state: _rewardStateAfterStep(8),
-              chestKey: 'after8',
-              rewardId: availableChestIdsByKey['after8'],
-            ),
-            true,
-          ),
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 9,
-              state: _stateForStep(9),
-              showHat: currentSemester == 9,
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapPill(
-              step: 10,
-              state: _stateForStep(10),
-              showHat: currentSemester == 10,
-            ),
-            true,
-          ),
-          SizedBox(height: itemSpacing),
-
-          alignStep(
-            _RoadmapCertificate(
-              state: currentSemester == 10
-                  ? RoadmapStepState.current
-                  : RoadmapStepState.locked,
-            ),
-            false,
-          ),
-          SizedBox(height: itemSpacing),
-        ],
+        ),
       ),
     );
   }
@@ -445,11 +463,13 @@ class _RoadmapChest extends StatelessWidget {
   final RoadmapStepState state;
   final String chestKey;
   final String? rewardId;
+  final bool showglow;
 
   const _RoadmapChest({
     required this.state,
     required this.chestKey,
     required this.rewardId,
+    required this.showglow,
   });
 
   @override
@@ -458,11 +478,11 @@ class _RoadmapChest extends StatelessWidget {
     final double size = media.size.width * 0.17;
 
     // 🔧 DEBUG ΤΩΡΑ
-    const bool isAvailable = true;
+    // const bool isAvailable = true;
     // 🔒 PROD ΜΕΤΑ:
-    // final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
+    final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
 
-    final bool canInteract = state.isActive && isAvailable;
+    final bool canInteract = state.isActive && isAvailable && showglow;
 
     final String asset = state.isActive
         ? _chestActiveAsset

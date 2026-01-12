@@ -142,10 +142,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
 
     setState(() => _loading = true);
     try {
-      await _auth.changePassword(
-        currentPassword: current,
-        newPassword: newP,
-      );
+      await _auth.changePassword(currentPassword: current, newPassword: newP);
 
       if (!mounted) return;
 
@@ -178,6 +175,8 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                const Spacer(),
+                const Spacer(),
                 Text("Delete Account", style: mediumTextStyle()),
                 const SizedBox(height: 8),
                 Padding(
@@ -414,8 +413,10 @@ class _Field extends StatelessWidget {
         hintText: hint,
         filled: true,
         fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
@@ -425,4 +426,3 @@ class _Field extends StatelessWidget {
     );
   }
 }
-
