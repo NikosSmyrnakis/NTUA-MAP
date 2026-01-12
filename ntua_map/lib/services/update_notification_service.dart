@@ -72,7 +72,8 @@ class UpdateNotificationService {
       // (προαιρετικό) respect toggle updatenotifications
       final bool updatesEnabled =
           (userData?['updatenotifications'] as bool?) ?? false;
-
+      final bool inAppEnabled =
+          (userData?['inappnotifications'] as bool?) ?? false;
       // 2) mark as seen (ώστε να μην ξαναπετάξει σε restart)
       await userRef.set({'lastUpdateSeq': seq}, SetOptions(merge: true));
 
@@ -93,11 +94,9 @@ class UpdateNotificationService {
             }, SetOptions(merge: true));
 
         // 4) in-app toast (αν το θες) — αλλιώς σβήστο
-        _showTopToast(
-          title: title,
-          message: message,
-          onTap: () {}, // βάλε route αν θες
-        );
+        if (updatesEnabled && inAppEnabled) {
+          _showTopToast(title: title, message: message, onTap: () {});
+        }
       }
     });
   }

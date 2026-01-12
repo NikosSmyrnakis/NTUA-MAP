@@ -38,9 +38,9 @@ class chestnotificationService {
   }
 
   // ✅ Χτίζει/ενημερώνει chest reward για αυτόν τον χρήστη
-  Future<void> _ensureChestForThisUser(int seq) async {
+  Future<bool> _ensureChestForThisUser(int seq) async {
     final uid = _uid;
-    if (uid == null) return;
+    if (uid == null) return false;
 
     // Διαβάζουμε currentSemester από users/{uid}
     final userDoc = await FirebaseFirestore.instance
@@ -54,13 +54,13 @@ class chestnotificationService {
         : null;
 
     // Αν δεν υπάρχει currentSemester -> δεν κάνουμε τίποτα
-    if (currentSemester == null || currentSemester <= 1) return;
+    if (currentSemester == null || currentSemester <= 1) return false;
 
     final prevSem = currentSemester - 1;
     final targetKey = 'after$prevSem';
 
     const allowedKeys = {'after2', 'after4', 'after5', 'after6', 'after8'};
-    if (!allowedKeys.contains(targetKey)) return;
+    if (!allowedKeys.contains(targetKey)) return false;
 
     // ✅ δημιουργείς/κάνεις upsert reward doc για τον χρήστη
     await RewardService().upsertBroadcastChest(
@@ -68,6 +68,16 @@ class chestnotificationService {
       broadcastSeq: seq,
       xp: 50,
     );
+    return true;
+  }
+
+  Future<bool> _inAppEnabled(String uid) async {
+    final snap = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .get();
+    final data = snap.data();
+    return (data?['inappnotifications'] as bool?) ?? false;
   }
 
   void _listenBroadcastChestCheck() {
@@ -90,27 +100,55 @@ class chestnotificationService {
           if (seq <= _lastBroadcastSeq) return;
 
           _lastBroadcastSeq = seq;
-
-          // ✅ Φτιάχνεις/κάνεις upsert το chest για ΤΟΝ ΣΥΓΚΕΚΡΙΜΕΝΟ χρήστη
-          await _ensureChestForThisUser(seq);
           final uid = _uid;
-          if (uid != null) {
-            await FirebaseFirestore.instance
-                .collection('users')
-                .doc(uid)
-                .collection('notifications')
-                .doc('chest_$seq') // ✅ σταθερό id -> δεν διπλομπαίνει
-                .set({
-                  'type': 'chest',
-                  'title': 'Chest available!',
-                  'body': message,
-                  'createdAt': FieldValue.serverTimestamp(),
-                  'read': false,
-                  'route': '/roadmap',
-                  'routeArgs': null,
-                  'xpDelta': null,
-                }, SetOptions(merge: true));
-          }
+          if (uid == null) return;
+          // 1) φτιάξε chest μόνο αν γίνεται για τον user
+          final created = await _ensureChestForThisUser(seq);
+          if (!created) return;
+
+          // 2) respect toggle (inappnotifications)
+          final inApp = await _inAppEnabled(uid);
+          if (!inApp) return; // ✅ OFF → ούτε γράφει inbox ούτε toast
+
+          // 3) γράψε inbox
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(uid)
+              .collection('notifications')
+              .doc('chest_$seq')
+              .set({
+                'type': 'chest',
+                'title': 'Chest available!',
+                'body': message,
+                'createdAt': FieldValue.serverTimestamp(),
+                'read': false,
+                'route': '/roadmap',
+                'routeArgs': null,
+                'xpDelta': null,
+              }, SetOptions(merge: true));
+
+          // 4) toast (μπαίνει ήδη σε σειρά με ToastSerial)
+
+          // // ✅ Φτιάχνεις/κάνεις upsert το chest για ΤΟΝ ΣΥΓΚΕΚΡΙΜΕΝΟ χρήστη
+          // await _ensureChestForThisUser(seq);
+          // final uid = _uid;
+          // if (uid != null) {
+          //   await FirebaseFirestore.instance
+          //       .collection('users')
+          //       .doc(uid)
+          //       .collection('notifications')
+          //       .doc('chest_$seq') // ✅ σταθερό id -> δεν διπλομπαίνει
+          //       .set({
+          //         'type': 'chest',
+          //         'title': 'Chest available!',
+          //         'body': message,
+          //         'createdAt': FieldValue.serverTimestamp(),
+          //         'read': false,
+          //         'route': '/roadmap',
+          //         'routeArgs': null,
+          //         'xpDelta': null,
+          //       }, SetOptions(merge: true));
+          // }
 
           _showTopToast(
             title: 'Chest available!',
