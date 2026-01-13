@@ -2,15 +2,30 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart'; // χρειάζεται για Firebase.app()
 
 class AuthService {
-  // Χρησιμοποιούμε το secondary Firebase app με όνομα 
+  // Χρησιμοποιούμε το secondary Firebase app με όνομα
   // ώστε να κάνουμε auth στο δικό σου Firebase project.
   final FirebaseAuth _auth = FirebaseAuth.instanceFor(
     app: Firebase.app(),
   );
 
+  // ✅ Added: handy access (ώστε να μη χρησιμοποιούμε FirebaseAuth.instance αλλού)
+  FirebaseAuth get auth => _auth;
+
   User? get currentUser => _auth.currentUser;
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
+
+  // ✅ Added: Reload για να πιάσουμε σωστό emailVerified status
+  Future<User?> reloadAndGetUser() async {
+    final user = _auth.currentUser;
+    if (user == null) return null;
+
+    // ✅ Reload + force token refresh ώστε να ενημερώνεται πιο αξιόπιστα το emailVerified (ειδικά στο Web)
+    await user.reload();
+    await user.getIdToken(true);
+
+    return _auth.currentUser;
+  }
 
   // --- SIGN IN (Login) ---
   Future<void> signIn({

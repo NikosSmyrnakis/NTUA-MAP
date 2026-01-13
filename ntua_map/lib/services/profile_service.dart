@@ -32,6 +32,13 @@ class ProfileService {
     final user = AuthService().currentUser;
     if (user == null) return;
 
+    // ✅ IMPORTANT: Αν θες verified-only Firestore rules,
+    // τότε μην αφήνεις writes πριν την επιβεβαίωση.
+    if (!user.emailVerified) {
+      // Αν δεν θες να “πετάει” error, μπορείς αντί για throw να κάνεις return.
+      throw Exception("Email not verified. Cannot write profile yet.");
+    }
+
     await _db.collection('users').doc(user.uid).set({
       ...fields,
       'email': user.email,
@@ -108,9 +115,17 @@ class ProfileService {
 
     if (fields.isEmpty) return;
 
+    // ✅ same safety: μην γράφεις αν δεν είναι verified
+    final user = AuthService().currentUser;
+    if (user == null) return;
+    if (!user.emailVerified) {
+      throw Exception("Email not verified. Cannot write notif prefs yet.");
+    }
+
     await ref.set({
       ...fields,
       'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
   }
 }
+

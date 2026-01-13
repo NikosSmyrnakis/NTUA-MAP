@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import 'services/auth_service.dart';
-import 'services/profile_service.dart'; // ✅ για να γράφουμε name στο profile
 
 // Χρώματα από το Figma
 const Color backgroundColor = Color(0xFFEBD9D6);
@@ -62,10 +62,14 @@ class _LoginPageState extends State<LoginPage> {
     final username = usernameController.text.trim();
 
     try {
-      if (view == AuthView.login) {
-        await AuthService().signIn(email: email, password: password);
+      // ✅ πάντα AuthService (ίδιο FirebaseAuth.instanceFor app)
+      final authService = AuthService();
 
-        // ✅ Μετά από επιτυχημένο login πήγαινε στον χάρτη
+      if (view == AuthView.login) {
+        await authService.signIn(email: email, password: password);
+
+        // ✅ Μετά από επιτυχημένο login πήγαινε στον χάρτη.
+        // Το gating για verified email γίνεται κεντρικά από το AuthGate στα protected routes.
         if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/map');
       } else if (view == AuthView.signup) {
@@ -74,24 +78,32 @@ class _LoginPageState extends State<LoginPage> {
           return;
         }
 
-        // ✅ secondary FirebaseAuth μέσω AuthService
-        final authService = AuthService();
         await authService.signUp(email: email, password: password);
 
         final user = authService.currentUser;
+        if (user == null) {
+          setState(() => errorMessage = "Signup failed. Try again.");
+          return;
+        }
 
-        // ✅ κρατάμε το displayName στο Auth user όπως πριν
-        await user?.updateDisplayName(username);
+        // ✅ κρατάμε το displayName στο Auth user
+        await user.updateDisplayName(username);
 
-        // ✅ ΑΥΤΟ ΕΙΝΑΙ ΠΟΥ ΠΑΙΡΝΕΙ ΤΟ NAME ΑΠΟ SIGNUP:
-        // γράφει το username στο Firestore field "name"
-        await ProfileService().updateMyProfile({
-          'name': username,
-        });
+        // ✅ ΔΕΝ γράφουμε profile στο signup.
+        // Το profile θα γραφτεί ΜΟΝΟ αφού επιβεβαιωθεί το email (στο VerifyEmailPage).
 
-        // ✅ Μετά από επιτυχημένο signup πήγαινε στον χάρτη
+        // ✅ Στείλε verification email
+        if (!user.emailVerified) {
+          await user.sendEmailVerification();
+        }
+
+        // ✅ Πήγαινε verify page (ΔΕΝ πάμε map)
         if (!mounted) return;
-        Navigator.pushReplacementNamed(context, '/map');
+        Navigator.pushReplacementNamed(
+          context,
+          '/verify-email',
+          arguments: user.email ?? email,
+        );
       }
     } on FirebaseAuthException catch (e) {
       setState(() => errorMessage = e.message);
@@ -153,7 +165,7 @@ class _LoginPageState extends State<LoginPage> {
       case AuthView.signup:
         return "Sign up";
       case AuthView.reset:
-        return "Send One Time Password";
+        return "Send Link For Password Reset";
     }
   }
 
@@ -228,41 +240,40 @@ class _LoginPageState extends State<LoginPage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // ---------- RESET ----------
-                      if (view == AuthView.reset) ...[
-                        TextField(
-                          controller: resetEmailController,
-                          keyboardType: TextInputType.emailAddress,
-                          decoration: const InputDecoration(
-                            labelText: "Email",
-                            border: OutlineInputBorder(),
-                            isDense: true,
-                          ),
+                      // Error message
+                      if (errorMessage != null) ...[
+                        Text(
+                          errorMessage!,
+                          style: const TextStyle(color: Colors.red),
+                          textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 12),
                       ],
 
-                      // ---------- SIGNUP ----------
+                      // Fields based on view
                       if (view == AuthView.signup) ...[
                         TextField(
                           controller: usernameController,
                           decoration: const InputDecoration(
                             labelText: "Username",
-                            border: OutlineInputBorder(),
-                            isDense: true,
                           ),
                         ),
                         const SizedBox(height: 12),
                       ],
 
-                      // ---------- LOGIN/SIGNUP common ----------
-                      if (view != AuthView.reset) ...[
+                      if (view == AuthView.reset) ...[
+                        TextField(
+                          controller: resetEmailController,
+                          decoration: const InputDecoration(
+                            labelText: "Email (Academic email)",
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                      ] else ...[
                         TextField(
                           controller: emailController,
                           decoration: const InputDecoration(
-                            labelText: "Email (Academic email)",
-                            border: OutlineInputBorder(),
-                            isDense: true,
+                            labelText: "Email",
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -271,78 +282,69 @@ class _LoginPageState extends State<LoginPage> {
                           obscureText: true,
                           decoration: const InputDecoration(
                             labelText: "Password",
-                            border: OutlineInputBorder(),
-                            isDense: true,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                       ],
 
-                      if (errorMessage != null) ...[
-                        Text(
-                          errorMessage!,
-                          style: const TextStyle(color: Colors.red),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 10),
-                      ],
+                      const SizedBox(height: 10),
 
                       // Main button
                       SizedBox(
                         width: double.infinity,
-                        height: view == AuthView.reset ? 42 : 48,
+                        height: 46,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: buttonColor,
+                            foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                  view == AuthView.reset ? 18 : 12),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                           ),
                           onPressed: isLoading
                               ? null
-                              : (view == AuthView.reset
-                                  ? handleResetPassword
-                                  : handleLoginOrSignup),
+                              : () {
+                                  if (view == AuthView.reset) {
+                                    handleResetPassword();
+                                  } else {
+                                    handleLoginOrSignup();
+                                  }
+                                },
                           child: isLoading
                               ? const SizedBox(
-                                  height: 18,
-                                  width: 18,
+                                  width: 22,
+                                  height: 22,
                                   child: CircularProgressIndicator(
-                                    strokeWidth: 2.2,
+                                    strokeWidth: 2,
                                     color: Colors.white,
                                   ),
                                 )
                               : Text(
                                   mainButtonText,
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: view == AuthView.reset ? 12.5 : 14,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
 
-                      // Links κάτω από κουμπί (μόνο στο login)
+                      // Bottom links
                       if (view == AuthView.login) ...[
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () {
-                              setState(() {
-                                view = AuthView.reset;
-                                errorMessage = null;
-                              });
-                            },
-                            child: const Text(
-                              "Forgot password?",
-                              style: TextStyle(color: textColor),
-                            ),
+                        TextButton(
+                          onPressed: () {
+                            setState(() {
+                              view = AuthView.reset;
+                              errorMessage = null;
+                            });
+                          },
+                          child: const Text(
+                            "Forgot password?",
+                            style: TextStyle(color: textColor),
                           ),
                         ),
-                        const SizedBox(height: 6),
                         TextButton(
                           onPressed: () {
                             setState(() {
@@ -351,14 +353,11 @@ class _LoginPageState extends State<LoginPage> {
                             });
                           },
                           child: const Text(
-                            "Don’t have an account?  Sign up",
+                            "Don't have an account? Sign up",
                             style: TextStyle(color: textColor),
                           ),
                         ),
-                      ],
-
-                      // Link κάτω από signup
-                      if (view == AuthView.signup)
+                      ] else if (view == AuthView.signup) ...[
                         TextButton(
                           onPressed: () {
                             setState(() {
@@ -367,10 +366,11 @@ class _LoginPageState extends State<LoginPage> {
                             });
                           },
                           child: const Text(
-                            "Already have an account?  Login",
+                            "Already have an account? Login",
                             style: TextStyle(color: textColor),
                           ),
                         ),
+                      ],
                     ],
                   ),
                 ),
