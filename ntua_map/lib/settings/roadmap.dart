@@ -478,9 +478,9 @@ class _RoadmapChest extends StatelessWidget {
     final double size = media.size.width * 0.17;
 
     // 🔧 DEBUG ΤΩΡΑ
-    // const bool isAvailable = true;
+    const bool isAvailable = true;
     // 🔒 PROD ΜΕΤΑ:
-    final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
+    //final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
 
     final bool canInteract = state.isActive && isAvailable && showglow;
 
