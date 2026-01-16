@@ -37,12 +37,12 @@ class _RestaurantSheetContentState extends State<_RestaurantSheetContent> {
 
   final List<String> _foodOptions = const [
     'Pasta with red sauce',
-    'Pita: spaghetti with minced meat',
+    'Pasta Bolognese',
     'Chicken with rice',
-    'Greek salad with feta',
-    'Yogurt with fruits',
-    'Omelette with veggies',
-    'Sandwich with turkey',
+    'Pastitsio',
+    'Lentil soup',
+    'Ocotopus with pasta',
+    'Pork with rice',
   ];
 
   @override
