@@ -18,7 +18,7 @@ import 'searchbar.dart';
 import '../services/profile_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-const double initialZoom = 17;
+const double initialZoom = 17.5;
 
 class MapPage extends StatefulWidget {
   const MapPage({super.key});

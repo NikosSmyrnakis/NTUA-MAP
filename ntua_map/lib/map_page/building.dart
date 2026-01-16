@@ -220,85 +220,96 @@ class BuildingSheet extends StatelessWidget {
     );
   }
 }
-
 class BuildingFloorPlanSheet extends StatelessWidget {
   final String title;
   final String floorImage;
 
+  /// ίδιο concept με PlaceBottomSheet
+  /// π.χ. coef: 0.9
+  final double? coef;
+
   const BuildingFloorPlanSheet({
     required this.title,
     required this.floorImage,
+    this.coef,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: color5,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(28),
-          topRight: Radius.circular(28),
+    final media = MediaQuery.of(context);
+    final screenHeight = media.size.height;
+
+    // ίδια λογική ύψους με PlaceBottomSheet
+    final double heightFactor = (666 / screenHeight) * (coef ?? 1);
+
+    return FractionallySizedBox(
+      heightFactor: heightFactor,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: color5,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(28),
+            topRight: Radius.circular(28),
+          ),
         ),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: color1.withOpacity(0.6),
-                borderRadius: BorderRadius.circular(10),
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: color1.withOpacity(0.6),
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              color: color11,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+            const SizedBox(height: 12),
+            Text(
+              title,
+              style: const TextStyle(
+                color: color11,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Container(
-                width: double.infinity,
-                color: color2.withOpacity(0.8),
-                padding: const EdgeInsets.all(8.0),
-                child: InteractiveViewer(
-                  panEnabled: true,
-                  scaleEnabled: true,
-                  constrained: true,
-                  boundaryMargin: const EdgeInsets.all(80.0),
-                  minScale: 1.0,
-                  maxScale: 4.0,
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      return SizedBox(
-                        width: constraints.maxWidth,
-                        height: constraints.maxHeight,
-                        child: FittedBox(
-                          fit: BoxFit.contain,
-                          child: Image.asset(
-                            'assets/floors/$floorImage',
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  width: double.infinity,
+                  color: color2.withOpacity(0.8),
+                  padding: const EdgeInsets.all(8.0),
+                  child: InteractiveViewer(
+                    panEnabled: true,
+                    scaleEnabled: true,
+                    constrained: true,
+                    boundaryMargin: const EdgeInsets.all(80.0),
+                    minScale: 1.0,
+                    maxScale: 4.0,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return SizedBox(
+                          width: constraints.maxWidth,
+                          height: constraints.maxHeight,
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            child: Image.asset('assets/floors/$floorImage'),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
