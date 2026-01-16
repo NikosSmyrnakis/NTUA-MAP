@@ -1,10 +1,6 @@
-// titles.dart
 import 'package:flutter/material.dart';
 import '../globals/colors.dart';
 import '../globals/fonts.dart'; // Importing fonts.dart
-
-// Add your titles here
-const String aiChatbotTitle = 'AI Chatbot';
 
 class CenteredTitleBar extends StatelessWidget {
   final String title;
@@ -27,6 +23,8 @@ class CenteredTitleBar extends StatelessWidget {
     final double horizontalPad = media.size.width * 0.06; // 6% width
     final double base = media.size.shortestSide;
     final double iconSize = base * 0.07; // slightly larger icon
+    final double verticalGap = media.size.height * 0.2; // ~2% ύψος
+    final double smallGap = media.size.height * 0.015; // ~1.5% ύψος
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalPad),
@@ -53,6 +51,8 @@ class CenteredTitleBar extends StatelessWidget {
                     Icon(icon, color: color8, size: iconSize),
                     SizedBox(width: base * 0.02),
                   ],
+                  SizedBox(height: verticalGap * 3),
+
                   Text(
                     title,
                     textAlign: TextAlign.center,
@@ -69,4 +69,3 @@ class CenteredTitleBar extends StatelessWidget {
     );
   }
 }
-

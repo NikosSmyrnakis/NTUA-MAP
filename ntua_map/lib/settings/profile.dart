@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ntua_map/settings/history_page.dart';
 
 import '../globals/colors.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
@@ -423,7 +423,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
+      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../globals/colors.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart';
 
@@ -248,7 +248,7 @@ class _ChestBlankPageState extends State<ChestBlankPage> {
           ),
         ],
       ),
-      bottomNavigationBar: CustomBottomNavBar(currentIndex: widget.navIndex),
+      // bottomNavigationBar: CustomBottomNavBar(currentIndex: widget.navIndex),
     );
   }
 }

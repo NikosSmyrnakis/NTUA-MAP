@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 const double fontSizeSmall = 12.0;
 const double fontSizeMedium = 16.0;
 const double fontSizeLarge = 20.0;
-const double fontSizeExtraLarge = 40.0;
+const double fontSizeExtraLarge = 34.0;
 
 // Font weights
 const FontWeight fontWeightLight = FontWeight.w300;

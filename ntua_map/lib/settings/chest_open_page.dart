@@ -73,7 +73,7 @@ class _ChestOpenPageState extends State<ChestOpenPage> {
 
   Future<void> _initVideo() async {
     final controller = VideoPlayerController.asset(
-      'assets/roadmap/chest_video_final_final_final.mp4',
+      'assets/roadmap/chest_video_final.mp4',
     );
 
     await controller.initialize();
@@ -330,9 +330,16 @@ class _ChestOpenPageState extends State<ChestOpenPage> {
                                 width: 220,
                                 child: AspectRatio(
                                   aspectRatio: _controller!.value.aspectRatio,
-                                  child: VideoPlayer(_controller!),
+                                  child: Focus(
+                                    canRequestFocus: false,
+                                    descendantsAreFocusable: false,
+                                    child: ClipRect(
+                                      child: VideoPlayer(_controller!),
+                                    ),
+                                  ),
                                 ),
                               ),
+
                             const SizedBox(height: 14),
 
                             // ✅ Tap to open text below

@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import '../globals/colors.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
@@ -161,7 +161,7 @@ class RoadmapPage extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
+      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }
@@ -207,8 +207,10 @@ class _RoadmapTrack extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      // clipBehavior: Clip.none, // ✅ μην κόβεις glow/shadows
+      // ✅ μην κόβεις hat/glow όταν βγαίνουν εκτός
+      // clipBehavior: Clip.none,
       padding: EdgeInsets.only(top: itemSpacing),
+
       child: Center(
         child: Container(
           // ✅ inner frame ΠΙΣΩ από τα εικονίδια + extra χώρο L/R για glow
@@ -217,9 +219,12 @@ class _RoadmapTrack extends StatelessWidget {
             vertical: itemSpacing * 0.35,
           ),
           decoration: null,
+
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              const SizedBox(height: 50),
+
               alignStep(
                 _RoadmapPill(
                   step: 1,

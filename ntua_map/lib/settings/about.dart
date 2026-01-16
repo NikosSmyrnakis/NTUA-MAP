@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../globals/colors.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart'; // CenteredTitleBar
 import '../globals/fonts.dart'; // text styles
@@ -94,7 +94,7 @@ class AboutPage extends StatelessWidget {
         ],
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
+      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }

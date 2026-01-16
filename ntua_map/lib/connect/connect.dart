@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ntua_map/settings/roadmap.dart';
 
 import '../globals/colors.dart';
 import '../globals/NavBar.dart';
@@ -123,6 +124,18 @@ class ConnectPage extends StatelessWidget {
                         type: PlaceType.centralLibrary,
                         title: 'Central Library',
                         coef: 0.65,
+                      );
+                    },
+                  ),
+                  _ConnectButton(
+                    icon: Icons.route,
+                    label: 'Roadmap',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const RoadmapPage(),
+                        ),
                       );
                     },
                   ),

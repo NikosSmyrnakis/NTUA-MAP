@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../globals/colors.dart';
 import '../globals/fonts.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
@@ -343,7 +343,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
         ),
       ),
 
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
+      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
     );
   }
 }

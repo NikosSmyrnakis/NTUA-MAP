@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../globals/colors.dart';
-import '../globals/NavBar.dart';
+// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
 import '../globals/titles.dart';
 import '../globals/fonts.dart';
@@ -245,7 +245,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
+      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }
