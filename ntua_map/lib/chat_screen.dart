@@ -1,9 +1,10 @@
+// chat_screen.dart
 import 'package:flutter/material.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'globals/NavBar.dart'; // ✅ σωστό
-
+import 'globals/titles.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -143,31 +144,11 @@ class _ChatScreenState extends State<ChatScreen> {
               children: [
                 const SizedBox(height: 8),
 
-                // ✅ Custom header "AI   ChatBot"
-                const Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-                  child: Row(
-                    children: [
-                      Text(
-                        "AI",
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.black,
-                        ),
-                      ),
-                      SizedBox(width: 28),
-                      Text(
-                        "ChatBot",
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ],
-                  ),
+                // ✅ Centered title from globals (same style as Connect)
+                const CenteredTitleBar(
+                  title: aiChatbotTitle,
+                  showBack: false,
+                  icon: Icons.chat_bubble_outline,
                 ),
 
                 const SizedBox(height: 6),
@@ -228,8 +209,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       textColor: Colors.black,
                       currentUserTextColor: Colors.black,
                       messageDecorationBuilder:
-                          (ChatMessage msg, ChatMessage? previous,
-                              ChatMessage? next) {
+                          (ChatMessage msg, ChatMessage? previous, ChatMessage? next) {
                         final bool isMe = msg.user.id == _currentUser.id;
 
                         return BoxDecoration(
@@ -243,8 +223,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         );
                       },
                       avatarBuilder:
-                          (ChatUser user, Function? onPressAvatar,
-                              Function? onLongPressAvatar) {
+                          (ChatUser user, Function? onPressAvatar, Function? onLongPressAvatar) {
                         if (user.id == '2') {
                           return const Padding(
                             padding: EdgeInsets.only(right: 6.0),

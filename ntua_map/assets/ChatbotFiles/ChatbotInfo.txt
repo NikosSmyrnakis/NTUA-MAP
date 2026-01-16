@@ -1,138 +1,937 @@
-ΩΡΟΛΟΓΙΟ ΠΡΟΓΡΑΜΜΑ 1ου ΕΞΑΜΗΝΟΥ (2025-2026)
+ΩΡΟΛΟΓΙΟ ΠΡΟΓΡΑΜΜΑ ΜΑΘΗΜΑΤΩΝ ΧΕΙΜΕΡΙΝΟΥ ΕΞΑΜΗΝΟΥ ΗΜΜΥ 2025-2026:
 
-ΚΑΝΟΝΕΣ ΤΜΗΜΑΤΩΝ:
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Ν. Γιαννακάκης | SECTION=1 (Α–Κ)
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Α. Γιαννόπουλος | SECTION=2 (Λ–Σ)
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Αλ. Χατζηνικολάου | SECTION=3 (Τ–Ω)
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Τετάρτη | START=09:45 | END=12:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Ν. Γιαννακάκης | SECTION=1 (Α–Κ)
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Τετάρτη | START=09:45 | END=12:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Α. Γιαννόπουλος | SECTION=2 (Λ–Σ)
+SEM=1 | FLOW=CORE | COURSE=Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής) | DAY=Τετάρτη | START=09:45 | END=12:30 | ROOM=Ηλ. Αιθ. 002 | TYPE=Lecture | STAFF=Αλ. Χατζηνικολάου | SECTION=3 (Τ–Ω)
+SEM=1 | FLOW=CORE | COURSE=Γραμμική Άλγεβρα | DAY=Δευτέρα | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Κ. Παυλοπούλου; Π. Ψαρράκος | SECTION=1
+SEM=1 | FLOW=CORE | COURSE=Γραμμική Άλγεβρα | DAY=Δευτέρα | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Κ. Παυλοπούλου; Π. Ψαρράκος | SECTION=2
+SEM=1 | FLOW=CORE | COURSE=Γραμμική Άλγεβρα | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Κ. Παυλοπούλου; Π. Ψαρράκος | SECTION=1
+SEM=1 | FLOW=CORE | COURSE=Γραμμική Άλγεβρα | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Κ. Παυλοπούλου; Π. Ψαρράκος | SECTION=2
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Γ. Καραποστόλη | SECTION=1 (Α–Ν)
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Φ. Φαράκος | SECTION=2 (Ξ–Ω)
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Τρίτη | START=12:45 | END=14:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Γ. Καραποστόλη | SECTION=1 (Α–Ν)
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Τρίτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Φ. Φαράκος | SECTION=2 (Ξ–Ω)
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Παρασκευή | START=08:45 | END=09:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Γ. Καραποστόλη | SECTION=1 (Α–Ν)
+SEM=1 | FLOW=CORE | COURSE=Φυσική Ι (Μηχανική) | DAY=Παρασκευή | START=08:45 | END=09:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Φ. Φαράκος | SECTION=2 (Ξ–Ω)
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | GROUPS=Yes; SECTION=ALL
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | GROUPS=Yes; SECTION=ALL
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Πέμπτη | START=15:15 | END=17:00 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | GROUPS=Yes; SECTION=ALL
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Παρασκευή | START=15:15 | END=18:00 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | SECTION=1
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Παρασκευή | START=15:15 | END=18:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | SECTION=2
+SEM=1 | FLOW=CORE | COURSE=Προγραμματισμός Ηλεκτρονικών Υπολογιστών | DAY=Παρασκευή | START=15:15 | END=18:00 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Ν. Παπασπύρου; Δ. Φωτάκης; Ζ. Παρασκευοπούλου; Ευστ. Ζάχος; Π. Ποτίκας; Θ. Σούλιου; Μ. Κόνιαρης | SECTION=3
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Θ. Βαρβαρίγου | SECTION=1
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Κ. Τσερπές | SECTION=2
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Δ. Πνευματικάτος | SECTION=3
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Θ. Βαρβαρίγου | SECTION=1
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Δ. Πνευματικάτος | SECTION=3
+SEM=1 | FLOW=CORE | COURSE=Λογική Σχεδίαση Ψηφιακών Συστημάτων | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Κ. Τσερπές | SECTION=2
+SEM=1 | FLOW=ELECTIVE | COURSE=Ιστορία των Επιστημονικών & Φιλοσοφικών Ιδεών | DAY=UNKNOWN | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Π. Δαμιανός
+SEM=1 | FLOW=ELECTIVE | COURSE=Κοινωνιολογία της Επιστήμης & της Τεχνολογίας | DAY=UNKNOWN | START=12:45 | END=14:30 | ROOM=Ηλ. Αιθ. 001 | TYPE=Lecture | STAFF=Μ. Μανιού
+SEM=1 | FLOW=ELECTIVE | COURSE=Φιλοσοφία | DAY=UNKNOWN | START=10:45 | END=12:30 | ROOM=ΓΕ Αμφ. 4 | TYPE=Lecture | STAFF=Κ. Θεολόγου
+SEM=1 | FLOW=OPTIONAL | COURSE=Αγγλική Γλώσσα | DAY=UNKNOWN | START=15:00 | END=16:45 | ROOM=Ναυπ. Κτ. Δ 104 | TYPE=Lecture | STAFF=Γ. Τόγια
 
-Για μαθήματα με 3 τμήματα:
-Τμήμα 1 = επώνυμο Α-Κ (ή Α-ΚΑΡ όπου γράφεται)
-Τμήμα 2 = επώνυμο Λ-Σ (ή ΚΑΣ-ΠΑΝ όπου γράφεται)
-Τμήμα 3 = επώνυμο Τ-Ω (ή ΠΑΣ-Ω όπου γράφεται)
+SEM=3 | FLOW=CORE | COURSE=Σήματα και Συστήματα | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Ι. Ρουσσάκη; Ι. Κορδώνης | SECTION=1 (Α–Ν)
+SEM=3 | FLOW=CORE | COURSE=Σήματα και Συστήματα | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Αθ. Ροντογιάννης; Αθ. Ζλαντίντση | SECTION=2 (Ξ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Σήματα και Συστήματα | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Ι. Ρουσσάκη; Ι. Κορδώνης | SECTION=1 (Α–Ν)
+SEM=3 | FLOW=CORE | COURSE=Σήματα και Συστήματα | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Αθ. Ροντογιάννης; Αθ. Ζλαντίντση | SECTION=2 (Ξ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Εισαγωγικό Εργαστήριο Ηλεκτρονικής και Τηλεπικοινωνιών | DAY=Τρίτη | START=10:45 | END=17:00 | ROOM=Ηλ. Εργ. Α.2.6/Α.2.7/Α.2.8/Α.2.9 | TYPE=Lab | STAFF=Ι. Παπανάνος; Γ. Παναγόπουλος; Ν. Βουδούκης; Δ. Καραουλάνης; Νεκτ. Μωραΐτης; Ι. Παναγοδήμος | GROUPS=Yes
+SEM=3 | FLOW=CORE | COURSE=Εισαγωγικό Εργαστήριο Ηλεκτρονικής και Τηλεπικοινωνιών | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Εργ. Α.2.6/Α.2.7/Α.2.8/Α.2.9 | TYPE=Lab | STAFF=Ι. Παπανάνος; Γ. Παναγόπουλος; Ν. Βουδούκης; Δ. Καραουλάνης; Νεκτ. Μωραΐτης; Ι. Παναγοδήμος | GROUPS=Yes
+SEM=3 | FLOW=CORE | COURSE=Εισαγωγικό Εργαστήριο Ηλεκτρονικής και Τηλεπικοινωνιών | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Ι. Παπανάνος; Γ. Παναγόπουλος; Ν. Βουδούκης; Δ. Καραουλάνης; Νεκτ. Μωραΐτης; Ι. Παναγοδήμος
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Ν. Λεονάρδος; Ευστ. Ζάχος; Θ. Σούλιου; Π. Τζούβελη | SECTION=1 (Α–Λ)
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Ν. Λεονάρδος; Ευστ. Ζάχος; Θ. Σούλιου; Π. Τζούβελη | SECTION=2 (Μ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Παρασκευή | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Ν. Λεονάρδος; Ευστ. Ζάχος; Θ. Σούλιου; Π. Τζούβελη | SECTION=1 (Α–Λ)
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Παρασκευή | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Ν. Λεονάρδος; Ευστ. Ζάχος; Θ. Σούλιου; Π. Τζούβελη | SECTION=2 (Μ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Τρίτη | START=17:45 | END=19:30 | ROOM=Ηλ. Αιθ. 05 | TYPE=Lecture | STAFF=Ν. Πρωτόπαπας | SECTION=3 (Erasmus+)
+SEM=3 | FLOW=CORE | COURSE=Θεμελιώδη Θέματα Επιστήμης Υπολογιστών | DAY=Πέμπτη | START=17:45 | END=19:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Ν. Πρωτόπαπας | SECTION=3 (Erasmus+)
+SEM=3 | FLOW=CORE | COURSE=Ηλεκτρικές Μετρήσεις | DAY=Δευτέρα | START=15:00 | END=21:00 | ROOM=Ηλ. Εργ. Α.1.9 | TYPE=Lab | STAFF=Ν. Θεοδώρου; Ευ. Μαρινάκης; Αικ. Πολυκράτη | GROUPS=Yes
+SEM=3 | FLOW=CORE | COURSE=Ηλεκτρικές Μετρήσεις | DAY=Πέμπτη | START=11:45 | END=14:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Ν. Θεοδώρου; Ευ. Μαρινάκης; Αικ. Πολυκράτη | SECTION=1
+SEM=3 | FLOW=CORE | COURSE=Ηλεκτρικές Μετρήσεις | DAY=Πέμπτη | START=11:45 | END=14:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Ν. Θεοδώρου; Ευ. Μαρινάκης; Αικ. Πολυκράτη | SECTION=2
+SEM=3 | FLOW=CORE | COURSE=Ηλεκτρικές Μετρήσεις | DAY=Πέμπτη | START=15:00 | END=21:00 | ROOM=Ηλ. Εργ. Α.1.9 | TYPE=Lab | STAFF=Ν. Θεοδώρου; Ευ. Μαρινάκης; Αικ. Πολυκράτη | GROUPS=Yes
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Τρίτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Σ. Σαμπάνης | SECTION=1 (Α–Ν)
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Τρίτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Μ. Λουλάκης | SECTION=2 (Ξ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Πέμπτη | START=10:45 | END=11:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Σ. Σαμπάνης | SECTION=1 (Α–Ν)
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Πέμπτη | START=10:45 | END=11:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Μ. Λουλάκης | SECTION=2 (Ξ–Ω)
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Σ. Σαμπάνης | SECTION=1 (Α–Ν)
+SEM=3 | FLOW=CORE | COURSE=Θεωρία Πιθανοτήτων & Στατιστική | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Μ. Λουλάκης | SECTION=2 (Ξ–Ω)
+SEM=3 | FLOW=ELECTIVE | COURSE=Πολιτική Οικονομία | DAY=UNKNOWN | START=10:45 | END=13:30 | ROOM=Ηλ. αιθ. 001 | TYPE=Lecture | STAFF=Π. Μιχαηλίδης
+SEM=3 | FLOW=ELECTIVE | COURSE=Οργάνωση και Διοίκηση | DAY=UNKNOWN | START=10:45 | END=13:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Ι. Ψαρράς; Δ. Ασκούνης; Μ. Φλουρή
+SEM=3 | FLOW=OPTIONAL | COURSE=Αγγλική Γλώσσα | DAY=UNKNOWN | START=17:30 | END=19:15 | ROOM=Ναυπ. Κτ. Δ 103 | TYPE=Lecture | STAFF=Στ. Αποστολοπούλου
 
-Για μαθήματα με 2 τμήματα:
-Τμήμα 1 = επώνυμο Α-Ν
-Τμήμα 2 = επώνυμο Ξ-Ω
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 004 | TYPE=Lecture | STAFF=Χρ. Τσιρώνης | SECTION=1 (Α–Δ)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 006 | TYPE=Lecture | STAFF=Κ. Βαλαγιαννόπουλος | SECTION=2 (Ε–Λ)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 007 | TYPE=Lecture | STAFF=Ηλ. Γλύτσης | SECTION=3 (Μ–Π)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 005 | TYPE=Lecture | STAFF=Γ. Φικιώρης; Ι. Ρουμελιώτης | SECTION=4 (Ρ–Ω)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 006 | TYPE=Lecture | STAFF=Χρ. Τσιρώνης | SECTION=1 (Α–Δ)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Κ. Βαλαγιαννόπουλος | SECTION=2 (Ε–Λ)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Ηλ. Γλύτσης | SECTION=3 (Μ–Π)
+SEM=5 | FLOW=CORE | COURSE=Ηλεκτρομαγνητικά Πεδία Β | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. αιθ. 007 | TYPE=Lecture | STAFF=Γ. Φικιώρης; Ι. Ρουμελιώτης | SECTION=4 (Ρ–Ω)
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στις Τηλεπικοινωνίες | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Π. Κωττής; Δ. Αποστολόπουλος; Αθ. Παναγόπουλος | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στις Τηλεπικοινωνίες | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αιθ. 001 | TYPE=Lecture | STAFF=Π. Κωττής; Δ. Αποστολόπουλος; Αθ. Παναγόπουλος | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στις Τηλεπικοινωνίες | DAY=Παρασκευή | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Π. Κωττής; Δ. Αποστολόπουλος; Αθ. Παναγόπουλος | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στις Τηλεπικοινωνίες | DAY=Παρασκευή | START=10:45 | END=12:30 | ROOM=Ηλ. Αιθ. 001 | TYPE=Lecture | STAFF=Π. Κωττής; Δ. Αποστολόπουλος; Αθ. Παναγόπουλος | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στον Αυτόματο Έλεγχο | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=ΓΕ Αμφ. 2 | TYPE=Lecture | STAFF=Χαρ. Ψυλλάκης; Ι. Κορδώνης | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στον Αυτόματο Έλεγχο | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Χαρ. Ψυλλάκης; Ι. Κορδώνης | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στον Αυτόματο Έλεγχο | DAY=Πέμπτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Χαρ. Ψυλλάκης; Ι. Κορδώνης | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στον Αυτόματο Έλεγχο | DAY=Πέμπτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Χαρ. Ψυλλάκης; Ι. Κορδώνης | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Βιομηχανική Ηλεκτρονική | DAY=Τρίτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Στ. Παπαθανασίου; Αντ. Αντωνόπουλος; Αρ. Ευ. Δημέας | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Βιομηχανική Ηλεκτρονική | DAY=Τρίτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Στ. Παπαθανασίου; Αντ. Αντωνόπουλος; Αρ. Ευ. Δημέας | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Βιομηχανική Ηλεκτρονική | DAY=Τετάρτη | START=10:45 | END=19:00 | ROOM=Π. Ηλ. Εργ. 1.2.20 | TYPE=Lab | STAFF=Στ. Παπαθανασίου; Αντ. Αντωνόπουλος; Αρ. Ευ. Δημέας; Π. Ροβολής | GROUPS=Yes
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Τρίτη | START=10:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=UNKNOWN | GROUPS=Yes
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. Αιθ. 001 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=3
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Τετάρτη | START=17:15 | END=19:00 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=UNKNOWN
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αιθ. 001 | TYPE=Lecture | STAFF=UNKNOWN | SECTION=3
+SEM=5 | FLOW=CORE | COURSE=Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ) | DAY=Παρασκευή | START=17:15 | END=19:00 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=UNKNOWN
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Π. Τσανάκας; Μ. Κόνιαρης | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Νεκτ. Κοζύρης; Κ. Νίκας | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Δ. Πνευματικάτος; Κ. Νίκας | SECTION=3
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Π. Τσανάκας; Μ. Κόνιαρης | SECTION=1
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Νεκτ. Κοζύρης; Κ. Νίκας | SECTION=2
+SEM=5 | FLOW=CORE | COURSE=Αρχιτεκτονική Υπολογιστών | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Δ. Πνευματικάτος; Κ. Νίκας | SECTION=3
 
-ΜΑΘΗΜΑ: Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής)
-ΤΜΗΜΑΤΑ: 3
+SEM=7 | FLOW=CORE | COURSE=Ηλεκτρολογικό Σχέδιο | DAY=Τρίτη | START=12:45 | END=15:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Ι. Γκόνος | SECTION=1 (Α–Λ)
+SEM=7 | FLOW=CORE | COURSE=Ηλεκτρολογικό Σχέδιο | DAY=Τρίτη | START=12:45 | END=15:30 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Ευ. Μαρινάκης | SECTION=2 (Μ–Π)
+SEM=7 | FLOW=CORE | COURSE=Ηλεκτρολογικό Σχέδιο | DAY=Τρίτη | START=12:45 | END=15:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Αικ. Πολυκράτη | SECTION=3 (Ρ–Ω)
+SEM=7 | FLOW=CORE | COURSE=Ηλεκτρολογικό Σχέδιο | DAY=Παρασκευή | START=08:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ι. Γκόνος; Ευ. Μαρινάκης; Αικ. Πολυκράτη | GROUPS=Yes
+SEM=7 | FLOW=CORE | COURSE=Μηχανική Μάθηση | DAY=Δευτέρα | START=08:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αθ. Βουλόδημος; Αθ. Ροντογιάννης; Παρ. Τζούβελη
+SEM=7 | FLOW=CORE | COURSE=Μηχανική Μάθηση | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αθ. Βουλόδημος; Αθ. Ροντογιάννης; Παρ. Τζούβελη
+SEM=7 | FLOW=CORE | COURSE=Μηχανική Μάθηση | DAY=Πέμπτη | START=12:45 | END=15:30 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Αθ. Ροντογιάννης; Παρ. Τζούβελη
+SEM=7 | FLOW=Υ | COURSE=Αλληλεπίδραση Ανθρώπου–Υπολογιστή | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Π. Τσανάκας; Γ. Αλεξανδρίδης; Γ. Σιόλας; Μ. Κόνιαρης
+SEM=7 | FLOW=Υ | COURSE=Αλληλεπίδραση Ανθρώπου–Υπολογιστή | DAY=Τρίτη | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Π. Τσανάκας; Γ. Αλεξανδρίδης; Γ. Σιόλας; Μ. Κόνιαρης
+SEM=7 | FLOW=Υ | COURSE=Αλληλεπίδραση Ανθρώπου–Υπολογιστή | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Π. Τσανάκας; Γ. Αλεξανδρίδης; Γ. Σιόλας; Μ. Κόνιαρης
+SEM=7 | FLOW=Υ | COURSE=Εργαστήριο Μικροϋπολογιστών | DAY=Πέμπτη | START=11:45 | END=12:30 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Δ. Σούντρης; Κ. Πεκμεστζή; Σ. Ξύδης; Σ. Κοκόσης
+SEM=7 | FLOW=Υ | COURSE=Εργαστήριο Μικροϋπολογιστών | DAY=Παρασκευή | START=08:45 | END=17:00 | ROOM=Ηλ. Εργ. Β.1.20 | TYPE=Lab | STAFF=Δ. Σούντρης; Κ. Πεκμεστζή; Σ. Ξύδης; Σ. Κοκόσης | GROUPS=Yes
+SEM=7 | FLOW=Υ | COURSE=Εργαστήριο Λειτουργικών Συστημάτων | DAY=Πέμπτη | START=10:45 | END=17:00 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Νεκτ. Κοζύρης; Γ. Γκούμας; Κ. Νίκας
+SEM=7 | FLOW=Υ | COURSE=Εργαστήριο Λειτουργικών Συστημάτων | DAY=Πέμπτη | START=13:45 | END=17:00 | ROOM=Αμφ. Πλ. | TYPE=Lecture | STAFF=Νεκτ. Κοζύρης; Γ. Γκούμας; Κ. Νίκας
+SEM=7 | FLOW=Υ | COURSE=Τεχνολογία Πολυμέσων | DAY=Τετάρτη | START=11:45 | END=13:30 | ROOM=Ηλ. Αιθ. 008 | TYPE=Lecture | STAFF=Εμμ. Βαρβαρίγος
+SEM=7 | FLOW=Υ | COURSE=Τεχνολογία Πολυμέσων | DAY=Τετάρτη | START=13:45 | END=14:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Εμμ. Βαρβαρίγος
+SEM=7 | FLOW=Λ | COURSE=Αλγόριθμοι & Πολυπλοκότητα | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Δ. Φωτάκης; Θ. Σούλιου
+SEM=7 | FLOW=Λ | COURSE=Αλγόριθμοι & Πολυπλοκότητα | DAY=Πέμπτη | START=17:15 | END=19:00 | ROOM=Ηλ. Αμφ. 1 | TYPE=Lecture | STAFF=Δ. Φωτάκης; Θ. Σούλιου
+SEM=7 | FLOW=Λ | COURSE=Αλγόριθμοι & Πολυπλοκότητα | DAY=Πέμπτη | START=17:15 | END=19:00 | ROOM=Π. Ηλ. Εργ. 1.1.30 | TYPE=Lab | STAFF=Δ. Φωτάκης; Θ. Σούλιου
+SEM=7 | FLOW=Λ | COURSE=Τεχνολογία Λογισμικού | DAY=Τρίτη | START=18:15 | END=20:00 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Β. Βεσκούκης
+SEM=7 | FLOW=Λ | COURSE=Τεχνολογία Λογισμικού | DAY=Τρίτη | START=18:15 | END=20:00 | ROOM=Π. Ηλ. Εργ. 1.1.25 | TYPE=Lab | STAFF=Β. Βεσκούκης
+SEM=7 | FLOW=Λ | COURSE=Τεχνολογία Λογισμικού | DAY=Τετάρτη | START=18:15 | END=20:00 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Β. Βεσκούκης
+SEM=7 | FLOW=Η | COURSE=Ηλεκτρονική ΙΙΙ | DAY=Τρίτη | START=17:15 | END=19:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Π.-Π. Σωτηριάδης; Ν. Βουδούκης
+SEM=7 | FLOW=Η | COURSE=Ηλεκτρονική ΙΙΙ | DAY=Πέμπτη | START=15:15 | END=16:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Π.-Π. Σωτηριάδης; Ν. Βουδούκης
+SEM=7 | FLOW=Η | COURSE=Εισαγωγή στη Σχεδίαση Συστημάτων VLSI | DAY=Τρίτη | START=08:45 | END=12:30 | ROOM=Ηλ. Εργ. Β.1.20 (αιθ. 02) | TYPE=Lab | STAFF=Δ. Σούντρης; Κ. Πεκμεστζή; Γ. Παναγόπουλος; Σ. Κοκόσης | GROUPS=Yes
+SEM=7 | FLOW=Η | COURSE=Εισαγωγή στη Σχεδίαση Συστημάτων VLSI | DAY=Πέμπτη | START=16:15 | END=18:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Δ. Σούντρης; Κ. Πεκμεστζή; Γ. Παναγόπουλος; Σ. Κοκόσης
+SEM=7 | FLOW=Η | COURSE=Μικροηλεκτρονική & Τεχνικές Συσκευασίας | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=Ηλ. αίθ. 013 | TYPE=Lecture | STAFF=Εμμ. Χουρδάκης
+SEM=7 | FLOW=Η | COURSE=Μικροηλεκτρονική & Τεχνικές Συσκευασίας | DAY=UNKNOWN | START=10:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Εμμ. Χουρδάκης
+SEM=7 | FLOW=Δ | COURSE=Δίκτυα Υπολογιστών | DAY=Δευτέρα | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Σ. Παπαβασιλείου; Ε. Στάη; Ευστ. Συκάς; Κ. Σακκά; Ευ. Αδαμοπούλου
+SEM=7 | FLOW=Δ | COURSE=Δίκτυα Υπολογιστών | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Σ. Παπαβασιλείου; Ε. Στάη; Ευστ. Συκάς; Κ. Σακκά; Ευ. Αδαμοπούλου
+SEM=7 | FLOW=Δ | COURSE=Δίκτυα Υπολογιστών | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Σ. Παπαβασιλείου; Ε. Στάη; Ευστ. Συκάς; Κ. Σακκά; Ευ. Αδαμοπούλου
+SEM=7 | FLOW=Δ | COURSE=Δίκτυα Υπολογιστών | DAY=Πέμπτη | START=10:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Σ. Παπαβασιλείου; Ε. Στάη; Ευστ. Συκάς; Κ. Σακκά; Ευ. Αδαμοπούλου
+SEM=7 | FLOW=Δ | COURSE=Τηλεφωνία IP | DAY=N/A | START=N/A | END=N/A | ROOM=N/A | TYPE=INFO | STAFF=N/A | STATUS=Not offered this academic year
+SEM=7 | FLOW=Τ | COURSE=Κεραίες | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=Π. Ηλ. Εργ. 3.1.2 | TYPE=Lab | STAFF=Χρ. Καψάλης; Κ. Βαλαγιαννόπουλος; Γ. Φικιώρης; Ν. Μωραΐτης
+SEM=7 | FLOW=Τ | COURSE=Κεραίες | DAY=Παρασκευή | START=09:45 | END=12:30 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Χρ. Καψάλης; Κ. Βαλαγιαννόπουλος; Γ. Φικιώρης; Ν. Μωραΐτης
+SEM=7 | FLOW=Τ | COURSE=Διάδοση σε Ιονισμένα Μέσα | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Χρ. Τσιρώνης; Ι. Κομίνης
+SEM=7 | FLOW=Τ | COURSE=Διάδοση σε Ιονισμένα Μέσα | DAY=Παρασκευή | START=15:15 | END=17:00 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Χρ. Τσιρώνης; Ι. Κομίνης
+SEM=7 | FLOW=Τ | COURSE=Φωτονική Τεχνολογία στις Τηλεπικοινωνίες | DAY=Δευτέρα | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 005 | TYPE=Lecture | STAFF=Ηρ. Αβραμόπουλος; Δ. Αποστολόπουλος
+SEM=7 | FLOW=Τ | COURSE=Φωτονική Τεχνολογία στις Τηλεπικοινωνίες | DAY=Τρίτη | START=16:00 | END=17:00 | ROOM=LAB-ARRANGEMENT | TYPE=Lab | STAFF=Ηρ. Αβραμόπουλος; Δ. Αποστολόπουλος | NOTE=by arrangement with instructor
+SEM=7 | FLOW=Τ | COURSE=Υπολογιστικές Τεχνικές για Συστήματα Μετάδοσης Πληροφορίας | DAY=Πέμπτη | START=09:45 | END=12:30 | ROOM=Π. Ηλ. Εργ. 0.1.2 | TYPE=Lab | STAFF=Δ. Κακλαμάνη; Ι. Μπαρτσιώκας
+SEM=7 | FLOW=Σ | COURSE=Προχωρημένες Τεχνικές Συστημάτων Αυτομάτου Ελέγχου | DAY=Τετάρτη | START=11:45 | END=14:30 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Χαρ. Ψυλλάκης
+SEM=7 | FLOW=Σ | COURSE=Προχωρημένες Τεχνικές Συστημάτων Αυτομάτου Ελέγχου | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=LAB-ARRANGEMENT | TYPE=Lab | STAFF=Χαρ. Ψυλλάκης | NOTE=by arrangement with instructor
+SEM=7 | FLOW=Σ | COURSE=Ρομποτική Ι: Ανάλυση – Έλεγχος (Εργαστήριο) | DAY=Τρίτη | START=16:15 | END=19:00 | ROOM=Κτ. Β. ΓΕ 2ος όρ. | TYPE=Lab | STAFF=Κ. Τζαφέστας | GROUPS=Yes
+SEM=7 | FLOW=Σ | COURSE=Ρομποτική Ι: Ανάλυση – Έλεγχος (Εργαστήριο) | DAY=Πέμπτη | START=08:45 | END=11:30 | ROOM=Ηλ. αίθ. 003 | TYPE=Lecture | STAFF=Κ. Τζαφέστας
+SEM=7 | FLOW=Σ | COURSE=Ρομποτική Ι: Ανάλυση – Έλεγχος (Εργαστήριο) | DAY=Πέμπτη | START=16:15 | END=19:00 | ROOM=Κτ. Β. ΓΕ 2ος όρ. | TYPE=Lab | STAFF=Κ. Τζαφέστας | GROUPS=Yes
+SEM=7 | FLOW=Ζ | COURSE=Παραγωγή Υψηλών Τάσεων | DAY=Πέμπτη | START=10:45 | END=14:30 | ROOM=Ηλ. αίθ. 001 | TYPE=Lecture | STAFF=Ι. Γκόνος; Χ. Χριστοδούλου; Ν. Ηλία; Γ. Παντερής
+SEM=7 | FLOW=Ζ | COURSE=Παραγωγή Υψηλών Τάσεων | DAY=Πέμπτη | START=14:00 | END=20:00 | ROOM=Π. Ηλ. Εργ. 1.2.16 | TYPE=Lab | STAFF=Ι. Γκόνος; Χ. Χριστοδούλου; Ν. Ηλία; Γ. Παντερής | GROUPS=Yes
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρικές Μηχανές ΙΙ | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης; Π. Ροβολής
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρικές Μηχανές ΙΙ | DAY=Τρίτη | START=15:45 | END=18:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης; Π. Ροβολής
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρικές Μηχανές ΙΙ | DAY=Παρασκευή | START=11:45 | END=14:30 | ROOM=Π. Ηλ. Εργ. 1.2.20 | TYPE=Lab | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης; Π. Ροβολής
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρικές Μηχανές ΙΙ | DAY=Παρασκευή | START=11:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης; Π. Ροβολής
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρονική Ισχύος ΙΙ | DAY=Δευτέρα | START=17:15 | END=20:00 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Αντ. Αντωνόπουλος
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρονική Ισχύος ΙΙ | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=Π. Ηλ. Εργ. 1.2.20 | TYPE=Lab | STAFF=Αντ. Αντωνόπουλος
+SEM=7 | FLOW=Ζ | COURSE=Ηλεκτρομονωτικά Υλικά | DAY=N/A | START=N/A | END=N/A | ROOM=N/A | TYPE=INFO | STAFF=N/A | STATUS=Not offered this academic year
+SEM=7 | FLOW=Ε | COURSE=Ανάλυση ΣΗΕ (Μόνιμη Κατάσταση Λειτουργίας) | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ν. Χατζηαργυρίου; Γ. Κορρές; Αρ.-Ευ. Δημέας; Ν. Κιμουλάκης
+SEM=7 | FLOW=Ε | COURSE=Ανάλυση ΣΗΕ (Μόνιμη Κατάσταση Λειτουργίας) | DAY=Δευτέρα | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Ν. Χατζηαργυρίου; Γ. Κορρές; Αρ.-Ευ. Δημέας; Ν. Κιμουλάκης
+SEM=7 | FLOW=Ε | COURSE=Ανάλυση ΣΗΕ (Μόνιμη Κατάσταση Λειτουργίας) | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Ν. Χατζηαργυρίου; Γ. Κορρές; Αρ.-Ευ. Δημέας; Ν. Κιμουλάκης
+SEM=7 | FLOW=Ε | COURSE=Ανάλυση ΣΗΕ (Μόνιμη Κατάσταση Λειτουργίας) | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ν. Χατζηαργυρίου; Γ. Κορρές; Αρ.-Ευ. Δημέας; Ν. Κιμουλάκης
+SEM=7 | FLOW=Ε | COURSE=Ευέλικτα Συστήματα Μεταφοράς | DAY=UNKNOWN | START=11:45 | END=14:30 | ROOM=Ηλ. αίθ. 005 | TYPE=Lecture | STAFF=Π. Γεωργιλάκης
+SEM=7 | FLOW=Ο | COURSE=Συστήματα Αποφάσεων | DAY=Δευτέρα | START=17:15 | END=20:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Ι. Ψαρράς; Ευ. Σπηλιώτης; Χρ. Δούκας; Ι. Μακαρούνη; Μ. Φλουρή
+SEM=7 | FLOW=Ο | COURSE=Συστήματα Αποφάσεων | DAY=Τρίτη | START=17:15 | END=19:00 | ROOM=LAB-GROUPS | TYPE=Lab | STAFF=Ι. Ψαρράς; Ευ. Σπηλιώτης; Χρ. Δούκας; Ι. Μακαρούνη; Μ. Φλουρή | GROUPS=Yes
+SEM=7 | FLOW=Ο | COURSE=Μοντέλα Μαθηματικού Προγραμματισμού | DAY=UNKNOWN | START=14:45 | END=18:30 | ROOM=Ηλ. Αιθ. 004 | TYPE=Lecture | STAFF=Αντ. Παπαβασιλείου
+SEM=7 | FLOW=Ο | COURSE=Διοίκηση Παραγωγής & Συστημάτων Υπηρεσιών | DAY=UNKNOWN | START=08:45 | END=11:30 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Δ. Ασκούνης; Δ. Πανόπουλος
+SEM=7 | FLOW=Ι | COURSE=Μετρήσεις & Έλεγχοι στη Βιοϊατρική Τεχνολογία | DAY=UNKNOWN | START=08:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Γ. Ματσόπουλος; Κ. Πολιτόπουλος; Ελ. Αλεξανδράτου; Ουρ. Πετροπούλου | GROUPS=Yes
+SEM=7 | FLOW=Ι | COURSE=Μετρήσεις & Έλεγχοι στη Βιοϊατρική Τεχνολογία | DAY=UNKNOWN | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 002 | TYPE=Lecture | STAFF=Γ. Ματσόπουλος; Κ. Πολιτόπουλος; Ελ. Αλεξανδράτου; Ουρ. Πετροπούλου
+SEM=7 | FLOW=Ι | COURSE=Βιοϊατρική Οργανολογία & Τεχνικές | DAY=UNKNOWN | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Κ. Πολιτόπουλος; Ελ. Αλεξανδράτου
+SEM=7 | FLOW=Ι | COURSE=Επεξεργασία & Ανάλυση Ιατρικών Σημάτων | DAY=UNKNOWN | START=17:15 | END=20:00 | ROOM=Ηλ. Αμφ. 4 | TYPE=Lecture | STAFF=Γ. Ματσόπουλος; Ουρ. Πετροπούλου
+SEM=7 | FLOW=Φ | COURSE=Οπτοηλεκτρονική (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=ΣΕΜΦΕ αιθ. 106 | TYPE=Lecture | STAFF=Ι. Ζεργιώτη
+SEM=7 | FLOW=Φ | COURSE=Οπτοηλεκτρονική (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=ΣΕΜΦΕ αιθ. 107 | TYPE=Lecture | STAFF=Ι. Ζεργιώτη
+SEM=7 | FLOW=Φ | COURSE=Οπτοηλεκτρονική (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=17:00 | END=19:00 | ROOM=Εργ. Κτ. Β’ | TYPE=Lab | STAFF=Ι. Ζεργιώτη
+SEM=7 | FLOW=Φ | COURSE=Κβαντομηχανική ΙΙ (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=Αμφ. Φυσ. | TYPE=Lecture | STAFF=Λ. Τσέτσερης
+SEM=7 | FLOW=Φ | COURSE=Κβαντομηχανική ΙΙ (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=Αμφ. Φυσ. | TYPE=Lecture | STAFF=Λ. Τσέτσερης
+SEM=7 | FLOW=Φ | COURSE=Κβαντομηχανική ΙΙ (Ασκήσεις) | DAY=UNKNOWN | START=08:45 | END=10:30 | ROOM=Αμφ. 2 | TYPE=Exercise | STAFF=Λ. Τσέτσερης
+SEM=7 | FLOW=Φ | COURSE=Μη-γραμμική Δυναμική Συστημάτων και Ταλαντώσεις (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=12:45 | END=15:30 | ROOM=ΣΕΜΦΕ αιθ. 001 | TYPE=Lecture | STAFF=Ι. Κομίνης
+SEM=7 | FLOW=Φ | COURSE=Πυρηνική Φυσική & Στοιχειώδη Σωματίδια | DAY=UNKNOWN | START=15:15 | END=17:00 | ROOM=Ηλ. αίθ. 004 | TYPE=Lecture | STAFF=Ε. Γαζής; Θ. Αλεξόπουλος
+SEM=7 | FLOW=Φ | COURSE=Πυρηνική Φυσική & Στοιχειώδη Σωματίδια | DAY=UNKNOWN | START=15:15 | END=17:00 | ROOM=Ηλ. αίθ. 004 | TYPE=Lecture | STAFF=Ε. Γαζής; Θ. Αλεξόπουλος
+SEM=7 | FLOW=Μ | COURSE=Άλγεβρα και Εφαρμογές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Χρ. Βασιλακοπούλου
+SEM=7 | FLOW=Μ | COURSE=Άλγεβρα και Εφαρμογές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=10:45 | END=12:30 | ROOM=ΓΕ Αμφ. 2 | TYPE=Lecture | STAFF=Χρ. Βασιλακοπούλου
+SEM=7 | FLOW=Μ | COURSE=Θεωρία Μέτρου και Εφαρμογές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=12:45 | END=14:30 | ROOM=ΣΕΜΦΕ αιθ. 106 | TYPE=Lecture | STAFF=Α. Γιαννόπουλος
+SEM=7 | FLOW=Μ | COURSE=Θεωρία Μέτρου και Εφαρμογές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=UNKNOWN | START=12:45 | END=14:30 | ROOM=ΣΕΜΦΕ αιθ. 105 | TYPE=Lecture | STAFF=Α. Γιαννόπουλος
 
-ΩΡΕΣ/ΑΙΘΟΥΣΕΣ:
+SEM=9 | FLOW=Υ | COURSE=Συστήματα Παράλληλης Επεξεργασίας | DAY=Τρίτη | START=12:45 | END=15:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Γ. Γκούμας; Νεκτ. Κοζύρης; Δ. Πνευματικάτος; Κ. Νίκας
+SEM=9 | FLOW=Υ | COURSE=Κατανεμημένα Συστήματα | DAY=Πέμπτη | START=15:15 | END=18:00 | ROOM=Ηλ. Αμφ. 2 | TYPE=Lecture | STAFF=Νεκτ. Κοζύρης; Κ. Νίκας
+SEM=9 | FLOW=Υ | COURSE=Σχεδιασμός Ενσωματωμένων Συστημάτων | DAY=Παρασκευή | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Δ. Σούντρης; Σ. Ξύδης; Σ. Κοκόσης
+SEM=9 | FLOW=Λ | COURSE=Προχωρημένα Θέματα Βάσεων Δεδομένων | DAY=Δευτέρα | START=10:45 | END=13:30 | ROOM=Ηλ. αίθ. 002 | TYPE=Lecture | STAFF=Δ. Τσουμάκος
+SEM=9 | FLOW=Λ | COURSE=Γλώσσες Προγραμματισμού ΙΙ | DAY=Παρασκευή | START=11:45 | END=14:30 | ROOM=Ηλ. αίθ. 008 | TYPE=Lecture | STAFF=Ζ. Παρασκευοπούλου
+SEM=9 | FLOW=Λ | COURSE=Κρυπτογραφία | DAY=Τρίτη | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Ν. Λεονάρδος
+SEM=9 | FLOW=Λ | COURSE=Κρυπτογραφία | DAY=Παρασκευή | START=18:15 | END=20:00 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Ν. Λεονάρδος
+SEM=9 | FLOW=Λ | COURSE=Προηγμένα Θέματα Τεχνητής Νοημοσύνης | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=Ηλ. Αμφ. 3 | TYPE=Lecture | STAFF=Αθ. Βουλόδημος; Π. Τζούβελη
+SEM=9 | FLOW=Λ | COURSE=Προηγμένα Θέματα Τεχνητής Νοημοσύνης | DAY=Τρίτη | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αθ. Βουλόδημος; Π. Τζούβελη
+SEM=9 | FLOW=Λ | COURSE=Ανάλυση & Σχεδιασμός Πληροφοριακών Συστημάτων | DAY=Πέμπτη | START=10:45 | END=13:30 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Δ. Τσουμάκος
+SEM=9 | FLOW=Η | COURSE=Φυσική Τεχνολογία & Χρήσεις των Φωτοβολταϊκών | DAY=Τρίτη | START=13:45 | END=16:30 | ROOM=Ηλ. αίθ. 005 | TYPE=Lecture | STAFF=Π. Φράγκος; Ηρ. Αβραμόπουλος; Θ. Αργυρόπουλος; Ι. Πουλόπουλος
+SEM=9 | FLOW=Η | COURSE=Φυσική Τεχνολογία & Χρήσεις των Φωτοβολταϊκών | DAY=Πέμπτη | START=16:15 | END=17:00 | ROOM=Π. Ηλ. Εργ. 3.2.11 | TYPE=Lab | STAFF=Π. Φράγκος; Ηρ. Αβραμόπουλος; Θ. Αργυρόπουλος; Ι. Πουλόπουλος
+SEM=9 | FLOW=Η | COURSE=Μικροσυστήματα και Νανοτεχνολογία (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Τετάρτη | START=15:15 | END=17:00 | ROOM=ΣΕΜΦΕ αιθ. 101 | TYPE=Lecture | STAFF=Δ. Τσουκαλάς
+SEM=9 | FLOW=Η | COURSE=Μικροσυστήματα και Νανοτεχνολογία (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=ΣΕΜΦΕ αιθ. 101 | TYPE=Lecture | STAFF=Δ. Τσουκαλάς
+SEM=9 | FLOW=Η | COURSE=Υλικά και Διατάξεις Προηγμένης Τεχνολογίας | DAY=Τρίτη | START=09:45 | END=12:30 | ROOM=Ηλ. αίθ. 013 | TYPE=Lecture | STAFF=Εμμ. Χουρδάκης
+SEM=9 | FLOW=Η | COURSE=Τηλεπικοινωνιακή Ηλεκτρονική | DAY=Δευτέρα | START=12:45 | END=15:30 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Δ. Κακλαμάνη; Ι. Παπανάνος; Ν. Ουζούνογλου; Ξέν. Παπαδομιχελάκη; Ι. Μπαρτσιώκας
+SEM=9 | FLOW=Η | COURSE=Τηλεπικοινωνιακή Ηλεκτρονική | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Δ. Κακλαμάνη; Ι. Παπανάνος; Ν. Ουζούνογλου; Ξέν. Παπαδομιχελάκη; Ι. Μπαρτσιώκας
+SEM=9 | FLOW=Η | COURSE=Μαγνητικά Υλικά και Εφαρμογές | DAY=Δευτέρα | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 013 | TYPE=Lecture | STAFF=Γ. Μπελεσιώτης
+SEM=9 | FLOW=Η | COURSE=Μαγνητικά Υλικά και Εφαρμογές | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=Εργ. Αισθητήρων | TYPE=Lab | STAFF=Γ. Μπελεσιώτης
+SEM=9 | FLOW=Δ | COURSE=Θεωρία Πληροφορίας | DAY=Τετάρτη | START=18:00 | END=20:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Π. Στεφανέας
+SEM=9 | FLOW=Δ | COURSE=Διαχείριση Δικτύων – Ευφυή Δίκτυα | DAY=Δευτέρα | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 013 | TYPE=Lecture | STAFF=Β. Μάγκλαρης; Μ. Γραμματικού
+SEM=9 | FLOW=Δ | COURSE=Διαχείριση Δικτύων – Ευφυή Δίκτυα | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Β. Μάγκλαρης; Μ. Γραμματικού
+SEM=9 | FLOW=Δ | COURSE=Ανάλυση Κοινωνικών Δικτύων | DAY=Τετάρτη | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Σύμ. Παπαβασιλείου; Ε. Στάη; Ειρ. Κοιλανιώτη; Κων. Σακκά
+SEM=9 | FLOW=Δ | COURSE=Ανάλυση Κοινωνικών Δικτύων | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Σύμ. Παπαβασιλείου; Ε. Στάη; Ειρ. Κοιλανιώτη; Κων. Σακκά
+SEM=9 | FLOW=Δ | COURSE=Ανάλυση Κοινωνικών Δικτύων | DAY=Παρασκευή | START=08:45 | END=10:30 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Σύμ. Παπαβασιλείου; Ε. Στάη; Ειρ. Κοιλανιώτη; Κων. Σακκά
+SEM=9 | FLOW=Δ | COURSE=Οπτικά Δίκτυα Επικοινωνίας | DAY=Πέμπτη | START=09:45 | END=12:30 | ROOM=Ηλ. αίθ. 008 | TYPE=Lecture | STAFF=Ηρ. Αβραμόπουλος; Δημ. Αποστολόπουλος; Εμμ. Βαρβαρίγος
+SEM=9 | FLOW=Τ | COURSE=Δίκτυα Ευρείας Ζώνης | DAY=Τετάρτη | START=10:45 | END=13:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Ι. Βενιέρης; Ι. Μπαρτσιώκας
+SEM=9 | FLOW=Τ | COURSE=Συστήματα Ραντάρ & Τηλεπισκόπηση | DAY=Πέμπτη | START=12:45 | END=15:30 | ROOM=Ηλ. αίθ. 008 | TYPE=Lecture | STAFF=Π. Φράγκος; Ν. Μωραΐτης
+SEM=9 | FLOW=Τ | COURSE=Δορυφορικές Επικοινωνίες | DAY=Τετάρτη | START=09:45 | END=12:30 | ROOM=Ηλ. αίθ. 008 | TYPE=Lecture | STAFF=Χρ. Καψάλης; Αθ. Παναγόπουλος
+SEM=9 | FLOW=Τ | COURSE=Τεχνολογίες Κινητού Υπολογισμού με Μηχανική Μάθηση | DAY=Τετάρτη | START=11:45 | END=14:30 | ROOM=Ηλ. αίθ. 007 | TYPE=Lecture | STAFF=Ι. Βενιέρης; Εμμ. Βαρβαρίγος; Δ. Κακλαμάνη; Αθ. Παναγόπουλος; Ι. Μπαρτσιώκας
+SEM=9 | FLOW=Τ | COURSE=Προηγμένες Εφαρμογές Ηλεκτρομαγνητικής Θεωρίας | DAY=Πέμπτη | START=15:15 | END=18:00 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Κ. Βαλαγιαννόπουλος
+SEM=9 | FLOW=Τ | COURSE=Συστήματα Κινητών Τηλεπικοινωνιών | DAY=Τετάρτη | START=12:45 | END=15:30 | ROOM=Ηλ. αίθ. 008 | TYPE=Lecture | STAFF=Αθ. Παναγόπουλος
+SEM=9 | FLOW=Σ | COURSE=Νευροασαφής Έλεγχος και Εφαρμογές | DAY=Παρασκευή | START=11:45 | END=14:30 | ROOM=Ηλ. αίθ. 002 | TYPE=Lecture | STAFF=Ι. Κορδώνης
+SEM=9 | FLOW=Σ | COURSE=Αναγνώριση Προτύπων | DAY=Τρίτη | START=10:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αλ. Ποταμιάνος
+SEM=9 | FLOW=Σ | COURSE=Αναγνώριση Προτύπων | DAY=Πέμπτη | START=08:45 | END=12:30 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Αλ. Ποταμιάνος
+SEM=9 | FLOW=Ζ | COURSE=Προστασία Ηλεκτρικών Εγκαταστάσεων από Υπερτάσεις | DAY=Πέμπτη | START=10:45 | END=14:30 | ROOM=Π. Ηλ. Εργ. 2.2.6 | TYPE=Lab | STAFF=Ι. Γκόνος; Χρ. Χριστοδούλου; Ν. Ηλία; Γ. Παντερής
+SEM=9 | FLOW=Ζ | COURSE=Προστασία Ηλεκτρικών Εγκαταστάσεων από Υπερτάσεις | DAY=Πέμπτη | START=17:15 | END=19:00 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Ι. Γκόνος; Χρ. Χριστοδούλου; Ν. Ηλία; Γ. Παντερής
+SEM=9 | FLOW=Ζ | COURSE=Ποιοτικός Έλεγχος Εξοπλισμού Βιομηχανικών Εγκαταστάσεων & Υλικών | DAY=Δευτέρα | START=08:45 | END=10:30 | ROOM=Ηλ. αίθ. 005 | TYPE=Lecture | STAFF=Ι. Γκόνος; Δ. Ασκούνης; Ι. Μακαρούνη
+SEM=9 | FLOW=Ζ | COURSE=Ποιοτικός Έλεγχος Εξοπλισμού Βιομηχανικών Εγκαταστάσεων & Υλικών | DAY=Δευτέρα | START=10:45 | END=11:30 | ROOM=Π. Ηλ. Εργ. 2.2.2 | TYPE=Lab | STAFF=Ι. Γκόνος; Δ. Ασκούνης; Ι. Μακαρούνη
+SEM=9 | FLOW=Ζ | COURSE=Κατασκευή Ηλεκτρικών Μηχανών | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης
+SEM=9 | FLOW=Ζ | COURSE=Κατασκευή Ηλεκτρικών Μηχανών | DAY=Πέμπτη | START=14:30 | END=16:15 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Αντ. Κλαδάς; Αθ. Σαρηγιαννίδης
+SEM=9 | FLOW=Ε | COURSE=Αυτόματος Έλεγχος και Ευστάθεια ΣΗΕ | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Β. Νικολαΐδης; Γ. Τσουράκης; Ν. Κιμουλάκης
+SEM=9 | FLOW=Ε | COURSE=Αυτόματος Έλεγχος και Ευστάθεια ΣΗΕ | DAY=Πέμπτη | START=08:45 | END=10:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Β. Νικολαΐδης; Γ. Τσουράκης; Ν. Κιμουλάκης
+SEM=9 | FLOW=Ε | COURSE=Αυτόματος Έλεγχος και Ευστάθεια ΣΗΕ | DAY=Πέμπτη | START=UNKNOWN | END=UNKNOWN | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Β. Νικολαΐδης; Γ. Τσουράκης; Ν. Κιμουλάκης
+SEM=9 | FLOW=Ε | COURSE=Προστασία Συστημάτων Ηλεκτρικής Ενέργειας | DAY=Τρίτη | START=10:45 | END=13:30 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Γ. Κορρές; Β. Νικολαΐδης
+SEM=9 | FLOW=Ε | COURSE=Προστασία Συστημάτων Ηλεκτρικής Ενέργειας | DAY=Τρίτη | START=13:45 | END=14:30 | ROOM=Π. Ηλ. Εργ. 2.2.7 | TYPE=Lab | STAFF=Γ. Κορρές; Β. Νικολαΐδης
+SEM=9 | FLOW=Ε | COURSE=Ανανεώσιμες Πηγές Ενέργειας | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Στ. Παπαθανασίου
+SEM=9 | FLOW=Ε | COURSE=Ανανεώσιμες Πηγές Ενέργειας | DAY=Πέμπτη | START=16:15 | END=18:00 | ROOM=Ηλ. Αμφ. 5 | TYPE=Lecture | STAFF=Στ. Παπαθανασίου
+SEM=9 | FLOW=Ε | COURSE=Οικονομική και Αξιόπιστη Λειτουργία ΣΗΕ | DAY=Δευτέρα | START=10:45 | END=14:30 | ROOM=Ηλ. αίθ. 003 | TYPE=Lecture | STAFF=Αντ. Παπαβασιλείου
+SEM=9 | FLOW=Ε | COURSE=Διαχείριση Ενέργειας & Περιβαλλοντική Πολιτική | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Ι. Ψαρράς; Ευ. Σπηλιώτης; Χρυστ. Δούκας; Ευ. Μαρινάκης
+SEM=9 | FLOW=Ε | COURSE=Διαχείριση Ενέργειας & Περιβαλλοντική Πολιτική | DAY=Παρασκευή | START=12:45 | END=14:30 | ROOM=Ηλ. αίθ. 009 | TYPE=Lecture | STAFF=Ι. Ψαρράς; Ευ. Σπηλιώτης; Χρυστ. Δούκας; Ευ. Μαρινάκης
+SEM=9 | FLOW=Ε | COURSE=Διαχείριση Ενέργειας & Περιβαλλοντική Πολιτική | DAY=Παρασκευή | START=UNKNOWN | END=UNKNOWN | ROOM=Π. Ηλ. Εργ. | TYPE=Lab | STAFF=Ι. Ψαρράς; Ευ. Σπηλιώτης; Χρυστ. Δούκας; Ευ. Μαρινάκης
+SEM=9 | FLOW=Ο | COURSE=Παίγνια Αποφάσεων | DAY=Πέμπτη | START=12:45 | END=16:30 | ROOM=Ηλ. Αιθ. 002 | TYPE=Lecture | STAFF=Ευ. Σπηλιώτης; Γρ. Μέντζας; Δ. Ασκούνης; Δ. Πανόπουλος; Ι. Μακαρούνη; Μ. Φλουρή
+SEM=9 | FLOW=Ο | COURSE=Παίγνια Αποφάσεων | DAY=Πέμπτη | START=UNKNOWN | END=UNKNOWN | ROOM=Π. Ηλ. Εργ. | TYPE=Lab | STAFF=Ευ. Σπηλιώτης; Γρ. Μέντζας; Δ. Ασκούνης; Δ. Πανόπουλος; Ι. Μακαρούνη; Μ. Φλουρή
+SEM=9 | FLOW=Ο | COURSE=Συστήματα Αξιολόγησης & Διαχείρισης Έργων | DAY=Τρίτη | START=08:45 | END=10:30 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Γρ. Μέντζας; Ξ. Παπαδομιχελάκη
+SEM=9 | FLOW=Ο | COURSE=Συστήματα Αξιολόγησης & Διαχείρισης Έργων | DAY=Πέμπτη | START=15:15 | END=17:00 | ROOM=Ηλ. αίθ. 012 | TYPE=Lecture | STAFF=Γρ. Μέντζας; Ξ. Παπαδομιχελάκη
+SEM=9 | FLOW=Ι | COURSE=Προσομοίωση Φυσιολογικών Συστημάτων | DAY=Πέμπτη | START=12:45 | END=14:30 | ROOM=Ηλ. αίθ. 013 | TYPE=Lecture | STAFF=Κ. Νικήτα
+SEM=9 | FLOW=Ι | COURSE=Προσομοίωση Φυσιολογικών Συστημάτων | DAY=Παρασκευή | START=08:45 | END=12:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Κ. Νικήτα
+SEM=9 | FLOW=Ι | COURSE=Εγκατάσταση, Διαχείριση & Ποιοτικός Έλεγχος Ιατρικών & Νοσοκομειακών Συστημάτων | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=PC Lab Σχολής | TYPE=Lab | STAFF=Ι. Γκόνος; Αικ. Πολυκράτη
+SEM=9 | FLOW=Ι | COURSE=Εγκατάσταση, Διαχείριση & Ποιοτικός Έλεγχος Ιατρικών & Νοσοκομειακών Συστημάτων | DAY=Παρασκευή | START=15:15 | END=17:00 | ROOM=Ηλ. αίθ. 006 | TYPE=Lecture | STAFF=Ι. Γκόνος; Αικ. Πολυκράτη
+SEM=9 | FLOW=Φ | COURSE=Νέα Τεχνολογικά Υλικά (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Δευτέρα | START=15:15 | END=17:00 | ROOM=ΣΕΜΦΕ αιθ. 106 | TYPE=Lecture | STAFF=Απ. Κυρίτσης; Α. Κόντος
+SEM=9 | FLOW=Φ | COURSE=Νέα Τεχνολογικά Υλικά (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Τετάρτη | START=08:45 | END=10:30 | ROOM=ΣΕΜΦΕ αιθ. 106 | TYPE=Lecture | STAFF=Απ. Κυρίτσης; Α. Κόντος
+SEM=9 | FLOW=Φ | COURSE=Πολύπλοκη Δυναμική Χαμιλτονιανών Συστημάτων & Εφαρμογές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Τετάρτη | START=15:15 | END=18:00 | ROOM=ΣΕΜΦΕ αίθ. 001 | TYPE=Lecture | STAFF=Ι. Κομίνης
+SEM=9 | FLOW=Φ | COURSE=Φυσική Πολλών Σωμάτων και Κβαντικοί Υπολογιστές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Δευτέρα | START=12:45 | END=14:30 | ROOM=ΣΕΜΦΕ αιθ. 105 | TYPE=Lecture | STAFF=Γ. Βαρελογιάννης
+SEM=9 | FLOW=Φ | COURSE=Φυσική Πολλών Σωμάτων και Κβαντικοί Υπολογιστές (συνδιδασκαλία με ΣΕΜΦΕ) | DAY=Τετάρτη | START=10:45 | END=12:30 | ROOM=ΣΕΜΦΕ αιθ. 105 | TYPE=Lecture | STAFF=Γ. Βαρελογιάννης
+SEM=9 | FLOW=NONE | COURSE=Στοιχεία Δικαίου & Τεχνικής Νομοθεσίας (συνδιδασκαλία με ΣΜΜ) | DAY=Δευτέρα | START=09:00 | END=11:45 | ROOM=Μηχ. Ζ αίθ. 207 | TYPE=Lecture | STAFF=Ε. Τζανίνη; Κ. Θεολόγου
 
-Τρίτη 08:45-10:30
-Τμήμα 1 (Α-Κ): ΓΕ Αμφ.4
-Τμήμα 2 (Λ-Σ): Ηλ. Αμφ.2
-Τμήμα 3 (Τ-Ω): Ηλ. Αμφ.4
 
-Πέμπτη 09:45-12:30
-Τμήμα 1 (Α-Κ): ΓΕ Αμφ.4
-Τμήμα 2 (Λ-Σ): Ηλ. Αμφ.1
-Τμήμα 3 (Τ-Ω): Ηλ. Αιθ.002
 
-ΔΙΔΑΣΚΟΝΤΕΣ:
+ΠΡΟΓΡΑΜΜΑ ΧΕΙΜΕΡΙΝΗΣ ΕΞΕΤΑΣΤΙΚΗΣ ΗΜΜΥ 2025-2026:
 
-Τμήμα 1 (Α-Κ): Ν. Γιαννάκης
-
-Τμήμα 2 (Λ-Σ): Α. Γιαννόπουλος
-
-Τμήμα 3 (Τ-Ω): Ν. Λαδάς
-
-ΜΑΘΗΜΑ: Γραμμική Άλγεβρα
-ΤΜΗΜΑΤΑ: 2
-
-ΩΡΕΣ/ΑΙΘΟΥΣΕΣ:
-
-Δευτέρα 10:45-12:30
-Τμήμα 1 (Α-Ν): Ηλ. Αμφ.1
-Τμήμα 2 (Ξ-Ω): Ηλ. Αμφ.3
-
-Τετάρτη 10:45-12:30
-Τμήμα 1 (Α-Ν): ΓΕ Αμφ.4
-Τμήμα 2 (Ξ-Ω): Ηλ. Αμφ.5
-
-ΔΙΔΑΣΚΟΝΤΕΣ (και για τα 2 τμήματα):
-
-Κ. Παυλοπούλου
-
-Π. Ψαρράκος
-
-ΜΑΘΗΜΑ: Φυσική Ι (Μηχανική)
-ΤΜΗΜΑΤΑ: 2
-
-ΩΡΕΣ/ΑΙΘΟΥΣΕΣ:
-
-Δευτέρα 08:45-10:30
-Τμήμα 1 (Α-Ν): ΓΕ Αμφ.4
-Τμήμα 2 (Ξ-Ω): Ηλ. Αμφ.2
-
-Τετάρτη 12:45-14:30
-Τμήμα 1 (Α-Ν): ΓΕ Αμφ.4
-Τμήμα 2 (Ξ-Ω): Ηλ. Αμφ.1
-
-Πέμπτη 08:45-09:30
-Τμήμα 1 (Α-Ν): ΓΕ Αμφ.4
-Τμήμα 2 (Ξ-Ω): Ηλ. Αμφ.1
-
-ΔΙΔΑΣΚΟΝΤΕΣ:
-
-Τμήμα 1 (Α-Ν): Γ. Καραποστόλη
-
-Τμήμα 2 (Ξ-Ω): Φ. Φράγκος
-
-ΜΑΘΗΜΑ: Προγραμματισμός Ηλεκτρονικών Υπολογιστών
-ΤΜΗΜΑΤΑ: 3
-
-ΕΡΓΑΣΤΗΡΙΑ (PC Lab σε ομάδες):
-
-Δευτέρα 12:45-14:30 (PC Lab)
-
-Τετάρτη 08:45-10:30 (PC Lab)
-
-Πέμπτη 15:15-17:00 (PC Lab)
-
-ΘΕΩΡΙΑ:
-
-Παρασκευή 15:15-18:00
-Τμήμα 1 (Α-ΚΑΡ): Ηλ. Αμφ.1
-Τμήμα 2 (ΚΑΣ-ΠΑΝ): Ηλ. Αμφ.3
-Τμήμα 3 (ΠΑΣ-Ω): Ηλ. Αμφ.4
-
-ΔΙΔΑΣΚΟΝΤΕΣ (ίδιοι για όλα τα τμήματα):
-
-Ν. Παπαϊωάννου
-
-Δ. Φωτιάκης
-
-Ζ. Παρασκευοπούλου
-
-Ευστ. Ζάχος
-
-Π. Ποτίκας
-
-Θ. Σούλιου
-
-Μ. Κόνιαρης
-
-ΜΑΘΗΜΑ: Λογική Σχεδίαση Ψηφιακών Συστημάτων
-ΤΜΗΜΑΤΑ: 3
-
-ΩΡΕΣ/ΑΙΘΟΥΣΕΣ:
-
-Δευτέρα 12:45-14:30
-Τμήμα 1 (Α-ΚΑΡ): Ηλ. Αμφ.2
-
-Τρίτη 10:45-12:30
-Τμήμα 2 (ΚΑΣ-ΠΑΝ): Ηλ. Αμφ.1
-Τμήμα 3 (ΠΑΣ-Ω): Ηλ. Αμφ.5
-
-Πέμπτη 12:45-14:30
-Τμήμα 1 (Α-ΚΑΡ): Ηλ. Αμφ.2
-Τμήμα 3 (ΠΑΣ-Ω): Ηλ. Αμφ.5
-
-Παρασκευή 12:45-14:30
-Τμήμα 2 (ΚΑΣ-ΠΑΝ): Ηλ. Αμφ.5
-
-ΔΙΔΑΣΚΟΝΤΕΣ:
-
-Τμήμα 1 (Α-ΚΑΡ): Θ. Βαρβαρίγου
-
-Τμήμα 2 (ΚΑΣ-ΠΑΝ): Κ. Τσερπέζης
-
-Τμήμα 3 (ΠΑΣ-Ω): Δ. Πνευματικάτος
+DATE: 2026-01-19
+DAY: Δευτέρα
+TIME: 8:30
+SEMESTER: 7
+COURSE: Ηλεκτρολογικό Σχέδιο
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-19
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 9
+COURSE: Συστήματα Αξιολόγησης & Διαχείρισης Έργων
+ROOMS: Ηλ. Αμφ. 1, 2, 3
+NOTES: -
+---
+DATE: 2026-01-19
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 9
+COURSE: Προσομοίωση Φυσιολογικών Συστημάτων
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-20
+DAY: Τρίτη
+TIME: 8:30
+SEMESTER: 1
+COURSE: Φυσική Ι (Μηχανική)
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-20
+DAY: Τρίτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Προηγμένα Θέματα Τεχνητής Νοημούνης Ηλ. Αμφ. 1, 2
+ROOMS: -
+NOTES: -
+---
+DATE: 2026-01-20
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Ανάλυση ΣΗΕ
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: (Μόνιμη Κατάσταση)
+---
+DATE: 2026-01-20
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Οπτικά Δίκτυα Επικοινωνίας
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-21
+DAY: Τετάρτη
+TIME: 8:30
+SEMESTER: 3
+COURSE: Ηλεκτρικές Μετρήσεις
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-21
+DAY: Τετάρτη
+TIME: 8:30
+SEMESTER: 7
+COURSE: Τεχνολογία Πολυμέσων
+ROOMS: PC Lab Σχολής
+NOTES: -
+---
+DATE: 2026-01-21
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Μετρήσεις & Έλεγχοι στη Βιοϊατρική Τεχνολογία
+ROOMS: Εργ.
+NOTES: -
+---
+DATE: 2026-01-21
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Ανανεώσιμες Πηγές Ενέργειας
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-01-21
+DAY: Τετάρτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Νευροασαφής Έλεγχος και Εφαρμογές
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-22
+DAY: Πέμπτη
+TIME: 8:30
+SEMESTER: 5
+COURSE: Ηλεκτρομαγνητικά Πεδία Β (Α-Λ)
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006,007
+NOTES: -
+---
+DATE: 2026-01-22
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 5
+COURSE: Ηλεκτρομαγνητικά Πεδία Β (Μ-Ω)
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006,007
+NOTES: -
+---
+DATE: 2026-01-22
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Φωτονική Τεχνολογία στις Τηλεπικοινωνίες
+ROOMS: Ηλ.αιθ.008,009
+NOTES: -
+---
+DATE: 2026-01-22
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Διοίκηση Παραγωγής & Συστημάτων Υπηρεσιών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-01-22
+DAY: Πέμπτη
+TIME: 18:00
+SEMESTER: 9
+COURSE: Αναγνώριση Προτύπων
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-01-23
+DAY: Παρασκευή
+TIME: 8:30
+SEMESTER: 1
+COURSE: Προγραμματισμός Ηλεκτρονικών Υπολογιστών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-23
+DAY: Παρασκευή
+TIME: 12:00
+SEMESTER: 7
+COURSE: Δίκτυα Υπολογιστών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003
+NOTES: -
+---
+DATE: 2026-01-23
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 7
+COURSE: Βιοϊατρική Οργανολογία & Τεχνικές
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-23
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 9
+COURSE: Συστήματα Κινητών Τηλεπικοινωνιών
+ROOMS: Ηλ. Αιθ. 001, 002
+NOTES: -
+---
+DATE: 2026-01-26
+DAY: Δευτέρα
+TIME: 8:30
+SEMESTER: 3
+COURSE: Σήματα και Συστήματα
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-26
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 7
+COURSE: Μηχανική Μάθηση
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-26
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 7
+COURSE: Διάδοση σε Ιονισμένα Μέσα
+ROOMS: -
+NOTES: (Συννενόηση με διδάσκοντα)
+---
+DATE: 2026-01-26
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 9
+COURSE: Διαχείριση Ενέργειας & Περιβαλλοντική Πολιτική
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-01-27
+DAY: Τρίτη
+TIME: 8:30
+SEMESTER: 5
+COURSE: Εισαγωγή στον Αυτόματο Έλεγχο
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-27
+DAY: Τρίτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Ηλεκτρονική Ισχύος ΙΙ
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-27
+DAY: Τρίτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Προχωρημένα Θέματα Βάσεων Δεδομένων
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4
+NOTES: -
+---
+DATE: 2026-01-27
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Μοντέλα μαθηματικού προγραμματισμού
+ROOMS: Ηλ. Αμφ. 1
+NOTES: -
+---
+DATE: 2026-01-27
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Υλικά και Διατάξεις Προηγμένης Τεχνολογίας
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-28
+DAY: Τετάρτη
+TIME: 8:30
+SEMESTER: 1
+COURSE: Μαθηματική Ανάλυση (Συναρτήσεις μιας Μεταβλητής)
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-01-28
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Αλληλεπίδραση Ανθρώπου-Υπολογιστή
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 Pc lab | Ηλ. Αιθ. 001, 002, 003, 004, 005
+NOTES: -
+---
+DATE: 2026-01-28
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Δορυφορικές Επικοινωνίες
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-28
+DAY: Τετάρτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Σχεδιασμός Ενσωματωμένων Συστημάτων
+ROOMS: Ηλ. Αμφ. 1
+NOTES: -
+---
+DATE: 2026-01-29
+DAY: Πέμπτη
+TIME: 8:30
+SEMESTER: 3
+COURSE: Οργάνωση και Διοίκηση
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006,007
+NOTES: -
+---
+DATE: 2026-01-29
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 3
+COURSE: Πολιτική Οικονομία
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4
+NOTES: -
+---
+DATE: 2026-01-29
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Τηλεπικοινωνιακή Ηλεκτρονική
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-01-29
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 3
+COURSE: Αγγλική Γλώσσα
+ROOMS: -
+NOTES: -
+---
+DATE: 2026-01-29
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Ποιοτικός Έλεγχος Εξοπλισμού Βιομηχανικών Εγκαταστάσεων & Υλικών
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-02-02
+DAY: Δευτέρα
+TIME: 8:30
+SEMESTER: 5
+COURSE: Εισαγωγή στα Συστήματα Ηλεκτρικής Ενέργειας (ΣΗΕ)
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-02
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 7
+COURSE: Ηλεκτρονική ΙΙΙ Ηλ. Αμφ. 1, 2, 3, 4, 5
+ROOMS: -
+NOTES: -
+---
+DATE: 2026-02-02
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 9
+COURSE: Διαχείριση Δικτύων-Ευφυή Δίκτυα
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-02-02
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 7
+COURSE: Πυρηνική Φυσική και Στοιχ.Σωματίδια Ηλ. Αιθ. 006
+ROOMS: -
+NOTES: -
+---
+DATE: 2026-02-02
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 9
+COURSE: Προστασία Ηλεκτρικών Εγκαταστάσεων από Υπερτάσεις Ηλ. Αμφ. 1, 2
+ROOMS: -
+NOTES: -
+---
+DATE: 2026-02-03
+DAY: Τρίτη
+TIME: 8:30
+SEMESTER: 3
+COURSE: Θεμελιώδη Θέματα Επιστήμης Υπολογιστών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-03
+DAY: Τρίτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Δίκτυα Ευρείας Ζώνης
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-02-03
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Ευέλικτα Συστήματα Μεταφοράς Ηλεκτρικής Ενέργειας
+ROOMS: Ηλ. Αμφ. 1, 2, 3
+NOTES: -
+---
+DATE: 2026-02-03
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Κατανεμημένα Συστήματα
+ROOMS: Ηλ. Αμφ. 4,5 | Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-04
+DAY: Τετάρτη
+TIME: 8:30
+SEMESTER: 1
+COURSE: Λογική Σχεδίαση Ψηφιακών Συστημάτων
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-04
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Αλγόριθμοι και Πολυπλοκότητα
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-04
+DAY: Τετάρτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Υπολογιστικές Τεχνικές για Συστήματα Μετάδοσης Πληροφορίας
+ROOMS: Ηλ. Αιθ. 006, 007
+NOTES: -
+---
+DATE: 2026-02-04
+DAY: Τετάρτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Εγκατάσταση Διαχείριση & Ποιοτικός Έλεγχος Ιατρικών & Νοσοκομειακών Συστημάτων
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-05
+DAY: Πέμπτη
+TIME: 8:30
+SEMESTER: 5
+COURSE: Βιομηχανική Ηλεκτρονική
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-05
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Ηλεκτρικές Μηχανές ΙΙ
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-02-05
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Κρυπτογραφία
+ROOMS: Ηλ. Αμφ. 4,5
+NOTES: -
+---
+DATE: 2026-02-05
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Επεξεργασία & Ανάλυση Ιατρικών Σημάτων
+ROOMS: Ηλ. Αμφ. 1
+NOTES: -
+---
+DATE: 2026-02-05
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Προστασία Συστημάτων Ηλεκτρικής Ενέργειας
+ROOMS: Ηλ. Αμφ. 4,5
+NOTES: -
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 8:30
+SEMESTER: 3
+COURSE: Εισαγωγικό Εργαστήριο Ηλεκτρονικής και Τηλεπικοινωνιών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010
+NOTES: -
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 8:30
+SEMESTER: 7
+COURSE: Εργαστήριο Μικροϋπολογιστών
+ROOMS: -
+NOTES: Συνεννόηση με Διδάσκοντα
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 8:30
+SEMESTER: 9
+COURSE: Οικονομική & Αξιόπιστη Λειτουργία ΣΗΕ
+ROOMS: Ηλ. Αιθ. 011, 012,013
+NOTES: -
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 12:00
+SEMESTER: 9
+COURSE: Θεωρία Πληροφορίας
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 7
+COURSE: Μικροηλεκτρονική και Τεχνικές Συσκευασίας
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-02-06
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 9
+COURSE: Μαγνητικά Υλικά & Εφαρμογές
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-09
+DAY: Δευτέρα
+TIME: 8:30
+SEMESTER: 1
+COURSE: Γραμμική Άλγεβρα
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-09
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 7
+COURSE: Εργαστήριο Λειτουργικών Συστημάτων
+ROOMS: Ηλ. Αμφ. 1, 2
+NOTES: -
+---
+DATE: 2026-02-09
+DAY: Δευτέρα
+TIME: 12:00
+SEMESTER: 9
+COURSE: Κατασκευή Ηλεκτρικών Μηχανών
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-09
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 7
+COURSE: Κεραίες
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-09
+DAY: Δευτέρα
+TIME: 15:00
+SEMESTER: 9
+COURSE: Παίγνια Αποφάσεων
+ROOMS: Ηλ. Αμφ. 1, 2,3, 4
+NOTES: -
+---
+DATE: 2026-02-10
+DAY: Τρίτη
+TIME: 8:30
+SEMESTER: 5
+COURSE: Αρχιτεκτονική Υπολογιστών
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 Pc lab | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-10
+DAY: Τρίτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Συστήματα Ραντάρ & Τηλεπισκόπηση
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-10
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Ρομποτική Ι: Ανάλυση-Έλεγχος-Εργαστήριο
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-02-10
+DAY: Τρίτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Συστήματα Παράλληλης Επεξεργασίας
+ROOMS: Ηλ. Αιθ. 001, 002,003,004
+NOTES: -
+---
+DATE: 2026-02-11
+DAY: Τετάρτη
+TIME: 8:30
+SEMESTER: 3
+COURSE: Θεωρία Πιθανοτήτων & Στατιστική
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-11
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Παραγωγή Υψηλών Τάσεων
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-02-11
+DAY: Τετάρτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Τεχνολογίες Κινητού Υπολογισμού με Μηχανική Μάθηση
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-11
+DAY: Τετάρτη
+TIME: 15:00
+SEMESTER: 7
+COURSE: Εισαγωγή στη Σχεδίαση Συστημάτων VLSI
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-02-12
+DAY: Πέμπτη
+TIME: 8:30
+SEMESTER: 1
+COURSE: Ιστορία των Επιστημονικών & Φιλοσογικών Ιδεών Κοινωνιολογία της Επιστ. & της Τεχν. Ηλ. Αμφ. 5
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4,
+NOTES: Φιλοσοφία (συνεξέταση με ΣΕΜΦΕ)
+---
+DATE: 2026-02-12
+DAY: Πέμπτη
+TIME: 8:30
+SEMESTER: 9
+COURSE: Προηγμένες Εφαρμογές Ηλεκτρομαγνητικής Θεωρίας
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-12
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 7
+COURSE: Τεχνολογία Λογισμικού
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006
+NOTES: -
+---
+DATE: 2026-02-12
+DAY: Πέμπτη
+TIME: 12:00
+SEMESTER: 9
+COURSE: Αυτόματος Έλεγχος και Ευστάθεια ΣΗΕ
+ROOMS: Ηλ. Αιθ. 007
+NOTES: -
+---
+DATE: 2026-02-12
+DAY: Πέμπτη
+TIME: 15:00
+SEMESTER: 9
+COURSE: Φυσική, Τεχνολογία & Χρήσεις των Φωτοβολταϊκών
+ROOMS: Ηλ. Αμφ. 1
+NOTES: -
+---
+DATE: 2026-02-13
+DAY: Παρασκευή
+TIME: 8:30
+SEMESTER: 5
+COURSE: Εισαγωγή στις Τηλεπικοινωνίες
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5 | Ηλ. Αιθ. 001, 002, 003, 004, 005, 006, | 007,008,009,010,011,012
+NOTES: -
+---
+DATE: 2026-02-13
+DAY: Παρασκευή
+TIME: 12:00
+SEMESTER: 7
+COURSE: Προχωρημένες Τεχνικές Συστημάτων Αυτομάτου Ελέγχου
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---
+DATE: 2026-02-13
+DAY: Παρασκευή
+TIME: 12:00
+SEMESTER: 9
+COURSE: Α ν ά λ υ σ η Κ οινωνικών Δικτύων
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-02-13
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 7
+COURSE: Συστήματα Αποφάσεων
+ROOMS: Ηλ. Αμφ. 1, 2, 3, 4, 5
+NOTES: -
+---
+DATE: 2026-02-13
+DAY: Παρασκευή
+TIME: 15:00
+SEMESTER: 9
+COURSE: Ανάλυση & Σχεδιασμός Πληροφοριακών Συστημάτων
+ROOMS: Ηλ. Αιθ. 001, 002,003
+NOTES: -
+---

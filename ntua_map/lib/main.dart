@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
-import 'package:firebase_auth/firebase_auth.dart'; // <--- ΝΕΟ: Χρειάζεται για τον έλεγχο χρήστη
 
 // Import Firebase Database
 import 'map_page/map_page.dart'; // Import the MapPage file
@@ -11,13 +10,9 @@ import 'chat_screen.dart'; // Import Chibby
 
 // --- ΝΕΑ IMPORTS ΓΙΑ ΤΟ LOGIN ---
 import 'login_signup_resetP.dart'; // Η σελίδα εισόδου
-import 'services/auth_service.dart'; // Η λογική της σύνδεσης
 
 // ✅ ΝΕΟ: verify email page
 import 'services/verify_email_page.dart'; // ✅ Η σελίδα επιβεβαίωσης email
-
-// ✅ ΝΕΟ: route guard (για να μη γίνεται bypass με url bar /map)
-import 'services/auth_gate.dart';
 
 // ✅ ADDED (from the "correct one"): bug report + route tracking + navigatorKey
 import 'bug_report/bug_report_controller.dart';
@@ -73,28 +68,6 @@ class NTUAmapApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Helper: ξεκίνα services μόνο όταν υπάρχει verified user
-    void startServices(User user) {
-      chestnotificationService.instance.startForUser(user);
-      UpdateNotificationService.instance.startForUser(user); // ✅
-    }
-
-    // ✅ Helper: σταμάτα services όταν δεν υπάρχει user ή δεν είναι verified
-    void stopServices() {
-      chestnotificationService.instance.stop();
-      UpdateNotificationService.instance.stop(); // ✅
-    }
-
-    // ✅ Helper: Guard wrapper για protected pages
-    Widget guard(Widget child) {
-      return AuthGate(
-        child: child,
-        requireVerified: true, // ✅ υποχρεωτικό email verification
-        onAccessGranted: startServices,
-        onAccessDenied: stopServices,
-      );
-    }
-
     return MaterialApp(
       // ✅ ADDED: same navigatorKey + observers as the "correct one"
       navigatorKey: navigatorKey,
@@ -104,33 +77,24 @@ class NTUAmapApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: color4, useMaterial3: true),
 
-      // --- ΑΛΛΑΓΗ ΕΔΩ ---
-      // ✅ Αντί για MapPage απευθείας, βάζουμε guard
-      // ✅ Έτσι αν ο χρήστης ΔΕΝ είναι logged in ή ΔΕΝ είναι verified -> δεν μπαίνει
-      home: guard(const MapPage()),
+      // ✅ Home χωρίς route-guard (επιτρέπεται άμεσο άνοιγμα και via URL)
+      home: const MapPage(),
 
       routes: {
-        // ✅ Public routes (χωρίς guard)
-        '/login': (context) {
-          stopServices();
-          return const LoginPage();
-        },
-        '/verify-email': (context) {
-          stopServices();
-          return const VerifyEmailPage();
-        },
+        // Routes χωρίς guard (επιτρέπεται άμεσο άνοιγμα και via URL)
+        '/login': (context) => const LoginPage(),
+        '/verify-email': (context) => const VerifyEmailPage(),
 
-        // ✅ Protected routes (guarded) -> NO BYPASS από url bar (π.χ. /map)
-        '/map': (context) => guard(const MapPage()),
-        '/settings': (context) => guard(const SettingsPage()),
-        '/connect': (context) => guard(const ConnectPage()),
-        '/chatbot': (context) => guard(const ChatScreen()),
+        '/map': (context) => const MapPage(),
+        '/settings': (context) => const SettingsPage(),
+        '/connect': (context) => const ConnectPage(),
+        '/chatbot': (context) => const ChatScreen(),
         // ✅ Notifications
-        '/notifications-settings': (context) => guard(const NotificationsPage()),
-        '/notifications': (context) => guard(NotificationsInboxPage()),
+        '/notifications-settings': (context) => const NotificationsPage(),
+        '/notifications': (context) => NotificationsInboxPage(),
         // ✅ Needed because NotificationService uses these
-        '/profile': (context) => guard(const ProfilePage()),
-        '/roadmap': (context) => guard(const RoadmapPage()),
+        '/profile': (context) => const ProfilePage(),
+        '/roadmap': (context) => const RoadmapPage(),
       },
     );
   }

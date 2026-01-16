@@ -34,6 +34,7 @@ class _LoginPageState extends State<LoginPage> {
 
   String? errorMessage;
   bool isLoading = false;
+  bool _obscurePassword = true; // 👁 show/hide password
 
   @override
   void initState() {
@@ -75,6 +76,16 @@ class _LoginPageState extends State<LoginPage> {
       } else if (view == AuthView.signup) {
         if (username.isEmpty) {
           setState(() => errorMessage = "Παρακαλώ συμπληρώστε Username.");
+          return;
+        }
+
+        if (email.isEmpty) {
+          setState(() => errorMessage = "Παρακαλώ συμπληρώστε email.");
+          return;
+        }
+
+        if (password.isEmpty) {
+          setState(() => errorMessage = "Παρακαλώ συμπληρώστε κωδικό.");
           return;
         }
 
@@ -265,7 +276,7 @@ class _LoginPageState extends State<LoginPage> {
                         TextField(
                           controller: resetEmailController,
                           decoration: const InputDecoration(
-                            labelText: "Email (Academic email)",
+                            labelText: "Academic email (@mail.ntua.gr)",
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -273,15 +284,29 @@ class _LoginPageState extends State<LoginPage> {
                         TextField(
                           controller: emailController,
                           decoration: const InputDecoration(
-                            labelText: "Email",
+                            labelText: "Academic email (@mail.ntua.gr)",
                           ),
                         ),
                         const SizedBox(height: 12),
                         TextField(
                           controller: passwordController,
-                          obscureText: true,
-                          decoration: const InputDecoration(
+                          obscureText: _obscurePassword,
+                          decoration: InputDecoration(
                             labelText: "Password",
+                            suffixIcon: IconButton(
+                              tooltip:
+                                  _obscurePassword ? 'Show' : 'Hide',
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),

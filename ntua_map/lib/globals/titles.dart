@@ -1,6 +1,10 @@
+// titles.dart
 import 'package:flutter/material.dart';
 import '../globals/colors.dart';
 import '../globals/fonts.dart'; // Importing fonts.dart
+
+// Add your titles here
+const String aiChatbotTitle = 'AI Chatbot';
 
 class CenteredTitleBar extends StatelessWidget {
   final String title;
@@ -65,3 +69,4 @@ class CenteredTitleBar extends StatelessWidget {
     );
   }
 }
+
