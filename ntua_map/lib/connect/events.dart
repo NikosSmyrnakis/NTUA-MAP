@@ -31,12 +31,12 @@ class _EventsPageState extends State<EventsPage> {
   @override
   void initState() {
     super.initState();
-    _futureEvents = EceEventsService.fetchEvents(flag: false, limit: 25);
+    _futureEvents = EceEventsService.fetchEventsFromFirestore(limit: 25);
   }
 
   void _retry() {
     setState(() {
-      _futureEvents = EceEventsService.fetchEvents(flag: false, limit: 25);
+      _futureEvents = EceEventsService.fetchEventsFromFirestore(limit: 25);
     });
   }
 

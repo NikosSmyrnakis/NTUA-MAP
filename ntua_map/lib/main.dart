@@ -25,6 +25,7 @@ import 'settings/roadmap.dart';
 
 import 'services/chest_notification_service.dart';
 import 'services/update_notification_service.dart';
+import 'services/ece_event_service.dart'; // ✅ ADD at top
 
 // ✅ ADDED: same globals as the "correct one"
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -50,6 +51,8 @@ void main() async {
         // databaseURL: δεν χρειάζεται αν θες μόνο auth
       ),
     );
+    await EceEventsService.syncOncePerDayIfNeeded(); // ✅ ADD
+
     // ignore: avoid_print
     print("My Auth Firebase initialized (Secondary)");
   } catch (e) {
