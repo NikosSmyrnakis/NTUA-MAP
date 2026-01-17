@@ -35,6 +35,9 @@ class _LoginPageState extends State<LoginPage> {
   String? errorMessage;
   bool isLoading = false;
 
+  // ✅ Toggle για εμφάνιση/απόκρυψη password
+  bool _obscurePassword = true;
+
   @override
   void initState() {
     super.initState();
@@ -296,13 +299,27 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                         const SizedBox(height: 12),
+
+                        // ✅ Password με "ματάκι"
                         TextField(
                           controller: passwordController,
-                          obscureText: true,
-                          decoration: const InputDecoration(
+                          obscureText: _obscurePassword,
+                          decoration: InputDecoration(
                             labelText: "Password",
-                            border: OutlineInputBorder(),
+                            border: const OutlineInputBorder(),
                             isDense: true,
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() =>
+                                    _obscurePassword = !_obscurePassword);
+                              },
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: textColor,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -347,7 +364,8 @@ class _LoginPageState extends State<LoginPage> {
                                   mainButtonText,
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: view == AuthView.reset ? 12.5 : 14,
+                                    fontSize:
+                                        view == AuthView.reset ? 12.5 : 14,
                                   ),
                                 ),
                         ),
