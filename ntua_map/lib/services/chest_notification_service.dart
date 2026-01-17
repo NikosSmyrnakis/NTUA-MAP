@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'reward_service.dart';
-// import 'notification_service.dart';
 import 'toast_serial.dart';
 
 class chestnotificationService {
@@ -15,7 +14,9 @@ class chestnotificationService {
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _broadcastSub;
 
   String? _uid;
-  int _lastBroadcastSeq = -1;
+
+  // optimization μόνο (όχι source of truth)
+  int _seenSeqInSession = -1;
 
   void init({required GlobalKey<NavigatorState> navigatorKey}) {
     _navigatorKey = navigatorKey;
@@ -26,7 +27,8 @@ class chestnotificationService {
     stop();
 
     _uid = user.uid;
-    _listenBroadcastChestCheck();
+    _seenSeqInSession = -1;
+    _listenBroadcastChestAvailable();
   }
 
   void stop() {
@@ -34,41 +36,7 @@ class chestnotificationService {
     _broadcastSub = null;
 
     _uid = null;
-    _lastBroadcastSeq = -1; // ✅ reset όταν κάνεις logout / αλλάζει user
-  }
-
-  // ✅ Χτίζει/ενημερώνει chest reward για αυτόν τον χρήστη
-  Future<bool> _ensureChestForThisUser(int seq) async {
-    final uid = _uid;
-    if (uid == null) return false;
-
-    // Διαβάζουμε currentSemester από users/{uid}
-    final userDoc = await FirebaseFirestore.instance
-        .collection('users')
-        .doc(uid)
-        .get();
-
-    final data = userDoc.data();
-    final currentSemester = (data?['currentSemester'] is int)
-        ? data!['currentSemester'] as int
-        : null;
-
-    // Αν δεν υπάρχει currentSemester -> δεν κάνουμε τίποτα
-    if (currentSemester == null || currentSemester <= 1) return false;
-
-    final prevSem = currentSemester - 1;
-    final targetKey = 'after$prevSem';
-
-    const allowedKeys = {'after2', 'after4', 'after5', 'after6', 'after8'};
-    if (!allowedKeys.contains(targetKey)) return false;
-
-    // ✅ δημιουργείς/κάνεις upsert reward doc για τον χρήστη
-    await RewardService().upsertBroadcastChest(
-      chestKey: targetKey,
-      broadcastSeq: seq,
-      xp: 50,
-    );
-    return true;
+    _seenSeqInSession = -1;
   }
 
   Future<bool> _inAppEnabled(String uid) async {
@@ -80,14 +48,13 @@ class chestnotificationService {
     return (data?['inappnotifications'] as bool?) ?? false;
   }
 
-  void _listenBroadcastChestCheck() {
+  void _listenBroadcastChestAvailable() {
     _broadcastSub = FirebaseFirestore.instance
         .collection('broadcasts')
-        .doc('chest_check')
+        .doc('chest_available')
         .snapshots()
         .listen((doc) async {
           if (!doc.exists) return;
-
           final data = doc.data();
           if (data == null) return;
 
@@ -97,20 +64,30 @@ class chestnotificationService {
               (data['message'] as String?) ?? 'Time to check for chest!';
 
           if (!active) return;
-          if (seq <= _lastBroadcastSeq) return;
+          if (seq < 0) return;
 
-          _lastBroadcastSeq = seq;
+          // optimization: αν πάρουμε πολλά events ίδιου seq μέσα στο ίδιο session
+          if (seq == _seenSeqInSession) return;
+          _seenSeqInSession = seq;
+
           final uid = _uid;
           if (uid == null) return;
-          // 1) φτιάξε chest μόνο αν γίνεται για τον user
-          final created = await _ensureChestForThisUser(seq);
-          if (!created) return;
 
-          // 2) respect toggle (inappnotifications)
+          // ✅ 1) κάνει available chest (idempotent μέσω users.lastChestSeq)
+          final res = await RewardService().ensureChestAvailableFromBroadcast(
+            seq: seq,
+            xp: 50,
+          );
+          if (!res.didUpdate) {
+            // είτε ήταν ήδη available, είτε δεν επιτρέπεται chestKey, είτε seq παλιό
+            return;
+          }
+
+          // ✅ 2) respect toggle inappnotifications
           final inApp = await _inAppEnabled(uid);
-          if (!inApp) return; // ✅ OFF → ούτε γράφει inbox ούτε toast
+          if (!inApp) return;
 
-          // 3) γράψε inbox
+          // ✅ 3) γράψε inbox (σταθερό id για να μην διπλομπαίνει)
           await FirebaseFirestore.instance
               .collection('users')
               .doc(uid)
@@ -127,29 +104,7 @@ class chestnotificationService {
                 'xpDelta': null,
               }, SetOptions(merge: true));
 
-          // 4) toast (μπαίνει ήδη σε σειρά με ToastSerial)
-
-          // // ✅ Φτιάχνεις/κάνεις upsert το chest για ΤΟΝ ΣΥΓΚΕΚΡΙΜΕΝΟ χρήστη
-          // await _ensureChestForThisUser(seq);
-          // final uid = _uid;
-          // if (uid != null) {
-          //   await FirebaseFirestore.instance
-          //       .collection('users')
-          //       .doc(uid)
-          //       .collection('notifications')
-          //       .doc('chest_$seq') // ✅ σταθερό id -> δεν διπλομπαίνει
-          //       .set({
-          //         'type': 'chest',
-          //         'title': 'Chest available!',
-          //         'body': message,
-          //         'createdAt': FieldValue.serverTimestamp(),
-          //         'read': false,
-          //         'route': '/roadmap',
-          //         'routeArgs': null,
-          //         'xpDelta': null,
-          //       }, SetOptions(merge: true));
-          // }
-
+          // ✅ 4) toast
           _showTopToast(
             title: 'Chest available!',
             message: message,
@@ -206,10 +161,7 @@ class chestnotificationService {
 
     overlay.insert(entry);
 
-    // περίμενε να κλείσει (είτε μόνο του είτε με Χ είτε tap)
     await done.future;
-
-    // μικρό κενό για να μη δείχνει “κολλητό”
     await Future.delayed(const Duration(milliseconds: 120));
   }
 }

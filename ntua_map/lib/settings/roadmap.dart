@@ -3,16 +3,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import '../globals/colors.dart';
-// import '../globals/NavBar.dart';
 import '../globals/XP.dart';
-import '../globals/titles.dart'; // CenteredTitleBar
-import '../globals/fonts.dart'; // text styles
+import '../globals/titles.dart';
+import '../globals/fonts.dart';
 import '../services/auth_service.dart';
-
 import '../services/reward_service.dart';
 import 'chest_open_page.dart';
 
-// TODO: replace these with your actual asset paths
+// ✅ NEW: RouteObserver χωρίς circular import
+import '../globals/route_observer.dart';
+
+// assets
 const String _pillActiveAsset = 'assets/roadmap/pill_active.png';
 const String _pillInactiveAsset = 'assets/roadmap/pill_inactive.png';
 const String _chestActiveAsset = 'assets/roadmap/chest_active.png';
@@ -22,12 +23,18 @@ const String _certificateInactiveAsset =
     'assets/roadmap/certificate_inactive.png';
 const String _hatAsset = 'assets/roadmap/hat.png';
 
-class RoadmapPage extends StatelessWidget {
+class RoadmapPage extends StatefulWidget {
   const RoadmapPage({super.key});
 
-  // Firestore από το secondary app (DEFAULT)
+  @override
+  State<RoadmapPage> createState() => _RoadmapPageState();
+}
+
+class _RoadmapPageState extends State<RoadmapPage> with RouteAware {
   FirebaseFirestore get _db =>
       FirebaseFirestore.instanceFor(app: Firebase.app());
+
+  static const String _debugEmail = 'el22429@mail.ntua.gr';
 
   // ===== SAME LOGIC AS ProfilePage (fallback) =====
   int? _extractAdmissionYear(String email) {
@@ -84,9 +91,58 @@ class RoadmapPage extends StatelessWidget {
       final sem = data?['currentSemester'];
       if (sem is int && sem >= 1 && sem <= 10) return sem;
 
-      // 2) fallback: compute locally from email (same as ProfilePage)
+      // 2) fallback: compute locally from email
       return _computeSemesterFromEmail(user.email);
     });
+  }
+
+  // ✅ DEBUG check κάθε φορά που ανοίγει/επιστρέφει
+  Future<void> _debugCheckBroadcastAndUpdateRewards() async {
+    final user = AuthService().currentUser;
+    if (user == null) return;
+
+    // μόνο ο δικός σου λογαριασμός
+    final email = (user.email ?? '').trim().toLowerCase();
+    if (email != _debugEmail) return;
+
+    final rewardService = RewardService();
+    final bc = await rewardService.fetchChestBroadcast();
+    if (bc == null) return;
+
+    if (!bc.active) return;
+    if (bc.seq < 0) return;
+
+    // Αυτό από μόνο του είναι idempotent γιατί γράφει users.lastChestSeq transactionally
+    await rewardService.ensureChestAvailableFromBroadcast(seq: bc.seq, xp: 50);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _debugCheckBroadcastAndUpdateRewards();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute) {
+      routeObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void dispose() {
+    routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    // Επέστρεψες στο Roadmap
+    _debugCheckBroadcastAndUpdateRewards();
   }
 
   @override
@@ -152,7 +208,6 @@ class RoadmapPage extends StatelessWidget {
             ),
           ),
 
-          // XP BUBBLE
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
             left: 0,
@@ -161,14 +216,12 @@ class RoadmapPage extends StatelessWidget {
           ),
         ],
       ),
-      // bottomNavigationBar: const CustomBottomNavBar(currentIndex: 3),
     );
   }
 }
 
 enum RoadmapStepState { done, current, locked }
 
-// helper: active vs inactive
 extension RoadmapStateX on RoadmapStepState {
   bool get isActive =>
       this == RoadmapStepState.done || this == RoadmapStepState.current;
@@ -194,6 +247,51 @@ class _RoadmapTrack extends StatelessWidget {
     return RoadmapStepState.locked;
   }
 
+  static const List<String> _order = [
+    'after2',
+    'after4',
+    'after5',
+    'after6',
+    'after8',
+  ];
+
+  bool _isActiveInRoadmap(String chestKey) {
+    final stepUnlockedAfter =
+        int.tryParse(chestKey.replaceAll('after', '')) ?? 999;
+    final st = _rewardStateAfterStep(stepUnlockedAfter);
+    return st.isActive;
+  }
+
+  int _activeAvailableCount() {
+    return availableChestIdsByKey.entries.where((e) {
+      if (e.value.isEmpty) return false;
+      return _isActiveInRoadmap(e.key);
+    }).length;
+  }
+
+  String? _lastAvailableKey() {
+    for (final k in _order.reversed) {
+      final id = availableChestIdsByKey[k];
+      if (id == null || id.isEmpty) continue;
+      if (_isActiveInRoadmap(k)) return k;
+    }
+    return null;
+  }
+
+  bool _shouldGlow(String chestKey) {
+    final id = availableChestIdsByKey[chestKey];
+    final isAvailable = id != null && id.isNotEmpty;
+    if (!isAvailable) return false;
+
+    // first-login exception
+    final firstLoginMode = _activeAvailableCount() > 1;
+    if (firstLoginMode) return true;
+
+    // normal mode: only last available glows
+    final lastKey = _lastAvailableKey();
+    return lastKey == chestKey;
+  }
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -207,19 +305,14 @@ class _RoadmapTrack extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      // ✅ μην κόβεις hat/glow όταν βγαίνουν εκτός
-      // clipBehavior: Clip.none,
       padding: EdgeInsets.only(top: itemSpacing),
-
       child: Center(
         child: Container(
-          // ✅ inner frame ΠΙΣΩ από τα εικονίδια + extra χώρο L/R για glow
           padding: EdgeInsets.symmetric(
             horizontal: media.size.width * 0.06,
             vertical: itemSpacing * 0.35,
           ),
           decoration: null,
-
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -250,7 +343,7 @@ class _RoadmapTrack extends StatelessWidget {
                   state: _rewardStateAfterStep(2),
                   chestKey: 'after2',
                   rewardId: availableChestIdsByKey['after2'],
-                  showglow: currentSemester == 3,
+                  showglow: _shouldGlow('after2'),
                 ),
                 false,
               ),
@@ -282,7 +375,7 @@ class _RoadmapTrack extends StatelessWidget {
                   state: _rewardStateAfterStep(4),
                   chestKey: 'after4',
                   rewardId: availableChestIdsByKey['after4'],
-                  showglow: currentSemester == 5,
+                  showglow: _shouldGlow('after4'),
                 ),
                 false,
               ),
@@ -304,7 +397,7 @@ class _RoadmapTrack extends StatelessWidget {
                   state: _rewardStateAfterStep(5),
                   chestKey: 'after5',
                   rewardId: availableChestIdsByKey['after5'],
-                  showglow: currentSemester == 6,
+                  showglow: _shouldGlow('after5'),
                 ),
                 false,
               ),
@@ -326,10 +419,11 @@ class _RoadmapTrack extends StatelessWidget {
                   state: _rewardStateAfterStep(6),
                   chestKey: 'after6',
                   rewardId: availableChestIdsByKey['after6'],
-                  showglow: currentSemester == 7,
+                  showglow: _shouldGlow('after6'),
                 ),
                 false,
               ),
+
               SizedBox(height: itemSpacing),
 
               alignStep(
@@ -357,10 +451,11 @@ class _RoadmapTrack extends StatelessWidget {
                   state: _rewardStateAfterStep(8),
                   chestKey: 'after8',
                   rewardId: availableChestIdsByKey['after8'],
-                  showglow: currentSemester == 9,
+                  showglow: _shouldGlow('after8'),
                 ),
                 true,
               ),
+
               SizedBox(height: itemSpacing),
 
               alignStep(
@@ -416,7 +511,6 @@ class _RoadmapPill extends StatelessWidget {
     final media = MediaQuery.of(context);
     final double size = media.size.width * 0.16;
 
-    final bool isCurrent = state == RoadmapStepState.current;
     final String asset = state.isActive ? _pillActiveAsset : _pillInactiveAsset;
 
     return SizedBox(
@@ -424,17 +518,7 @@ class _RoadmapPill extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // if (isCurrent)
-          //   Container(
-          //     width: size * 1.3,
-          //     height: size * 1.3,
-          //     decoration: BoxDecoration(
-          //       color: Colors.pinkAccent.withOpacity(0.3),
-          //       shape: BoxShape.circle,
-          //     ),
-          //   ),
           Image.asset(asset, width: size, fit: BoxFit.contain),
-
           Transform.translate(
             offset: const Offset(0, -20),
             child: Text(
@@ -445,7 +529,6 @@ class _RoadmapPill extends StatelessWidget {
               ),
             ),
           ),
-
           if (showHat)
             Align(
               alignment: Alignment.center,
@@ -482,17 +565,12 @@ class _RoadmapChest extends StatelessWidget {
     final media = MediaQuery.of(context);
     final double size = media.size.width * 0.17;
 
-    // 🔧 DEBUG ΤΩΡΑ
-    const bool isAvailable = true;
-    // 🔒 PROD ΜΕΤΑ:
-    //final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
-
+    final bool isAvailable = rewardId != null && rewardId!.isNotEmpty;
     final bool canInteract = state.isActive && isAvailable && showglow;
 
     final String asset = state.isActive
         ? _chestActiveAsset
         : _chestInactiveAsset;
-
     final chestImage = Image.asset(asset, width: size, fit: BoxFit.contain);
 
     if (!canInteract) {
@@ -528,11 +606,8 @@ class _RoadmapChest extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ChestOpenPage(
-                  rewardId: rewardId,
-                  debugMode:
-                      isAvailable && (rewardId == null || rewardId!.isEmpty),
-                ),
+                builder: (_) =>
+                    ChestOpenPage(rewardId: rewardId, debugMode: false),
               ),
             );
           },

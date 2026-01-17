@@ -27,6 +27,8 @@ import 'services/chest_notification_service.dart';
 import 'services/update_notification_service.dart';
 import 'services/ece_event_service.dart'; // ✅ ADD at top
 
+import 'globals/route_observer.dart';
+
 // ✅ ADDED: same globals as the "correct one"
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final RouteTracker routeTracker = RouteTracker();
@@ -74,7 +76,7 @@ class NTUAmapApp extends StatelessWidget {
     return MaterialApp(
       // ✅ ADDED: same navigatorKey + observers as the "correct one"
       navigatorKey: navigatorKey,
-      navigatorObservers: [routeTracker],
+      navigatorObservers: [routeTracker, routeObserver],
 
       title: 'NTUAmap',
       debugShowCheckedModeBanner: false,
