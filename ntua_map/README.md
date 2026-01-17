@@ -95,7 +95,7 @@ To Android SDK που χρησιμοποιήθηκε είναι το 36.1.0
 Αντικαταστήσαμε τα κουμπιά ζουμ στις κατόψεις με πραγματική ζουμ λειτουργικότητα.  
 Προσθέσαμε την επιλογή να πηγαίνεις στο roadmap και από κουμπί στο connect. 
 
-4\) Σύντομο video παρουσίασης της εφαρμογής  
+### 4\) Σύντομο video παρουσίασης της εφαρμογής  
 Youtube link  
 [https://www.youtube.com/watch?v=GcfZFsOuiZo](https://www.youtube.com/watch?v=GcfZFsOuiZo)
 
