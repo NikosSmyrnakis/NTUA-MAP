@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../globals/colors.dart';
 import '../globals/fonts.dart'; // Importing fonts.dart
 
+const String aiChatbotTitle = 'AI Chatbot';
+
 class CenteredTitleBar extends StatelessWidget {
   final String title;
   final bool showBack;

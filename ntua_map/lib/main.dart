@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
+import 'package:firebase_auth/firebase_auth.dart'; // ✅ Needed for User + auth checks
 
 // Import Firebase Database
 import 'map_page/map_page.dart'; // Import the MapPage file
@@ -10,6 +11,7 @@ import 'chat_screen.dart'; // Import Chibby
 
 // --- ΝΕΑ IMPORTS ΓΙΑ ΤΟ LOGIN ---
 import 'login_signup_resetP.dart'; // Η σελίδα εισόδου
+import 'services/auth_service.dart'; // ✅ authStateChanges
 
 // ✅ ΝΕΟ: verify email page
 import 'services/verify_email_page.dart'; // ✅ Η σελίδα επιβεβαίωσης email
@@ -53,6 +55,7 @@ void main() async {
         // databaseURL: δεν χρειάζεται αν θες μόνο auth
       ),
     );
+
     await EceEventsService.syncOncePerDayIfNeeded(); // ✅ ADD
 
     // ignore: avoid_print
@@ -82,8 +85,42 @@ class NTUAmapApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: color4, useMaterial3: true),
 
-      // ✅ Home χωρίς route-guard (επιτρέπεται άμεσο άνοιγμα και via URL)
-      home: const MapPage(),
+      // ✅ Start page logic (χωρίς AuthGate)
+      // - Αν δεν υπάρχει user -> LoginPage
+      // - Αν υπάρχει user αλλά δεν είναι verified -> VerifyEmailPage
+      // - Αν είναι verified -> MapPage
+      home: StreamBuilder<User?>(
+        stream: AuthService().authStateChanges,
+        builder: (context, snapshot) {
+          // ✅ μικρό loading όσο συνδέεται
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final user = snapshot.data;
+
+          // ✅ Not logged in
+          if (user == null) {
+            chestnotificationService.instance.stop();
+            UpdateNotificationService.instance.stop(); // ✅
+            return const LoginPage();
+          }
+
+          // ✅ Logged in but NOT verified
+          if (!user.emailVerified) {
+            chestnotificationService.instance.stop();
+            UpdateNotificationService.instance.stop(); // ✅
+            return const VerifyEmailPage();
+          }
+
+          // ✅ Logged in + verified
+          chestnotificationService.instance.startForUser(user);
+          UpdateNotificationService.instance.startForUser(user); // ✅
+          return const MapPage();
+        },
+      ),
 
       routes: {
         // Routes χωρίς guard (επιτρέπεται άμεσο άνοιγμα και via URL)
@@ -104,3 +141,4 @@ class NTUAmapApp extends StatelessWidget {
     );
   }
 }
+
