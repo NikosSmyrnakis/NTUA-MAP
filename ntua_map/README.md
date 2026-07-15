@@ -1,101 +1,177 @@
-# NTUA MAP READ ME FILE
+# NTUA Map
 
-Προτείνουμε να συνδεθείτε με τον εξής λογαριασμό [el22429@mail.ntua.gr](mailto:el22429@mail.ntua.gr)  με κωδικό “password”, αλλιώς μπορείτε να κάνετε και εγγραφή
+NTUA Map is an Android application designed to help students and visitors navigate the National Technical University of Athens campus and access useful campus information from one place.
 
-### 1\) Σύντομες οδηγίες για την εγκατάσταση και χρήση της εφαρμογής
+The application combines campus navigation, building and room search, floor plans, indoor positioning support, academic information, community features, and a reward system.
 
-**Εγκατάσταση (σε Android)**
+> **Disclaimer:** NTUA Map is a student-built project and should not be considered an official NTUA service.
 
-1. Κατεβάστε το αρχείο [`NtuaMap-release.apk`](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing) στο κινητό σας.  
-2. Ανοίξτε το αρχείο. Αν εμφανιστεί μήνυμα ασφαλείας, επιτρέψτε την εγκατάσταση από “Άγνωστες πηγές/This source” για τον file manager που χρησιμοποιείτε.  
-3. Πατήστε Install/Εγκατάσταση και έπειτα Open/Άνοιγμα.
+## Demo
 
-**Είσοδος στην Εφαρμογή**
+- [Watch the video demo on YouTube](https://youtu.be/GcfZFsOuiZo?si=3uAnPd3kEEgvYdRk)
+- [Download the Android APK](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing)
 
-1. Επισημαίνεται ότι για την χρήση της εφαρμογής απαιτείται σύνδεση στο Internet.  
-2. Αφού ανοίξτε την εφαρμογή, επιλέξτε Σύνδεση/Εγγραφή και ακολουθήστε τις οδηγίες στην οθόνη.  
-3. Κατά την χρήση της εφαρμογής ενδέχεται να σας ζητηθούν άδειες. Εφόσον δώσετε τις παρακάτω άδειες θα μπορείτε να αξιοποιήσετε τις αντίστοιχες λειτουργίες της εφαρμογής:  
-   * **Τοποθεσία (Location):** απαιτείται για την εμφάνιση της θέσης σας (σήμα GPS) και πλοήγηση στον χάρτη.  
-   * **Μικρόφωνο (Microphone):** απαιτείται για την χρήση φωνητικής εισαγωγής κειμένου (speech-to-text) για αναζήτηση στον χάρτη.  
-   * **NFC:** απαιτείται για σκανάρισμα NFC tags που υποδεικνύουν την ακριβή σας τοποθεσία σε χώρους με μειωμένη αξιοπιστία σήματος GPS.
+## Main Features
 
-### **Βασικές λειτουργίες της εφαρμογής.**
+### Campus Navigation
 
-* **Δημιουργία και επαλήθευση λογαριασμού μέσω email**  
-* **Εξερεύνηση στον χάρτη του Πολυτεχνείου**  
-* **Πατώντας  ένα κυκλάκι ανοίγει τις λεπτομέρειες του αντίστοιχου κτιρίου**  
-* **Πατώντας το  μικρόφωνο ή πληκτρολογόντας στην μπάρα αναζήτησης ο χρήστης μπορεί να ψάξει κτίριο ή αίθουσα και να ανοίξει την αντίστοιχη κάτοψη**  
-* **Το AI assistant μπορεί να απαντήσει σε ερωτήματα σχετικά με το ωρολόγιο πρόγραμμα και όχι μόνο.**  
-* **Αν ανακουνίθεί το κινητό απότομα εμφανίζεται η επιλογή να δηλωθεί κάποιο Bug**
+- Interactive map of the NTUA campus
+- Building information and details
+- Search for buildings and rooms
+- Floor plans for supported buildings
+- Current-location display and map centering
+- Voice-assisted search
+- NFC-based indoor positioning in areas where GPS may be unreliable
 
-## **Βασικές σελίδες της εφαρμογής**
+### Accounts and Personalization
 
-### **Κεντρική Βιβλιοθήκη/Βιβλιοθήκη Ηλεκτρολόγων**
+- Email registration
+- Email verification
+- User profile management
+- Notification preferences
+- In-app notifications
+- Logout and account settings
 
-* Αν πατηθεί το κουμπί open/ close εμφανίζεται το αναλυτικό πρόγραμμα
+### Academic Assistant
 
-* Αποθηκεύεται στη βάση η δήλωση του χρήστη για το πόσο γεμάτη είναι η Βιβλιοθήκη
+- AI assistant for campus-related questions
+- Timetable information
+- Examination schedule information
 
-### **Εστιατόριο (Λέσχη)**
+### Campus Services
 
-* Scroll στο ιστορικό (πχ προηγούμενα γεύματα/αναρτήσεις).
+- Library opening schedule
+- User-submitted library occupancy reports
+- Restaurant menu and post history
+- Sharing restaurant information
+- Campus events with related links
 
-* Share (μοιράζομαι το φαγητό/μενού και παίρνει ο χρήστης πόντους (XP).
+### Community and Rewards
 
-### **Κτίριο Ηλεκτρολόγων**
+- User leaderboard
+- XP-based progression system
+- Semester roadmap
+- Reward chests
+- Reward history
+- NFC check-ins
+- XP rewards for selected in-app actions
 
-* Υπάρχει κάτοψη για κάθε όροφο με λεπτομέρειες όπως τουαλέτες ή αμφιθέατρα.
+### Feedback and Reliability
 
-### **Board**
+- Shake-to-report bug functionality
+- Bug reports stored for later review
 
-* Κατάταξη όλων των χρηστών σύμφωνα με το score τους.
+## Application Areas
 
-### **Events**
+### Campus Map
 
-* Λίστα με όλα τα events με και τα αντίστοιχα links.
+Users can explore the campus, select buildings, view available details, search for rooms or buildings, and open supported floor plans.
 
-**Roadmap**
+### Libraries
 
-* Αν γίνει  long press στο XP bubble η πατηθεί το Roadmap απο το Connect φαίνεται σε ποιο εξάμηνο βρίσκεται ο χρήστης.Αν υπάρχει διαθέσιμο σεντούκι εμφανίζεται να λάμπει, αν το πατήσει ο χρήστης του δίνει πόντους (XP).
+The application includes information for supported NTUA libraries, including opening schedules and user-submitted occupancy estimates.
 
-### **Reward History**
+### Restaurant
 
-* Στο ιστορικό μπορεί ο χρήστης να παει είτε αφού ανοίξει chest (σε πετάει εκεί) είτε από το Profile στις ρυθμίσεις.
+Users can browse restaurant-related posts or menu history and share available information through the application.
 
-## **Chatbot**
+### Electrical and Computer Engineering Building
 
-* Ο  AI assistant ξέρει αναλυτικά το ωρολόγιο πρόγραμμα μαθημάτων και το πρόγραμμα εξεταστικής
+Supported floor plans include useful locations such as lecture halls, rooms, and restrooms.
 
-## **Settings**
+### Events
 
-* Αλλαγή στοιχείων χρήστη  
-* Ρυθμίσεις notification  
-* About  
-* Logout
+The Events section presents available campus events and their related links.
 
-### **3 τρόποι να πάρεις πόντους**
+### Leaderboard
 
-1. Share το φαγητό της λέσχης
+The leaderboard ranks users according to their accumulated XP.
 
-2. Scan NFC  που είναι στον τοίχο κάποιας αίθουσας (δηλώνοντας έτσι παρον)
+### Semester Roadmap
 
-3. Άνοιγμα σεντουκιών (μέσα από το Road Map)
+The roadmap shows the user's semester progression. Available reward chests can be opened to receive XP.
 
-### 2\) Το Android SDK version ή/και image 
+### Reward History
 
-To Android SDK που χρησιμοποιήθηκε είναι το 36.1.0
+Users can review previously earned rewards from the profile settings or after opening a reward chest.
 
-### 3\) Διαφοροποίηση της εφαρμογής σε σχέση με το πρωτότυπο της β’ φάσης
+## Earning XP
 
-Προσθέσαμε history page και 2 τρόπους να πηγαίνεις σε αυτό.  
-Προσθέσαμε την σελίδα open\_chest page  με animation για να ανοίγει το σεντούκι και να παίρνεις πόντους.  
-Προσθέσαμε report a bug λειτουργικότητα. Κάθε αίτημα αποθηκεύεται στην βάση δεδομένων.  
-Βγάλαμε τα popup notifications από διαφορετική κατηγορία όλα τα notifications είναι in app (η λειτουργικότητα για τα preferences των χρηστών εξακολουθεί να υπάρχει ) έτσι όλες οι ειδοποιήσεις είναι Notifications in app (chest, xp earned, update).  
-Βάλαμε αντί για locate me κουμπί στον χαρτί 2 κουμπιά (locate me \+ center me).  
-Αντικαταστήσαμε τα κουμπιά ζουμ στις κατόψεις με πραγματική ζουμ λειτουργικότητα.  
-Προσθέσαμε την επιλογή να πηγαίνεις στο roadmap και από κουμπί στο connect. 
+Users can earn XP through supported activities, including:
 
-### 4\) Σύντομο video παρουσίασης της εφαρμογής  
-Youtube link  
-[https://www.youtube.com/watch?v=GcfZFsOuiZo](https://www.youtube.com/watch?v=GcfZFsOuiZo)
+1. Sharing restaurant information
+2. Scanning supported NFC tags
+3. Opening reward chests through the semester roadmap
 
+## Required Permissions
+
+Some features require Android permissions.
+
+| Permission | Purpose |
+|---|---|
+| Location | Displays the user's position and supports navigation on the campus map |
+| Microphone | Enables speech-to-text search |
+| NFC | Reads supported NFC tags for indoor positioning and check-ins |
+| Internet access | Required for account, map, database, assistant, and online content features |
+
+The application can still be opened without granting every optional permission, but the related functionality may be unavailable.
+
+## Installation
+
+### Install the APK
+
+1. Download the latest APK from the [Google Drive release link](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing).
+2. Open the downloaded file on an Android device.
+3. If Android blocks the installation, allow installation from the selected browser or file manager.
+4. Select **Install**.
+5. Open the application and create an account or sign in.
+
+An internet connection is required for the application's online functionality.
+
+## Technology
+
+- **Language:** Dart
+- **Backend services:** Firebase
+- **Platform:** Android
+
+## Security Notes
+
+- Do not commit private API keys, credentials, service-account files, or other secrets to the repository.
+- Firebase configuration should be managed according to the project's deployment requirements.
+- Public demo credentials should only be used if they belong to a dedicated test account with no sensitive information.
+
+## Known Limitations
+
+- Indoor positioning depends on the availability of supported NFC tags.
+- GPS accuracy may vary across indoor and outdoor campus areas.
+- Timetable, examination, restaurant, event, and building information depends on the data currently available to the application.
+- Some floor plans and building details may only be available for supported campus locations.
+
+## Future Improvements
+
+Potential future work includes:
+
+- Support for additional campus buildings and floor plans
+- Improved indoor navigation
+- More detailed accessibility information
+- Improved search and recommendation features
+- Additional campus services and live information
+- Broader testing across Android devices
+
+## Contributing
+
+Contributions, bug reports, and suggestions are welcome.
+
+When reporting a problem, include:
+
+- Android device and version
+- Steps required to reproduce the issue
+- Expected behavior
+- Actual behavior
+- Screenshots or screen recordings, when available
+
+## License
+
+No open-source license is currently specified.
+
+Unless a license is added to the repository, the source code remains protected by default copyright rules and may not be reused, modified, or redistributed without permission.
