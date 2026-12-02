@@ -35,7 +35,7 @@
 
 [![NTUA Map demo video](https://img.youtube.com/vi/GcfZFsOuiZo/hqdefault.jpg)](https://www.youtube.com/watch?v=GcfZFsOuiZo)
 
-▶️ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=GcfZFsOuiZo)** · 📱 **[Download the Android APK](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing)**
+▶️ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=GcfZFsOuiZo)** · 📱 **[Download the Android APK](https://github.com/NikosSmyrnakis/NTUA-MAP/releases)**
 
 <!-- Screenshots: upload images to docs/screenshots/ and uncomment this table
 | Map | Floor plan | AI assistant | Roadmap |
