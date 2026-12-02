@@ -45,7 +45,10 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _initGemini() {
-    const apiKeyM = 'AIzaSyBhhQUjeoOpvTz0BCR861rqXRJw_dChR7k';
+    //Gemini API key removed from the source when this repo was made public and the previously used key has been deactivated.
+    //Pass it at build time: flutter build apk --dart-define=GEMINI_API_KEY=your_key
+    //Ideally it would live in a Firebase Cloud Function (key stored as a secret, the app calls the function, the function calls Gemini), but that requires the paid Blaze plan, which we avoided for this project.
+    const apiKeyM = String.fromEnvironment('GEMINI_API_KEY');
 
     _model = GenerativeModel(
       model: 'gemini-2.0-flash',
