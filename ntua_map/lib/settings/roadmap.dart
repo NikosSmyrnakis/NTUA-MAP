@@ -34,7 +34,7 @@ class _RoadmapPageState extends State<RoadmapPage> with RouteAware {
   FirebaseFirestore get _db =>
       FirebaseFirestore.instanceFor(app: Firebase.app());
 
-  static const String _debugEmail = 'el22429@mail.ntua.gr';
+  static const String _debugEmail = '';
 
   // ===== SAME LOGIC AS ProfilePage (fallback) =====
   int? _extractAdmissionYear(String email) {
