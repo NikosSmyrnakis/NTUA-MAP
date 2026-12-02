@@ -1,101 +1,118 @@
-# NTUA MAP READ ME FILE
+<p align="center">
+  <img src="ntua_map/assets/icon.png" alt="NTUA Map logo" width="110">
+</p>
 
-Προτείνουμε να συνδεθείτε με τον εξής λογαριασμό [el22429@mail.ntua.gr](mailto:el22429@mail.ntua.gr)  με κωδικό “password”, αλλιώς μπορείτε να κάνετε και εγγραφή
+<h1 align="center">NTUA Map</h1>
 
-### 1\) Σύντομες οδηγίες για την εγκατάσταση και χρήση της εφαρμογής
+<p align="center"><b>English</b> · <a href="README.el.md">Ελληνικά</a></p>
 
-**Εγκατάσταση (σε Android)**
+<p align="center">
+  A campus companion app for students of the National Technical University of Athens:<br>
+  interactive campus map, indoor floor plans, an AI assistant for course and exam schedules,<br>
+  and a gamified rewards system.
+</p>
 
-1. Κατεβάστε το αρχείο [`NtuaMap-release.apk`](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing) στο κινητό σας.  
-2. Ανοίξτε το αρχείο. Αν εμφανιστεί μήνυμα ασφαλείας, επιτρέψτε την εγκατάσταση από “Άγνωστες πηγές/This source” για τον file manager που χρησιμοποιείτε.  
-3. Πατήστε Install/Εγκατάσταση και έπειτα Open/Άνοιγμα.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black" alt="Firebase">
+  <img src="https://img.shields.io/badge/Gemini_API-8E75B2?logo=googlegemini&logoColor=white" alt="Gemini API">
+  <img src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white" alt="OpenStreetMap">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Android">
+</p>
 
-**Είσοδος στην Εφαρμογή**
+---
 
-1. Επισημαίνεται ότι για την χρήση της εφαρμογής απαιτείται σύνδεση στο Internet.  
-2. Αφού ανοίξτε την εφαρμογή, επιλέξτε Σύνδεση/Εγγραφή και ακολουθήστε τις οδηγίες στην οθόνη.  
-3. Κατά την χρήση της εφαρμογής ενδέχεται να σας ζητηθούν άδειες. Εφόσον δώσετε τις παρακάτω άδειες θα μπορείτε να αξιοποιήσετε τις αντίστοιχες λειτουργίες της εφαρμογής:  
-   * **Τοποθεσία (Location):** απαιτείται για την εμφάνιση της θέσης σας (σήμα GPS) και πλοήγηση στον χάρτη.  
-   * **Μικρόφωνο (Microphone):** απαιτείται για την χρήση φωνητικής εισαγωγής κειμένου (speech-to-text) για αναζήτηση στον χάρτη.  
-   * **NFC:** απαιτείται για σκανάρισμα NFC tags που υποδεικνύουν την ακριβή σας τοποθεσία σε χώρους με μειωμένη αξιοπιστία σήματος GPS.
+## Demo
 
-### **Βασικές λειτουργίες της εφαρμογής.**
+[![NTUA Map demo video](https://img.youtube.com/vi/GcfZFsOuiZo/hqdefault.jpg)](https://www.youtube.com/watch?v=GcfZFsOuiZo)
 
-* **Δημιουργία και επαλήθευση λογαριασμού μέσω email**  
-* **Εξερεύνηση στον χάρτη του Πολυτεχνείου**  
-* **Πατώντας  ένα κυκλάκι ανοίγει τις λεπτομέρειες του αντίστοιχου κτιρίου**  
-* **Πατώντας το  μικρόφωνο ή πληκτρολογόντας στην μπάρα αναζήτησης ο χρήστης μπορεί να ψάξει κτίριο ή αίθουσα και να ανοίξει την αντίστοιχη κάτοψη**  
-* **Το AI assistant μπορεί να απαντήσει σε ερωτήματα σχετικά με το ωρολόγιο πρόγραμμα και όχι μόνο.**  
-* **Αν ανακουνίθεί το κινητό απότομα εμφανίζεται η επιλογή να δηλωθεί κάποιο Bug**
+▶️ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=GcfZFsOuiZo)** · 📱 **[Download the Android APK](https://drive.google.com/file/d/1Ae4IyA5qPXddWlNtxn5sQH2W-Q3PSjjJ/view?usp=sharing)**
 
-## **Βασικές σελίδες της εφαρμογής**
+<!-- Screenshots: add images to docs/screenshots/ and uncomment this table
+| Map | Floor plan | AI assistant | Roadmap |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/map.png" width="200"> | <img src="docs/screenshots/floor_plan.png" width="200"> | <img src="docs/screenshots/chatbot.png" width="200"> | <img src="docs/screenshots/roadmap.png" width="200"> |
+-->
 
-### **Κεντρική Βιβλιοθήκη/Βιβλιοθήκη Ηλεκτρολόγων**
+## Features
 
-* Αν πατηθεί το κουμπί open/ close εμφανίζεται το αναλυτικό πρόγραμμα
+### 🗺️ Campus map
+- Interactive map of the Zografou campus based on OpenStreetMap, with live GPS location.
+- Tappable building markers that open details: opening hours with a live open/closed status, photos and quick actions.
+- **Indoor floor plans** for the new ECE building, with zoomable maps of every floor (amphitheatres, restrooms and more).
+- **Search by text or voice** (Greek speech-to-text) for buildings, floors and rooms.
 
-* Αποθηκεύεται στη βάση η δήλωση του χρήστη για το πόσο γεμάτη είναι η Βιβλιοθήκη
+### 🤖 AI assistant
+- Chatbot powered by the **Gemini API**, grounded in a structured reference file with the semester's course timetable and exam schedule.
+- Date-aware: understands questions like *"What do I have tomorrow?"*, answers in Greek and says so when the information is not in its data.
 
-### **Εστιατόριο (Λέσχη)**
+### 🏆 Gamification
+- Earn **XP** by sharing the daily menu of the student restaurant, scanning **NFC tags** in lecture halls and opening reward chests.
+- **Roadmap** of the student's academic journey, semester by semester, with chests that unlock over time.
+- **Leaderboard** ranking all users by XP, plus a reward history.
 
-* Scroll στο ιστορικό (πχ προηγούμενα γεύματα/αναρτήσεις).
+### 👥 Community and campus life
+- Student restaurant feed: see and share what is being served today.
+- Libraries: opening hours, and crowd-sourced reports of how full each library is.
+- **Events** feed, synced daily from the ECE school's news and events.
+- In-app notifications for XP, rewards and app updates.
 
-* Share (μοιράζομαι το φαγητό/μενού και παίρνει ο χρήστης πόντους (XP).
+### 🔐 Accounts and quality
+- Sign-up and login restricted to verified university emails (`@mail.ntua.gr`) with Firebase Authentication.
+- **Shake to report a bug**: the report is saved together with the current screen, device model and app version.
 
-### **Κτίριο Ηλεκτρολόγων**
+## Tech stack
 
-* Υπάρχει κάτοψη για κάθε όροφο με λεπτομέρειες όπως τουαλέτες ή αμφιθέατρα.
+| Area | Technologies |
+|---|---|
+| App | Flutter (Dart), Material 3 |
+| Backend | Firebase Authentication, Cloud Firestore |
+| AI | Google Gemini API |
+| Maps and location | flutter_map, OpenStreetMap tiles, geolocator |
+| Device features | NFC (nfc_manager), speech-to-text, shake detection |
+| Design | Figma |
 
-### **Board**
+## Architecture
 
-* Κατάταξη όλων των χρηστών σύμφωνα με το score τους.
+```
+                 ┌──► Firebase Authentication   (sign-up, login, email verification)
+                 │
+                 ├──► Cloud Firestore           (profiles, XP, leaderboard, posts, events, bug reports)
+Flutter app ─────┤
+                 ├──► Gemini API                (AI assistant + timetable reference file)
+                 │
+                 └──► OpenStreetMap tiles, GPS, NFC, microphone
+```
 
-### **Events**
+## Project structure
 
-* Λίστα με όλα τα events με και τα αντίστοιχα links.
+```
+ntua_map/lib/
+├── map_page/     # map, markers, building sheets, floor plans, search
+├── connect/      # leaderboard, events, NFC scanning
+├── settings/     # profile, roadmap, chests, notifications
+├── services/     # auth, XP and rewards, notifications, events sync
+├── bug_report/   # shake-to-report
+├── chat_screen.dart   # AI assistant
+└── main.dart
+```
 
-**Roadmap**
+## Running the project
 
-* Αν γίνει  long press στο XP bubble η πατηθεί το Roadmap απο το Connect φαίνεται σε ποιο εξάμηνο βρίσκεται ο χρήστης.Αν υπάρχει διαθέσιμο σεντούκι εμφανίζεται να λάμπει, αν το πατήσει ο χρήστης του δίνει πόντους (XP).
+The Android APK above is the quickest way to try the app (an internet connection is required).
 
-### **Reward History**
+To build it from source you need:
+- [Flutter](https://docs.flutter.dev/get-started/install) 3.38.3 (pinned with [FVM](https://fvm.app/))
+- Android SDK 36
+- your own Firebase project and a Gemini API key
 
-* Στο ιστορικό μπορεί ο χρήστης να παει είτε αφού ανοίξει chest (σε πετάει εκεί) είτε από το Profile στις ρυθμίσεις.
+```bash
+git clone https://github.com/NikosSmyrnakis/NTUA-MAP.git
+cd NTUA-MAP/ntua_map
+flutter pub get
+flutter run
+```
 
-## **Chatbot**
+## Team
 
-* Ο  AI assistant ξέρει αναλυτικά το ωρολόγιο πρόγραμμα μαθημάτων και το πρόγραμμα εξεταστικής
-
-## **Settings**
-
-* Αλλαγή στοιχείων χρήστη  
-* Ρυθμίσεις notification  
-* About  
-* Logout
-
-### **3 τρόποι να πάρεις πόντους**
-
-1. Share το φαγητό της λέσχης
-
-2. Scan NFC  που είναι στον τοίχο κάποιας αίθουσας (δηλώνοντας έτσι παρον)
-
-3. Άνοιγμα σεντουκιών (μέσα από το Road Map)
-
-### 2\) Το Android SDK version ή/και image 
-
-To Android SDK που χρησιμοποιήθηκε είναι το 36.1.0
-
-### 3\) Διαφοροποίηση της εφαρμογής σε σχέση με το πρωτότυπο της β’ φάσης
-
-Προσθέσαμε history page και 2 τρόπους να πηγαίνεις σε αυτό.  
-Προσθέσαμε την σελίδα open\_chest page  με animation για να ανοίγει το σεντούκι και να παίρνεις πόντους.  
-Προσθέσαμε report a bug λειτουργικότητα. Κάθε αίτημα αποθηκεύεται στην βάση δεδομένων.  
-Βγάλαμε τα popup notifications από διαφορετική κατηγορία όλα τα notifications είναι in app (η λειτουργικότητα για τα preferences των χρηστών εξακολουθεί να υπάρχει ) έτσι όλες οι ειδοποιήσεις είναι Notifications in app (chest, xp earned, update).  
-Βάλαμε αντί για locate me κουμπί στον χαρτί 2 κουμπιά (locate me \+ center me).  
-Αντικαταστήσαμε τα κουμπιά ζουμ στις κατόψεις με πραγματική ζουμ λειτουργικότητα.  
-Προσθέσαμε την επιλογή να πηγαίνεις στο roadmap και από κουμπί στο connect. 
-
-### 4\) Σύντομο video παρουσίασης της εφαρμογής  
-Youtube link  
-[https://www.youtube.com/watch?v=GcfZFsOuiZo](https://www.youtube.com/watch?v=GcfZFsOuiZo)
-
+Developed by a team of Electrical and Computer Engineering students at NTUA, as part of a university course project. See the [contributors](https://github.com/NikosSmyrnakis/NTUA-MAP/graphs/contributors).
