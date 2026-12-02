@@ -7,7 +7,7 @@
 <p align="center"><b>English</b> · <a href="READMEgreek.md">Ελληνικά</a></p>
 
 <p align="center">
-  A campus companion app for students of the National Technical University of Athens, including
+  A campus companion app for students of NTUA, including
   an interactive campus map with indoor floor plans and voice search, an AI assistant for course and exam schedules,<br>
   live school events, NFC check-ins in lecture halls and a gamified rewards system with a leaderboard.
 </p>
